@@ -28,34 +28,50 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.originai.ca/team" },
 };
 
-const PARTNERS = [
+/**
+ * The four team members, in display order: two per row on desktop.
+ *
+ * Portraits follow the existing /public/images/<INITIALS>.avif
+ * convention. All four are 512x459 with the same dark teal grade, and
+ * .bp-team-photo renders them square with object-fit: cover, so each
+ * keeps its full height and loses about 9% of its width from the sides.
+ *
+ * Updated 2026-12-02: Chris and Kyle added, Chad's portrait replaced
+ * with the version without the Gemini mark, Mike's left untouched. The
+ * `chips` field is gone along with the pills it fed.
+ */
+const TEAM = [
   {
     name: "Mike Bayes",
     initials: "MB",
     photo: "/images/MB.avif",
-    role: "President & Lead AI Strategist",
+    role: "President",
     bio:
-      "Mike works with leadership teams to clarify where AI fits, identify the right opportunities, and move from interest to implementation. He brings executive experience across technology, operations, connectivity, cloud, and cybersecurity.",
-    chips: [
-      "AI strategy",
-      "Leadership alignment",
-      "Business systems",
-      "Enablement",
-    ],
+      "Mike works with business leaders to identify opportunities to improve operations and determine where AI can make the most difference. He brings over 25 years of experience leading technology, operations, and business initiatives, connecting business priorities with implementation.",
   },
   {
     name: "Chad Beauchamp",
     initials: "CB",
     photo: "/images/CB.avif",
-    role: "Co-Founder & CEO",
+    role: "CEO",
     bio:
-      "Chad leads product thinking, delivery discipline, and the build capability behind Origin AI. He brings years of experience turning business needs into software, websites, and digital systems.",
-    chips: [
-      "Product direction",
-      "Software delivery",
-      "AI-assisted build",
-      "Digital systems",
-    ],
+      "Chad brings extensive experience in software development, digital products, and business leadership. He helps shape the technical direction of Origin’s work, connecting business needs with the software, systems, and engineering required to deliver results.",
+  },
+  {
+    name: "Chris Whitmore",
+    initials: "CW",
+    photo: "/images/CW.avif",
+    role: "Forward Deployed Engineer",
+    bio:
+      "Chris works directly with clients to improve business processes and build the AI-enabled software that supports them. A former VP of Engineering with over 25 years of software development experience, he brings both technical depth and leadership to every stage of implementation.",
+  },
+  {
+    name: "Kyle Steele",
+    initials: "KS",
+    photo: "/images/KS.avif",
+    role: "Senior Software Engineer",
+    bio:
+      "Kyle builds the applications, integrations, and tools that turn ideas into working systems. With more than a decade of full-stack software development experience, he works across frontend, backend, and APIs to connect technology with day-to-day business operations.",
   },
 ];
 
@@ -137,9 +153,12 @@ export default function TeamRoute() {
 
         <div className="bp-fade-down" aria-hidden="true" />
 
-        {/* ─── SECTION 2: PARTNER CARDS ──────────────────────────── */}
-        {/* Cards, photos, roles, bios, and chips preserved from the live
-            page. The FOUNDING TEAM eyebrow is replaced by the streak. */}
+        {/* ─── SECTION 2: TEAM CARDS ─────────────────────────────── */}
+        {/* Two per row on desktop, one per row below 1025px. The focus
+            chips that used to sit under each bio were removed on
+            2026-12-02: they repeated the bio in shorter words. Their CSS
+            is left in services-deep.css because the orphaned
+            components/TeamPage.tsx still references it. */}
         <section className="bp-team" data-screen-label="Meet the team">
           <div className="wrap">
             <div className="bp-work-head">
@@ -155,13 +174,13 @@ export default function TeamRoute() {
                 </h2>
               </div>
               <p className="section-lede lede">
-                Operators with experience across AI strategy, software
-                delivery, and growth. Senior on every engagement.
+                Business leadership and software engineering, working
+                together to improve how companies operate.
               </p>
             </div>
 
             <div className="bp-team-grid">
-              {PARTNERS.map((p) => (
+              {TEAM.map((p) => (
                 <article className="bp-team-card" key={p.name}>
                   <div className="bp-team-photo">
                     {p.photo ? (
@@ -173,13 +192,6 @@ export default function TeamRoute() {
                   <h3 className="bp-team-name">{p.name}</h3>
                   <div className="bp-team-role">{p.role}</div>
                   <p className="bp-team-bio">{p.bio}</p>
-                  <ul className="bp-team-chips" aria-label="Focus areas">
-                    {p.chips.map((c) => (
-                      <li className="bp-team-chip" key={c}>
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
                 </article>
               ))}
             </div>

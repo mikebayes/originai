@@ -9899,3 +9899,28 @@
     margin-top: 22px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   TEAM GRID: TWO UP  ·  /team  ·  2026-12-02
+   ───────────────────────────────────────────────────────────────────
+   .bp-team-grid is repeat(3, 1fr) by default. With two members that
+   left a third of the row empty; with four it would run 3 + 1. Two per
+   row fills the content width and gives each card roughly 530px, so
+   the portraits read at close to their native 512px.
+
+   Deliberately inside a min-width query. The base stacking rule,
+   `@media (max-width: 1024px) { .bp-team-grid { 1fr } }`, is a single
+   class, so an unconditional .svc-dark--team rule here would outrank
+   it and the cards would stay side by side on phones. Pairing 1025
+   with that 1024 keeps the two in step.
+
+   Scoped to .svc-dark--team so the orphaned components/TeamPage.tsx,
+   which lists three people, keeps its 3-up layout if it is ever
+   brought back.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1025px) {
+  .svc-dark--team .bp-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
