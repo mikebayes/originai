@@ -57,7 +57,7 @@ export default function HomePage() {
       <HomeHero />
       {/* TEMPORARY: visual rest between the photographic hero and the
           photographic outcomes sequence. Hero trial only. */}
-      {HERO_VARIANT === "photo" ? <HomeRestPlaceholder /> : null}
+      {HERO_VARIANT !== "mountain" ? <HomeRestPlaceholder /> : null}
       <HomeOutcomes />
       <HomeAtWork />
       <HomeHowWeWork />

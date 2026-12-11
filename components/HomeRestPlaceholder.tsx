@@ -9,7 +9,7 @@
  * No photography. The heading and line below are placeholder text so
  * spacing and rhythm are realistic. They are not approved copy.
  *
- * Only rendered when HERO_VARIANT is "photo" (see app/page.tsx).
+ * Rendered for the photographic hero variants (see app/page.tsx).
  */
 export default function HomeRestPlaceholder() {
   return (

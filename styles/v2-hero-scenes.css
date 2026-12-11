@@ -1,0 +1,421 @@
+/* Origin AI website-v2: three-scene hero EXPERIMENT (branch
+   hero-scenes-trial).
+
+   Applies only when the hero carries `hero--scenes`, which HomeHero
+   adds when HERO_VARIANT in lib/home-hero.ts is "scenes". It builds on
+   the photo variant (styles/v2-hero-trial.css): the tint, the left to
+   right scrim, the grain, the bottom fade, the copy and the card are
+   that variant's, unchanged, and none of them ever animates here.
+
+   LAYER STACK, bottom to top. Identical for every scene:
+     stage (site dark colour)
+       scene            transition effects land here
+         drift          slow scale and translate, never reset
+           canvas       sized to the photo, cropped per breakpoint
+             img        per-scene filter: brightness, contrast, saturate
+             highlights per-scene local gradients, in photo coordinates
+         screen         per-scene local gradients, in screen coordinates
+       sweep band       shadow on the leading edge (Variant A only)
+     tint               shared   (v2-hero-trial.css)
+     scrim              shared   (v2-hero-trial.css)
+     grain              shared   (hero.css)
+     bottom fade        shared   (dynamics.css)
+
+   Per-scene values arrive as custom properties set inline from
+   HERO_SCENES. Nothing scene specific is written in this file.
+
+   Contents:
+     1. Stage, scenes and the grade
+     2. Drift
+     3. Transitions: sweep, dissolve, fade
+     4. Indicator and pause control
+     5. Card row swap
+     6. Narrow screens
+*/
+
+.v2-hero-scenes-root {
+  display: contents;
+}
+
+/* ─── 1. Stage, scenes and the grade ─────────────────────────────── */
+
+.v2-hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--v2-bg);
+  /* Lets the canvas below size itself from the hero's own box. */
+  container-type: size;
+}
+
+.v2-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  /* Crop for this breakpoint. Overridden in the media queries below. */
+  --px: var(--px-d);
+  --py: var(--py-d);
+  --sc: var(--sc-d);
+}
+.v2-scene.is-current {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+}
+.v2-scene.is-leaving {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+.v2-scene-drift {
+  position: absolute;
+  inset: 0;
+}
+
+/* The canvas is exactly the photo: same aspect ratio, sized to cover
+   the hero, positioned like object-position. Because it matches the
+   photo, percentages inside it are percentages of the photo, so a
+   highlight gradient stays on its window at every screen size. All
+   three photos are 2000 x 1131. */
+.v2-scene-canvas {
+  --ar: 1.7683;
+  --w: max(100cqw, calc(100cqh * var(--ar)));
+  --h: max(100cqh, calc(100cqw / var(--ar)));
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: calc((100cqw - var(--w)) * var(--px));
+  top: calc((100cqh - var(--h)) * var(--py));
+  transform: scale(var(--sc));
+  transform-origin: var(--origin);
+}
+.v2-scene-canvas img {
+  object-fit: cover;
+  filter: brightness(var(--b)) contrast(var(--c)) saturate(var(--s));
+}
+.v2-scene-hl,
+.v2-scene-screen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1200px) {
+  .v2-scene {
+    --px: var(--px-t);
+    --py: var(--py-t);
+    --sc: var(--sc-t);
+  }
+}
+@media (max-width: 900px) {
+  .v2-scene {
+    --px: var(--px-m);
+    --py: var(--py-m);
+    --sc: var(--sc-m);
+  }
+}
+
+/* ─── 2. Drift ───────────────────────────────────────────────────────
+   Always on while a scene is visible. It lives on its own layer and is
+   only ever paused, never restarted, so it carries straight through a
+   transition. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2-scene-drift {
+    animation: v2-scene-drift 26s ease-in-out infinite alternate;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+  .v2-scene.is-current .v2-scene-drift,
+  .v2-scene.is-leaving .v2-scene-drift {
+    animation-play-state: running;
+  }
+  .v2-hero-stage.is-still .v2-scene-drift {
+    animation-play-state: paused;
+  }
+}
+@keyframes v2-scene-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(var(--v2-drift-s, 1.06))
+      translate3d(var(--v2-drift-x, -1%), var(--v2-drift-y, -0.6%), 0);
+  }
+}
+
+/* ─── 3. Transitions ─────────────────────────────────────────────────
+   Only transform, opacity, filter and mask are animated. Every
+   keyframe set ends on the scene's resting values, so nothing jumps
+   when the classes come off. */
+
+/* Variant A: sweep from the copy.
+   The mask is 250% of the hero wide: opaque, then a feather a quarter
+   of the hero wide, then clear. Sliding it right reveals the incoming
+   scene from the left, on a slight angle. */
+.v2-hero-stage[data-kind="sweep"] .v2-scene.is-entering {
+  -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 45%, transparent 55%, transparent 100%);
+  mask-image: linear-gradient(100deg, #000 0%, #000 45%, transparent 55%, transparent 100%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: v2-sweep-in var(--v2-t-sweep) cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.v2-hero-stage[data-kind="sweep"] .v2-scene.is-leaving {
+  animation: v2-sweep-out var(--v2-t-sweep) cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+@keyframes v2-sweep-in {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    filter: blur(3px);
+  }
+  to {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+    filter: blur(0);
+  }
+}
+@keyframes v2-sweep-out {
+  from {
+    transform: scale(1);
+    filter: blur(0);
+  }
+  to {
+    transform: scale(1.035);
+    filter: blur(4px);
+  }
+}
+
+/* The shadow that travels with the leading edge. Same duration and
+   easing as the mask, so the two stay locked together. */
+.v2-hero-sweep-band {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 40%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 10, 12, 0) 0%,
+    rgba(5, 10, 12, 0.42) 50%,
+    rgba(5, 10, 12, 0) 100%
+  );
+  transform: translateX(-90%) skewX(-10deg);
+}
+.v2-hero-sweep-band.is-on {
+  animation: v2-sweep-band var(--v2-t-sweep) cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+@keyframes v2-sweep-band {
+  from {
+    opacity: 1;
+    transform: translateX(-90%) skewX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(285%) skewX(-10deg);
+  }
+}
+
+/* Variant B: depth dissolve. The stage behind is the site's dark
+   colour, and the two fades overlap, so the picture dips toward that
+   colour without reaching it. */
+.v2-hero-stage[data-kind="dissolve"] .v2-scene.is-entering {
+  animation: v2-dissolve-in var(--v2-t-dissolve) cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+.v2-hero-stage[data-kind="dissolve"] .v2-scene.is-leaving {
+  animation: v2-dissolve-out var(--v2-t-dissolve) cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+@keyframes v2-dissolve-in {
+  0%,
+  28% {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes v2-dissolve-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(6px);
+  }
+}
+
+/* Reduced motion: a short plain fade, and only when asked for. */
+.v2-hero-stage[data-kind="fade"] .v2-scene.is-entering {
+  animation: v2-scene-fade var(--v2-t-fade) ease-out both;
+}
+@keyframes v2-scene-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ─── 4. Indicator and pause control ─────────────────────────────── */
+
+.v2-hero-ind {
+  position: absolute;
+  z-index: 10;
+  left: 56px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.v2-hero-ind-seg {
+  width: 112px;
+  padding: 10px 0 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 180ms ease-out;
+}
+.v2-hero-ind-seg:hover,
+.v2-hero-ind-seg.is-current {
+  color: rgba(255, 255, 255, 0.92);
+}
+.v2-hero-ind-bar {
+  display: block;
+  height: 2px;
+  margin-bottom: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.26);
+}
+.v2-hero-ind-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  animation: v2-hero-hold var(--v2-hold) linear both;
+}
+.v2-hero-ind.is-held .v2-hero-ind-fill {
+  animation-play-state: paused;
+}
+/* Reduced motion: no timer. The current segment is simply filled. */
+.v2-hero-ind.is-manual .v2-hero-ind-fill {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-hero-ind-fill {
+    animation: none;
+  }
+}
+@keyframes v2-hero-hold {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.v2-hero-ind-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 3px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+  background: rgba(9, 16, 18, 0.5);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: border-color 180ms ease-out, color 180ms ease-out;
+}
+.v2-hero-ind-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+.v2-hero-ind-toggle svg {
+  width: 10px;
+  height: 10px;
+}
+.v2-hero-ind-seg:focus-visible,
+.v2-hero-ind-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ─── 5. Card row swap ───────────────────────────────────────────────
+   Position, size and styling are the photo variant's. Only the rows
+   change. */
+
+.v2-hero-card-rows--swap {
+  transition: opacity 260ms ease-out;
+}
+.v2-hero-card-rows--swap.is-out {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-hero-card-rows--swap.is-quick .v2-hero-card-row {
+    animation-delay: calc(var(--n, 0) * 150ms);
+  }
+}
+
+/* ─── 6. Narrow screens ──────────────────────────────────────────────
+   Dissolve only (chosen in the component), with less drift. */
+
+/* Mid widths: narrower segments keep the pause control clear of the
+   scroll hint in the centre. */
+@media (max-width: 1200px) {
+  .v2-hero-ind {
+    left: 32px;
+    gap: 10px;
+  }
+  .v2-hero-ind-seg {
+    width: 92px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .v2-hero-stage {
+    --v2-drift-s: 1.03;
+    --v2-drift-x: -0.5%;
+    --v2-drift-y: -0.3%;
+  }
+  .v2-hero-ind {
+    left: 20px;
+    right: 20px;
+    bottom: 56px;
+    gap: 10px;
+  }
+  .v2-hero-ind-seg {
+    flex: 1;
+    width: auto;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+  .hero--scenes .hero-content {
+    padding-bottom: 128px;
+  }
+}

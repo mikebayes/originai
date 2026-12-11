@@ -2,6 +2,12 @@ import HeroNav from "./HeroNav";
 import HeroPhotoLayer from "./HeroPhotoLayer";
 import ScrollIndicator from "./ScrollIndicator";
 import HeroAgentCard from "./HeroAgentCard";
+import {
+  HeroSceneCard,
+  HeroSceneIndicator,
+  HeroSceneLayers,
+  HeroScenesProvider,
+} from "./HeroScenes";
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_PHOTO, HERO_VARIANT } from "@/lib/home-hero";
@@ -28,15 +34,30 @@ import { PRIMARY_CTA } from "@/lib/navigation";
  * photograph of people at work and adds an agent activity card. Copy,
  * buttons and navigation are identical in both. Styles for the photo
  * variant are in styles/v2-hero-trial.css.
+ *
+ * EXPERIMENT (branch hero-scenes-trial): "scenes" builds on "photo".
+ * It keeps the same tint, scrim, grain, copy and card position and
+ * swaps the single photograph for three scenes that transition
+ * (components/HeroScenes.tsx, styles/v2-hero-scenes.css).
  */
 export default function HomeHero() {
-  const photo = HERO_VARIANT === "photo";
-  return (
-    <section
-      className={photo ? "hero hero--photo" : "hero"}
-      data-screen-label="Hero"
-    >
-      {photo ? (
+  const scenes = HERO_VARIANT === "scenes";
+  const photo = HERO_VARIANT !== "mountain";
+  const cls = scenes
+    ? "hero hero--photo hero--scenes"
+    : photo
+      ? "hero hero--photo"
+      : "hero";
+
+  const inner = (
+    <>
+      {scenes ? (
+        <>
+          <HeroSceneLayers />
+          <div className="v2-hero-tint" aria-hidden="true" />
+          <div className="v2-hero-scrim" aria-hidden="true" />
+        </>
+      ) : photo ? (
         <>
           <div className="v2-hero-photo">
             <Image
@@ -85,7 +106,7 @@ export default function HomeHero() {
             </a>
           </div>
         </div>
-        {photo ? <HeroAgentCard /> : null}
+        {scenes ? <HeroSceneCard /> : photo ? <HeroAgentCard /> : null}
       </div>
 
       <div className="hero-corner-right">
@@ -94,6 +115,13 @@ export default function HomeHero() {
       </div>
 
       <ScrollIndicator />
+      {scenes ? <HeroSceneIndicator /> : null}
+    </>
+  );
+
+  return (
+    <section className={cls} data-screen-label="Hero">
+      {scenes ? <HeroScenesProvider>{inner}</HeroScenesProvider> : inner}
     </section>
   );
 }

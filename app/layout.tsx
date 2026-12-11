@@ -57,6 +57,7 @@ import "../styles/v2-shared.css";
 import "../styles/v2-home.css";
 import "../styles/v2-outcomes.css";
 import "../styles/v2-hero-trial.css";
+import "../styles/v2-hero-scenes.css";
 
 // Global resets (loaded last so they don't get overridden)
 import "./globals.css";
