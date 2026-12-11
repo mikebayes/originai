@@ -4,7 +4,15 @@ Marketing site for Origin AI (https://www.originai.ca), a Winnipeg AI consulting
 
 ## Current initiative: website-v2
 
-A redevelopment of messaging, content architecture, visual experience and conversion strategy. Strategy, creative brief and roadmap live in `docs/website-v2/`. Read them before starting v2 work.
+A redevelopment of messaging, content architecture, visual experience and conversion strategy. The authoritative documents are in `docs/website-v2/`. Read them before starting v2 work:
+
+- `01-website-strategy.md`: positioning, offerings, navigation, homepage architecture, SEO and conversion strategy.
+- `02-creative-brief.md`: what is preserved, creative direction, workshops, asset production rules.
+- `03-development-roadmap.md`: stage status, the current plan, open decisions, decision record, SEO change log. Start here to find where the project stands, and update it as part of every piece of v2 work.
+
+Positioning in one line: lead with the work AI can do, support it with the services that make it possible. Two offerings: AI Business Solutions and AI Training. Primary nav: Solutions, Training, Industries, Resources, Company, CTA "Let's Talk".
+
+Work proceeds in stages and each stage plan is approved by Mike before implementation. The final "AI at Work" and "How We Work" experiences and industry imagery come from collaborative creative workshops, so do not build them unprompted.
 
 Rules for this initiative:
 
@@ -13,7 +21,12 @@ Rules for this initiative:
 - Preserve the homepage hero: design, animation, imagery and layer architecture (`HomeHero`, `HeroPhotoLayer`, the grade, scrim, vignette and grain layers, ken-burns and parallax in `styles/hero.css`). Only its messaging and CTAs change.
 - Retain the brand identity, typography and core colour palette.
 - Historical SEO notes in code comments are context, not a veto. Approved changes that support the new commercial positioning take priority. Flag the ranking risk, then proceed as approved.
-- No unnecessary dependencies and no wholesale refactoring. `package.json` is intentionally lean.
+- Do not redesign the customer logo and testimonial section (`Proof`) or the team and principles section (`HomeAbout`) without approval.
+- Never invent customers, testimonials, results, team details or course content. Demonstrations use sample data and are never presented as live customer work.
+- No paid image or video generation, and no final creative assets, without explicit approval.
+- Do not promise a discovery session or meeting booking in CTAs. No booking functionality exists.
+- Pushes to `website-v2` update the Vercel preview and need Mike's approval.
+- No unnecessary dependencies and no wholesale refactoring. `package.json` is intentionally lean. Verify dependencies before deleting code that looks unused.
 - Run `npm run build` and confirm it passes before every commit.
 
 ## Commands

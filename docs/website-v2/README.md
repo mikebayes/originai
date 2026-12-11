@@ -1,19 +1,15 @@
 # Website v2 documentation
 
-Working documents for the Origin AI website redevelopment. All v2 work happens on the `website-v2` branch and is reviewed on its Vercel preview deployment. Production (`main`) stays untouched until Mike approves a release.
+Authoritative working documents for the Origin AI website redevelopment. All v2 work happens on the `website-v2` branch and is reviewed on its Vercel preview deployment. Production (`main`) stays untouched until Mike approves a release.
 
-| File | Purpose | Status |
-|---|---|---|
-| `01-website-strategy.md` | Commercial positioning, audiences, content architecture, conversion strategy | Awaiting brief |
-| `02-creative-brief.md` | Messaging, visual experience, page-level creative direction | Awaiting brief |
-| `03-development-roadmap.md` | Phased build plan, page inventory, URL and redirect map, release checklist | Awaiting brief |
+| File | Purpose |
+|---|---|
+| `01-website-strategy.md` | Commercial positioning, offerings, navigation and site architecture, homepage architecture, industry, training, SEO and conversion strategy |
+| `02-creative-brief.md` | What is preserved, creative direction, visual content types, workshops, asset production rules |
+| `03-development-roadmap.md` | Stage status, current plan, open decisions, decision record, SEO change log, change log |
 
-## Standing constraints
+Source: Origin AI Website V2 Master Strategy, Creative and Development Brief, December 2026.
 
-- The homepage hero design, animation, imagery and layer architecture are preserved. Its messaging and CTAs change.
-- Brand identity, typography and the core colour palette are retained.
-- Approved positioning changes take priority over historical SEO decisions. Ranking risks are flagged, not used as a veto.
-- No unnecessary dependencies and no wholesale technical refactoring.
-- The production build must pass before every commit.
+To find where the project stands, read the stage status and open decisions in the roadmap first.
 
 The numbered files one level up (`docs/01` to `docs/05`) are from the original build and are background only.
