@@ -3,7 +3,7 @@
 A working orientation for any developer joining the Origin AI website. Read this end to end before touching code. Pair with **Origin AI Brand File.md** (same folder) for voice, color, and copy rules that affect what you build.
 
 Owner: Mike Bayes (mike@webwizards.ca)
-Live site: https://originai.ca
+Live site: https://www.originai.ca (canonical host; the apex originai.ca redirects to it)
 Repository: GitHub (originai repo under Mike's account)
 Deployed by: Vercel, auto on push to `main`
 
@@ -152,7 +152,7 @@ Pattern: route in `app/services/<name>/page.tsx` imports a single big `Services<
 
 `main` is the production branch. Pushing to `main` triggers a Vercel deploy. Preview deploys happen on PRs automatically. There is no staging environment by name, the Vercel preview URL on a PR is the staging.
 
-The Vercel project has a connected domain (originai.ca, with `www.` as a redirect to apex). DNS is in Cloudflare. SSL is automatic via Vercel.
+The Vercel project serves the site at the canonical host `www.originai.ca`. The apex `originai.ca` permanently redirects (308) to `www`. Use the `www` form in canonicals, structured data, the sitemap and Open Graph URLs. DNS is in Cloudflare. SSL is automatic via Vercel.
 
 **Resend** is configured for the `send.originai.ca` subdomain (DKIM/SPF/MX records in Cloudflare). Mail from the contact form sends as `Origin AI <noreply@send.originai.ca>` to `mike@originai.ca`, with `Reply-To` set to the form submitter.
 

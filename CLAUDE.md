@@ -1,0 +1,88 @@
+# Origin AI website
+
+Marketing site for Origin AI (https://www.originai.ca), a Winnipeg AI consulting firm. Static Next.js site on Vercel. No CMS, no database, no auth.
+
+## Current initiative: website-v2
+
+A redevelopment of messaging, content architecture, visual experience and conversion strategy. Strategy, creative brief and roadmap live in `docs/website-v2/`. Read them before starting v2 work.
+
+Rules for this initiative:
+
+- All redevelopment work happens on the `website-v2` branch.
+- Never merge into or push to `main` without explicit approval from Mike. `main` is production.
+- Preserve the homepage hero: design, animation, imagery and layer architecture (`HomeHero`, `HeroPhotoLayer`, the grade, scrim, vignette and grain layers, ken-burns and parallax in `styles/hero.css`). Only its messaging and CTAs change.
+- Retain the brand identity, typography and core colour palette.
+- Historical SEO notes in code comments are context, not a veto. Approved changes that support the new commercial positioning take priority. Flag the ranking risk, then proceed as approved.
+- No unnecessary dependencies and no wholesale refactoring. `package.json` is intentionally lean.
+- Run `npm run build` and confirm it passes before every commit.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build and type check. Must pass before committing.
+```
+
+`npm run lint` is defined but ESLint is not installed. Do not rely on it. There are no tests.
+
+## Architecture
+
+- Next.js 15 App Router, React 19, TypeScript strict, vanilla CSS. No Tailwind, no CSS-in-JS.
+- `app/` holds one folder per route: `/`, `/services` (plus `strategy`, `ai-training`, `build`, `managed`), `/approach`, `/team`, `/insights`, `/insights/[slug]`, `/contact`, `/privacy`, `/api/contact`.
+- `app/layout.tsx` loads fonts (`next/font`), imports every stylesheet globally, and holds GA4, Vercel Analytics, Speed Insights and the organization JSON-LD.
+- Service, approach, team and insights index pages are written inline in their `page.tsx`. The homepage composes `Home*` components plus `Proof` and `FinalCTA`.
+- `components/` is flat. About half of the files are legacy and no longer imported (for example `Hero`, `Problem`, `Services*V2*`, `ServicesBuild*`, `TeamPage`, `ApproachPage`). Check for imports before editing a component.
+- `lib/insights.ts` is the only content store: articles as typed block objects, newest first. Rendered by `components/InsightArticle.tsx`.
+- Navigation: `HeroNav` (over page heroes) and `StickyNav` (appears after 70vh), sharing `NavServicesDropdown` and `NavServicesAccordion`. Update both navs and `Footer` when routes change.
+- Motion: add `data-reveal` or `data-reveal-stagger` for scroll reveals (`RevealInit`, `styles/dynamics.css`). Respect `prefers-reduced-motion`.
+- Internal links are plain `<a href>` and images are plain `<img>`. Follow the surrounding pattern unless a change is approved.
+
+### CSS
+
+- Tokens are at the top of `styles/hero.css`. Fonts are exposed as `--font-inter`, `--font-inter-tight`, `--font-jetbrains-mono`.
+- All stylesheets load on every page, so scoping is by class name. Homepage rules are gated on `.home-v2`. Inner pages use `.bp-page` plus a modifier such as `.bp-page--insights`.
+- `styles/services-deep.css` is very large and cascade sensitive. Put new v2 styles in a new, scoped stylesheet rather than appending to it. `app/globals.css` is imported last.
+- Breakpoints are desktop first, mainly `max-width: 900px` and `720px`.
+
+## SEO and integrations
+
+- Canonical host is `https://www.originai.ca`. The apex redirects to `www`. Use the `www` form in canonicals, JSON-LD, sitemap and Open Graph URLs.
+- Each page exports its own `metadata` with title, description and canonical. Service pages carry `Service` JSON-LD, articles carry `BlogPosting`.
+- New routes must be added to `app/sitemap.ts`. Changed or removed URLs need a 301 in `next.config.ts`.
+- Changes to titles, H1s, canonicals or URLs need Mike's approval.
+- Contact form: `components/ContactForm.tsx` posts to `app/api/contact/route.ts`, which sends through Resend. Keep the `website` honeypot field. Only env var: `RESEND_API_KEY` (in `.env.local` for dev, Vercel settings for Preview and Production).
+- GA4 ID `G-4WMTNEFV3C` is wired in the root layout.
+
+## Brand conventions
+
+Full reference: `Origin AI Brand File.md`. Read it before writing any user-facing copy.
+
+- No em dashes anywhere: copy, comments, alt text, docs, commit messages. Use commas, periods or colons.
+- Voice: direct, calm, specific, senior. "We", never "I". Origin builds, ships and owns. It does not "help".
+- Avoid: unlock, leverage, transform, journey, seamless, cutting-edge, AI-powered, supercharge, empower, and similar hype words.
+- Prefer prose to bullet lists in site copy.
+- Colour: dark warm backgrounds, cream text, teal accent `#5DA89C`. Brass accents are reserved for the Strategy and Build service contexts. No bright blue, red, orange, purple or pink.
+- Type: Inter Tight for headlines (weight 500), Inter for body, JetBrains Mono for all-caps eyebrows and meta.
+- Imagery: no stock photos of people, no robots or brain-circuit visuals. Abstract, warm, dark, conceptual.
+
+## Asset naming
+
+- Everything in `public/` uses kebab-case lowercase names with no spaces. Vercel runs on Linux and is case sensitive, Windows is not, so a wrong case works locally and breaks in production.
+- A few legacy files break this rule (`MB.avif`, `CB.avif`, `AI Assist.png`). Do not copy the pattern. Rename only together with every reference.
+- Images go in `public/images/` (article covers in `public/images/insights/`, 1672 x 941), logos in `public/logos/`, video in `public/videos/` with a poster image.
+- Compress before committing. Prefer AVIF, WebP or JPEG over large PNGs.
+- `assets/` and `claude_design_files/` are source and reference material, not served.
+
+## Deployment
+
+- GitHub: `mikebayes/originai`. Vercel deploys `main` to production automatically on push.
+- Every push to any other branch gets a Vercel preview deployment. The `website-v2` preview is the review environment.
+- Do not push, merge or deploy unless Mike asks. Never force push.
+- Commit messages: plain sentences, no em dashes.
+
+## Other documentation
+
+- `Origin AI Developer Handoff.md`: earlier orientation. Its project structure section predates the inline page rewrites, so trust this file and the code where they differ.
+- `Origin AI PPC Brief.md`: paid search context.
+- `docs/01` to `docs/05`: planning documents from the original build. Background only.
