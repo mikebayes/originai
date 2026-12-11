@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import HomeHero from "@/components/HomeHero";
+import HomeRestPlaceholder from "@/components/HomeRestPlaceholder";
 import HomeOutcomes from "@/components/HomeOutcomes";
+import { HERO_VARIANT } from "@/lib/home-hero";
 import HomeAtWork from "@/components/HomeAtWork";
 import HomeHowWeWork from "@/components/HomeHowWeWork";
 import HomeOfferings from "@/components/HomeOfferings";
@@ -53,6 +55,9 @@ export default function HomePage() {
   return (
     <main className="home-v2">
       <HomeHero />
+      {/* TEMPORARY: visual rest between the photographic hero and the
+          photographic outcomes sequence. Hero trial only. */}
+      {HERO_VARIANT === "photo" ? <HomeRestPlaceholder /> : null}
       <HomeOutcomes />
       <HomeAtWork />
       <HomeHowWeWork />

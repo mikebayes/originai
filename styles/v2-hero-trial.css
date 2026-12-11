@@ -1,0 +1,280 @@
+/* Origin AI website-v2: photographic hero TRIAL (branch hero-photo-trial).
+
+   Everything here applies only when the homepage hero carries the
+   `hero--photo` modifier, which HomeHero adds when HERO_VARIANT in
+   lib/home-hero.ts is "photo". Set it to "mountain" and none of these
+   rules match: the preserved hero in styles/hero.css is untouched.
+
+   Contents:
+     1. Photo and darkening layers
+     2. Agent activity card
+     3. Narrow screens
+     4. Temporary rest section between the hero and the outcomes sequence
+*/
+
+/* ─── 1. Photo and darkening layers ──────────────────────────────── */
+
+.hero--photo .v2-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero--photo .v2-hero-photo img {
+  object-fit: cover;
+  /* The two people sit centre right, faces in the upper quarter.
+     Weighted right and up so neither face is cropped as the viewport
+     narrows. */
+  object-position: 70% 28%;
+}
+
+/* Overall tint toward the site background so the photo sits back.
+   The photo is evenly exposed on purpose, so all darkening is here. */
+.hero--photo .v2-hero-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(5, 10, 12, 0.22);
+}
+
+/* Left to right scrim behind the copy, plus a band at the top for the
+   navigation. Clears before it reaches the people. */
+.hero--photo .v2-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 10, 12, 0.9) 0%,
+      rgba(5, 10, 12, 0.84) 24%,
+      rgba(5, 10, 12, 0.66) 40%,
+      rgba(5, 10, 12, 0.3) 54%,
+      rgba(5, 10, 12, 0) 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 10, 12, 0.72) 0%,
+      rgba(5, 10, 12, 0.3) 11%,
+      rgba(5, 10, 12, 0) 22%
+    );
+}
+
+/* The bottom fade into the site background is the existing
+   `.hero::after` rule in styles/dynamics.css. It already ends on
+   #050a0c, the same colour the rest section starts on. */
+
+/* ─── 2. Agent activity card ─────────────────────────────────────── */
+
+.v2-hero-card {
+  position: absolute;
+  right: 56px;
+  bottom: 76px;
+  width: 344px;
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 42%),
+    rgba(9, 16, 18, 0.8);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--v2-ink);
+}
+.v2-hero-card p,
+.v2-hero-card ul {
+  margin: 0;
+  padding: 0;
+}
+.v2-hero-card ul {
+  list-style: none;
+}
+.v2-hero-card-title {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  padding-bottom: 6px;
+}
+.v2-hero-card-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--v2-line);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.v2-hero-card-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.v2-hero-card-label {
+  font-weight: 500;
+}
+.v2-hero-card-status {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+.v2-hero-card-foot {
+  padding-top: 11px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Motion: card in, rows one at a time, footer, then one slow pulse.
+   Only when the visitor has not asked for reduced motion. Without it
+   the card is simply there, complete. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-hero-card {
+    animation: v2-hero-card-in 700ms var(--v2-ease) 500ms both;
+  }
+  .v2-hero-card-row {
+    animation: v2-hero-row-in 500ms var(--v2-ease) both;
+    animation-delay: calc(1100ms + var(--n, 0) * 320ms);
+  }
+  .v2-hero-card-foot {
+    animation: v2-hero-row-in 500ms var(--v2-ease) 2100ms both;
+  }
+  .v2-hero-card-row:first-child .v2-hero-card-dot {
+    animation: v2-hero-dot 4.2s ease-in-out 3s infinite;
+  }
+}
+@keyframes v2-hero-card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v2-hero-row-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v2-hero-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ─── 3. Narrow screens ──────────────────────────────────────────── */
+
+@media (max-width: 1200px) {
+  .v2-hero-card {
+    right: 32px;
+    width: 320px;
+  }
+  /* Narrower supporting line so it stays off the people. */
+  .hero--photo .sub {
+    max-width: 42ch;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Stronger overall scrim: the copy now runs the full width. A lighter
+     window is left near the top so the faces stay clear. */
+  .hero--photo .v2-hero-photo img {
+    object-position: 75% 0%;
+  }
+  .hero--photo .v2-hero-tint {
+    background: rgba(5, 10, 12, 0.36);
+  }
+  .hero--photo .v2-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 10, 12, 0.62) 0%,
+      rgba(5, 10, 12, 0.12) 12%,
+      rgba(5, 10, 12, 0.1) 26%,
+      rgba(5, 10, 12, 0.74) 42%,
+      rgba(5, 10, 12, 0.88) 100%
+    );
+  }
+  /* Copy sits in the lower part, under the faces. The card follows the
+     copy in the normal flow, full width inside the margins. */
+  .hero--photo {
+    height: auto;
+    min-height: max(100vh, 720px);
+    min-height: max(100svh, 720px);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero--photo .hero-content {
+    flex: 1;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 28px;
+    padding-top: 230px;
+    padding-bottom: 72px;
+  }
+  .hero--photo .hero-copy {
+    margin-top: 0;
+  }
+  .v2-hero-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 440px;
+  }
+}
+
+/* Phones: the card crowds the first screen, so it is hidden and the
+   hero keeps to one screen. */
+@media (max-width: 480px) {
+  .v2-hero-card {
+    display: none;
+  }
+}
+
+/* ─── 4. Temporary rest section ──────────────────────────────────────
+   TEMPORARY PLACEHOLDER, to be replaced. A calm, photo-free band
+   between the photographic hero and the photographic outcomes
+   sequence. Starts and ends on the site background so there is no seam
+   on either side. */
+
+.v2-rest {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  padding: var(--v2-section) 0;
+  background:
+    radial-gradient(
+      70% 60% at 22% 50%,
+      rgba(93, 168, 156, 0.07) 0%,
+      rgba(93, 168, 156, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      var(--v2-bg) 0%,
+      var(--v2-bg-raised) 50%,
+      var(--v2-bg) 100%
+    );
+}
+/* Left edge lines up with the hero copy above and the outcomes heading
+   below, which both sit on the page padding and not the centred wrap. */
+.v2-rest .v2-wrap {
+  width: 100%;
+  max-width: none;
+}
+.v2-rest .v2-lede {
+  margin-top: 22px;
+}
+@media (max-width: 900px) {
+  .v2-rest {
+    min-height: 0;
+    padding: 96px 0;
+  }
+  .v2-rest .v2-wrap {
+    padding: 0 20px;
+  }
+}

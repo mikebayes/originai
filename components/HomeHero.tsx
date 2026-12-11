@@ -1,7 +1,10 @@
 import HeroNav from "./HeroNav";
 import HeroPhotoLayer from "./HeroPhotoLayer";
 import ScrollIndicator from "./ScrollIndicator";
+import HeroAgentCard from "./HeroAgentCard";
+import Image from "next/image";
 import Link from "next/link";
+import { HERO_PHOTO, HERO_VARIANT } from "@/lib/home-hero";
 import { PRIMARY_CTA } from "@/lib/navigation";
 
 /**
@@ -18,14 +21,44 @@ import { PRIMARY_CTA } from "@/lib/navigation";
  *
  * Changed in v2: supporting line, both CTAs, and the corner caption
  * (was a stale "Now booking, Q2 engagements" availability note).
+ *
+ * TRIAL (branch hero-photo-trial): HERO_VARIANT in lib/home-hero.ts
+ * chooses the background. "mountain" is the preserved hero exactly as
+ * before. "photo" swaps the photo layer and its darkening layers for a
+ * photograph of people at work and adds an agent activity card. Copy,
+ * buttons and navigation are identical in both. Styles for the photo
+ * variant are in styles/v2-hero-trial.css.
  */
 export default function HomeHero() {
+  const photo = HERO_VARIANT === "photo";
   return (
-    <section className="hero" data-screen-label="Hero">
-      <HeroPhotoLayer />
-      <div className="hero-grade" aria-hidden="true" />
-      <div className="hero-scrim" aria-hidden="true" />
-      <div className="hero-vignette" aria-hidden="true" />
+    <section
+      className={photo ? "hero hero--photo" : "hero"}
+      data-screen-label="Hero"
+    >
+      {photo ? (
+        <>
+          <div className="v2-hero-photo">
+            <Image
+              src={HERO_PHOTO.src}
+              alt={HERO_PHOTO.alt}
+              fill
+              priority
+              sizes="100vw"
+              quality={80}
+            />
+          </div>
+          <div className="v2-hero-tint" aria-hidden="true" />
+          <div className="v2-hero-scrim" aria-hidden="true" />
+        </>
+      ) : (
+        <>
+          <HeroPhotoLayer />
+          <div className="hero-grade" aria-hidden="true" />
+          <div className="hero-scrim" aria-hidden="true" />
+          <div className="hero-vignette" aria-hidden="true" />
+        </>
+      )}
       <div className="hero-grain" aria-hidden="true" />
 
       <HeroNav />
@@ -52,6 +85,7 @@ export default function HomeHero() {
             </a>
           </div>
         </div>
+        {photo ? <HeroAgentCard /> : null}
       </div>
 
       <div className="hero-corner-right">

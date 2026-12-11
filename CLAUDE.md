@@ -18,7 +18,7 @@ Rules for this initiative:
 
 - All redevelopment work happens on the `website-v2` branch.
 - Never merge into or push to `main` without explicit approval from Mike. `main` is production.
-- Preserve the homepage hero: design, animation, imagery and layer architecture (`HomeHero`, `HeroPhotoLayer`, the grade, scrim, vignette and grain layers, ken-burns and parallax in `styles/hero.css`). Only its messaging and CTAs change.
+- Preserve the homepage hero: design, animation, imagery and layer architecture (`HomeHero`, `HeroPhotoLayer`, the grade, scrim, vignette and grain layers, ken-burns and parallax in `styles/hero.css`). Only its messaging and CTAs change. Exception: the `hero-photo-trial` branch tests a photographic hero behind `HERO_VARIANT` in `lib/home-hero.ts` (styles in `styles/v2-hero-trial.css`). Set it to "mountain" to get the preserved hero back. Do not delete either variant.
 - Retain the brand identity, typography and core colour palette.
 - Historical SEO notes in code comments are context, not a veto. Approved changes that support the new commercial positioning take priority. Flag the ranking risk, then proceed as approved.
 - Do not redesign the customer logo and testimonial section (`Proof`) or the team and principles section (`HomeAbout`) without approval.
