@@ -1,101 +1,10 @@
 /* Origin AI website-v2: new homepage sections.
-   Outcomes, AI at Work (placeholder), How We Work (placeholder),
+   AI at Work (placeholder), How We Work (placeholder),
    Offerings, Industries. Every selector is `v2-` prefixed. Tokens and
    primitives come from v2-shared.css. The hero, Proof and HomeAbout
    sections are preserved and styled elsewhere. */
 
-/* ═══ 2. BUSINESS OUTCOMES ═════════════════════════════════════════ */
-
-.v2-outcomes {
-  position: relative;
-  background: linear-gradient(180deg, #050a0c 0%, #060d0f 100%);
-  padding: var(--v2-section) 0;
-}
-.v2-outcomes-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(48px, 7vw, 112px);
-  align-items: start;
-}
-.v2-outcomes-head {
-  position: sticky;
-  top: 128px;
-}
-.v2-outcomes-head .v2-lede {
-  margin-top: 26px;
-  max-width: 38ch;
-}
-.v2-outcomes-link {
-  margin-top: 30px;
-}
-
-.v2-outcomes-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--v2-line);
-}
-.v2-outcome {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 8px;
-  padding: 38px 0 40px;
-  border-top: 1px solid var(--v2-line);
-  transition: border-color 300ms ease-out;
-}
-.v2-outcome-num {
-  padding-top: 11px;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--v2-ink-3);
-  transition: color 300ms ease-out;
-}
-.v2-outcome-title {
-  font-weight: 500;
-  font-size: clamp(26px, 2.7vw, 38px);
-  line-height: 1.12;
-  letter-spacing: -0.014em;
-  color: var(--v2-ink);
-  margin: 0;
-}
-.v2-outcome-body {
-  margin: 14px 0 0;
-  max-width: 50ch;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--v2-ink-2);
-  text-wrap: pretty;
-}
-.v2-outcome-work {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 0;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
-}
-.v2-outcome-work li:not(:last-child)::after {
-  content: "·";
-  margin: 0 10px;
-  color: rgba(93, 168, 156, 0.8);
-}
-.v2-outcome-link {
-  margin-top: 22px;
-}
-@media (hover: hover) {
-  .v2-outcome:hover {
-    border-top-color: rgba(93, 168, 156, 0.55);
-  }
-  .v2-outcome:hover .v2-outcome-num {
-    color: var(--accent);
-  }
-}
+/* Section 2, business outcomes, lives in v2-outcomes.css. */
 
 /* ═══ 3. AI AT WORK (placeholder) ══════════════════════════════════ */
 
@@ -814,24 +723,6 @@
 }
 
 @media (max-width: 900px) {
-  .v2-outcomes-grid {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-  .v2-outcomes-head {
-    position: static;
-  }
-  .v2-outcome {
-    grid-template-columns: 40px minmax(0, 1fr);
-    padding: 28px 0 30px;
-  }
-  .v2-outcome-num {
-    padding-top: 8px;
-  }
-  .v2-outcome-body {
-    font-size: 16px;
-  }
-
   .v2-stage-body {
     grid-template-columns: 1fr;
   }
@@ -944,9 +835,7 @@
   }
   .v2-ind,
   .v2-ind-media,
-  .v2-ind-apps,
-  .v2-outcome,
-  .v2-outcome-num {
+  .v2-ind-apps {
     transition: none;
   }
 }

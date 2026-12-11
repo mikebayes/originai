@@ -55,6 +55,7 @@ import "../styles/home-v2.css";
 // then the new homepage sections. All selectors are v2- prefixed.
 import "../styles/v2-shared.css";
 import "../styles/v2-home.css";
+import "../styles/v2-outcomes.css";
 
 // Global resets (loaded last so they don't get overridden)
 import "./globals.css";

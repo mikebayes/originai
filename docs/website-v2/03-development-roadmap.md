@@ -145,6 +145,7 @@ If approved, the same wording updates the Open Graph defaults, and the organizat
 | 2026-12-10 | Preview contact form submissions do not send real email by default. Controlled end-to-end testing is arranged separately (`CONTACT_PREVIEW_SEND`). |
 | 2026-12-10 | Team section and portraits preserved for now. Team imagery and composition handled separately. |
 | 2026-12-10 | Workshop sequence approved: AI at Work first, then How We Work. Both stay as placeholders through Stage 1. |
+| 2026-12-11 | Business outcomes section shows a person at work in each panel, with a small interface card showing what the agent did and where the person reviews or approves. Mike supplied the four photographs and the card content. No "computer vision" decoration around people. |
 | 2026-12-10 | Button labels omit the trailing period of the approved CTA sentence ("Let's talk about your business"). Claude's choice for buttons with an arrow, open to correction. |
 
 ## Actions outside the repository (for Mike)
@@ -175,4 +176,5 @@ Record every significant title, description, H1 and URL change here: date, page,
 | 2026-12-10 | `8b933f9` | Branch setup: CLAUDE.md, v2 docs directory, canonical domain corrected in Developer Handoff |
 | 2026-12-10 | `7636457` | Strategy, creative brief and roadmap populated from the master brief |
 | 2026-12-10 | merge | `seo/og-metadata-fix` merged into `website-v2` |
-| 2026-12-10 | Stage 1 commit | Homepage v2 sections, shared navigation config, preview safety, metadata gaps closed, CTA labels standardized |
+| 2026-12-10 | `2f233e2` | Homepage v2 sections, shared navigation config, preview safety, metadata gaps closed, CTA labels standardized |
+| 2026-12-11 | Outcomes sequence commit | Business outcomes section rebuilt as a pinned photo sequence. Four supplied photographs in `public/images/outcomes/`, each with an example interface card. Content in `lib/home-outcomes.ts`, styles in `styles/v2-outcomes.css`. Card text is placeholder demo content with fictional sample data, each card labelled "Example". Homepage body now uses `overflow-x: clip` so sticky positioning works. |

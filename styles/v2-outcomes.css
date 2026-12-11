@@ -1,0 +1,662 @@
+/* Origin AI website-v2: homepage section 2, business outcomes.
+   A short intro, a sequence of four photo panels, and a closing text
+   row. Markup: components/HomeOutcomes.tsx and HomeOutcomesSequence.tsx.
+   Content: lib/home-outcomes.ts.
+
+   The sequence has three presentations, chosen here by media query:
+
+     STACKED  (default)  photo on top, copy, then the card. Phones,
+                         narrow tablets and portrait screens.
+     OVERLAY             wide landscape screens. Each panel is a full
+                         viewport with the photo behind the copy.
+     PINNED              OVERLAY plus motion allowed. Panels sit on top
+                         of each other inside a sticky viewport and
+                         crossfade as the page scrolls.
+
+   The PINNED query is repeated in HomeOutcomesSequence.tsx
+   (PINNED_QUERY). Keep the two in step. */
+
+.v2-outcomes {
+  position: relative;
+  background: var(--v2-bg);
+  padding: var(--v2-section) 0 0;
+}
+.v2-outcomes-intro {
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.v2-outcomes-link {
+  margin-top: 26px;
+}
+
+.v2-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ─── Outcome text primitives (panels and closing row) ───────────── */
+
+.v2-outcome-work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.v2-outcome-work li:not(:last-child)::after {
+  content: "·";
+  margin: 0 10px;
+  color: rgba(93, 168, 156, 0.8);
+}
+
+/* ─── Sequence: STACKED (default) ────────────────────────────────── */
+
+.v2-seq {
+  position: relative;
+}
+.v2-seq-panels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.v2-panel {
+  position: relative;
+  padding-bottom: 56px;
+}
+.v2-panel + .v2-panel {
+  padding-top: 8px;
+}
+.v2-panel-bg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--v2-bg-raised);
+}
+.v2-panel-media {
+  position: absolute;
+  inset: 0;
+}
+.v2-panel-media img {
+  object-fit: cover;
+  /* Subjects sit right of centre. Per-panel anchors keep faces in frame. */
+  object-position: var(--v2-pos-stacked, 80% 30%);
+}
+/* A light version of the site tint, and a fade into the page below. */
+.v2-panel-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 10, 12, 0) 62%, var(--v2-bg) 100%),
+    rgba(5, 10, 12, 0.22);
+}
+.v2-panel--admin { --v2-pos-stacked: 88% 30%; }
+.v2-panel--operations { --v2-pos-stacked: 92% 30%; }
+.v2-panel--estimating { --v2-pos-stacked: 84% 30%; }
+.v2-panel--leadership { --v2-pos-stacked: 100% 20%; }
+
+.v2-panel-inner {
+  padding: 22px var(--v2-pad) 0;
+}
+.v2-panel-count {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.v2-panel-title {
+  font-weight: 500;
+  font-size: clamp(28px, 3.3vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+  color: var(--v2-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.v2-panel-body {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  text-wrap: pretty;
+}
+.v2-panel-work {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* ─── Interface card ─────────────────────────────────────────────── */
+
+.v2-card {
+  position: relative;
+  width: auto;
+  max-width: 360px;
+  margin: 28px var(--v2-pad) 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 14px;
+  background: rgba(8, 14, 16, 0.86);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-family: var(--font-inter), sans-serif;
+  color: var(--v2-ink);
+}
+.v2-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid var(--v2-line);
+}
+.v2-card-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(93, 168, 156, 0.18);
+}
+.v2-card-title {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+}
+.v2-card-tag {
+  margin-left: auto;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.v2-card p,
+.v2-card dl,
+.v2-card dd,
+.v2-card ul {
+  margin: 0;
+  padding: 0;
+}
+.v2-card ul {
+  list-style: none;
+}
+
+/* A line with a pass or flag mark. */
+.v2-card-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.86);
+}
+.v2-card-line + .v2-card-line {
+  margin-top: 9px;
+}
+.v2-card-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-top: 0.5px;
+}
+.v2-card-mark svg {
+  width: 11px;
+  height: 11px;
+}
+.v2-card-line.is-pass .v2-card-mark {
+  background: rgba(93, 168, 156, 0.18);
+  color: var(--accent);
+}
+.v2-card-line.is-flag .v2-card-mark {
+  background: rgba(197, 164, 126, 0.2);
+  color: var(--v2-brass);
+}
+.v2-card-line.is-flag {
+  color: #e3cfb3;
+}
+
+/* fields */
+.v2-card-fields {
+  margin-bottom: 14px;
+}
+.v2-card-fields > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  font-size: 13.5px;
+}
+.v2-card-fields dt {
+  color: rgba(255, 255, 255, 0.58);
+}
+.v2-card-fields dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.v2-card-fields + .v2-card-line {
+  padding-top: 13px;
+  border-top: 1px solid var(--v2-line);
+}
+
+/* message */
+.v2-card-message {
+  margin-bottom: 13px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+.v2-card-message p + p {
+  margin-top: 6px;
+}
+.v2-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.v2-card-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--v2-line-strong);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+}
+.v2-card-btn.is-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: #06110f;
+}
+
+/* stats */
+.v2-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.v2-card-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.v2-card-stats dd {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.v2-card-stats dt {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.6);
+}
+.v2-card-summary {
+  margin-top: 14px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid var(--v2-line);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Progress indicator: only used when pinned. */
+.v2-seq-progress {
+  display: none;
+}
+
+/* STACKED on tablets: wider photo, copy and card side by side. */
+@media (min-width: 700px) {
+  .v2-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding-bottom: 72px;
+  }
+  .v2-panel-bg {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+  .v2-panel-inner {
+    padding-top: 28px;
+  }
+  .v2-card {
+    width: 340px;
+    margin-top: 34px;
+    margin-left: 0;
+  }
+}
+
+/* ─── Sequence: OVERLAY (wide landscape screens) ─────────────────── */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+  .v2-seq {
+    --v2-copy-w: clamp(330px, 30vw, 450px);
+    --v2-panel-h: max(100vh, 600px);
+  }
+  .v2-panel,
+  .v2-panel + .v2-panel {
+    display: block;
+    height: var(--v2-panel-h);
+    padding: 0;
+    overflow: hidden;
+    background: var(--v2-bg);
+  }
+  .v2-panel-bg {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .v2-panel-media img {
+    object-position: var(--v2-pos, 70% 30%);
+  }
+  /* The photos are evenly exposed. All darkening happens here:
+     an overall tint in the site background colour, a left-to-right
+     scrim behind the copy, and soft top and bottom edges. */
+  .v2-panel-shade {
+    background:
+      linear-gradient(
+        180deg,
+        var(--v2-bg) 0%,
+        rgba(5, 10, 12, 0) 16%,
+        rgba(5, 10, 12, 0) 80%,
+        var(--v2-bg) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(5, 10, 12, 0.95) 0%,
+        rgba(5, 10, 12, 0.9) calc(var(--v2-pad) + var(--v2-copy-w)),
+        rgba(5, 10, 12, 0.5) calc(var(--v2-pad) + var(--v2-copy-w) + 16vw),
+        rgba(5, 10, 12, 0) calc(var(--v2-pad) + var(--v2-copy-w) + 36vw)
+      ),
+      rgba(5, 10, 12, 0.3);
+  }
+  .v2-panel-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    max-width: calc(var(--v2-max) + 2 * var(--v2-pad) + 12vw);
+    margin: 0 auto;
+    padding: 0 var(--v2-pad);
+  }
+  .v2-panel-copy {
+    width: var(--v2-copy-w);
+  }
+
+  /* Card: lower right by default. Each panel sets its own position so
+     the card never sits on a face, a hand or the device in use. */
+  .v2-card {
+    position: absolute;
+    z-index: 1;
+    width: clamp(310px, 24vw, 350px);
+    margin: 0;
+    inset: var(--v2-card-inset, auto 4vw 8vh auto);
+  }
+  /* admin: her hand, mouse and monitor fill the lower right, so the
+     card sits lower centre, over the chair back. */
+  .v2-panel--admin {
+    --v2-pos: 80% 30%;
+    --v2-card-inset: auto auto 7vh 34vw;
+  }
+  .v2-panel--operations {
+    --v2-pos: 88% 30%;
+    --v2-card-inset: auto 3vw 3vh auto;
+  }
+  .v2-panel--estimating {
+    --v2-pos: 78% 30%;
+    --v2-card-inset: auto 3vw 7vh auto;
+  }
+  /* leadership: the laptop fills the lower right, so the card sits
+     upper right over the whiteboard. */
+  .v2-panel--leadership {
+    --v2-pos: 100% 20%;
+    --v2-card-inset: 14vh 2.5vw auto auto;
+  }
+  .v2-panel--leadership .v2-card {
+    width: clamp(290px, 21.5vw, 320px);
+  }
+}
+
+/* Narrower landscape screens: smaller cards so they stay clear of
+   faces and hands as the photo crops in. */
+@media (min-width: 1000px) and (max-width: 1199px) and (min-aspect-ratio: 5/4) {
+  .v2-card {
+    width: 290px;
+  }
+  .v2-panel--admin {
+    --v2-card-inset: auto auto 4vh 34vw;
+  }
+  .v2-panel--leadership .v2-card {
+    width: 264px;
+  }
+  /* operations: a tighter card, so it stays below the hand and scanner. */
+  .v2-panel--operations {
+    --v2-card-inset: auto 3vw 1.5vh auto;
+  }
+  .v2-panel--operations .v2-card {
+    padding: 13px 15px 14px;
+  }
+  .v2-panel--operations .v2-card-head {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  .v2-panel--operations .v2-card-message {
+    margin-bottom: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .v2-panel--operations .v2-card-actions {
+    margin-top: 10px;
+  }
+  .v2-panel--operations .v2-card-btn {
+    height: 30px;
+  }
+  .v2-panel--leadership .v2-card-stats dd {
+    font-size: 22px;
+  }
+}
+
+/* ─── Sequence: PINNED (OVERLAY plus motion allowed) ─────────────── */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) and (prefers-reduced-motion: no-preference) {
+  /* One viewport of scroll per panel, plus the viewport itself. */
+  .v2-seq {
+    height: calc((var(--v2-seq-count) + 1) * var(--v2-panel-h));
+  }
+  .v2-seq-sticky {
+    position: sticky;
+    top: 0;
+    height: var(--v2-panel-h);
+    overflow: hidden;
+    background: var(--v2-bg);
+  }
+  .v2-panel,
+  .v2-panel + .v2-panel {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    z-index: 1;
+    background: none;
+    pointer-events: none;
+  }
+  .v2-panel.is-active {
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  /* Photo crossfade. The incoming photo fades in over the outgoing
+     one, which stays put underneath and is dropped once covered, so
+     the picture never dips to black mid-fade. */
+  .v2-panel-bg {
+    opacity: 0;
+    transition: opacity 0s linear 520ms;
+  }
+  .v2-panel.is-active .v2-panel-bg {
+    opacity: 1;
+    transition: opacity 520ms ease;
+  }
+
+  .v2-panel-copy,
+  .v2-card {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 180ms ease,
+      transform 0s linear 180ms;
+  }
+  .v2-panel.is-active .v2-panel-copy,
+  .v2-panel.is-active .v2-card {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 460ms ease 200ms,
+      transform 620ms var(--v2-ease) 200ms;
+  }
+  .v2-panel.is-active .v2-card {
+    transition-delay: 340ms;
+  }
+
+  .v2-seq-progress {
+    position: absolute;
+    z-index: 3;
+    left: max(var(--v2-pad), calc((100vw - var(--v2-max) - 12vw) / 2));
+    bottom: 5vh;
+    display: flex;
+    gap: 6px;
+    margin-left: -4px;
+  }
+  .v2-seq-progress button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 32px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .v2-seq-progress button span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: background-color 300ms ease;
+  }
+  .v2-seq-progress button:hover span {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .v2-seq-progress button.is-active span {
+    background: var(--accent);
+  }
+  .v2-seq-progress button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ─── Closing row: the fifth outcome ─────────────────────────────── */
+
+.v2-outcome--closing {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+  margin: clamp(56px, 7vw, 104px) 0 0;
+  padding: 40px 0 var(--v2-section);
+  border-top: 1px solid var(--v2-line);
+}
+.v2-outcome-num {
+  padding-top: 11px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.v2-outcome-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 56px;
+  align-items: start;
+}
+.v2-outcome-main > * {
+  grid-column: 2;
+}
+.v2-outcome-title {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  font-weight: 500;
+  font-size: clamp(28px, 3.3vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+  color: var(--v2-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.v2-outcome-body {
+  margin: 6px 0 0;
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--v2-ink-2);
+  text-wrap: pretty;
+}
+.v2-outcome-link {
+  margin-top: 22px;
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .v2-outcome--closing {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding-top: 30px;
+  }
+  .v2-outcome-num {
+    padding-top: 8px;
+  }
+  .v2-outcome-main {
+    display: block;
+  }
+  .v2-outcome-body {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .v2-panel-body {
+    font-size: 16px;
+  }
+}
+
+/* ─── Sticky support ─────────────────────────────────────────────── */
+
+/* app/globals.css sets `overflow-x: hidden` on body to stop sideways
+   scroll. That turns body into a scroll container, which silently
+   disables `position: sticky` for everything inside it. `clip` crops
+   the same overflow without creating a scroll container. Homepage only. */
+body:has(main.home-v2) {
+  overflow-x: clip;
+}

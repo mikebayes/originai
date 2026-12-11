@@ -46,6 +46,7 @@ npm run build    # production build and type check. Must pass before committing.
 - `app/layout.tsx` loads fonts (`next/font`), imports every stylesheet globally, and holds GA4, Vercel Analytics, Speed Insights and the organization JSON-LD.
 - Service, approach, team and insights index pages are written inline in their `page.tsx`.
 - The v2 homepage composes `HomeHero`, `HomeOutcomes`, `HomeAtWork`, `HomeHowWeWork`, `HomeOfferings`, `HomeIndustries`, `Proof`, `HomeAbout`, `FinalCTA`. `HomeAtWork` and `HomeHowWeWork` are placeholders pending creative workshops, and industry imagery is placeholder too.
+- `HomeOutcomes` wraps `HomeOutcomesSequence`, a pinned scroll sequence of four photo panels. All of its copy, images and example card content are in `lib/home-outcomes.ts`. The pinned media query appears in both `styles/v2-outcomes.css` and the component, so change them together. `position: sticky` only works on the homepage because `v2-outcomes.css` switches body to `overflow-x: clip` there.
 - `components/` is flat. About half of the files are legacy and no longer imported (for example `Hero`, `Problem`, `Services*V2*`, `ServicesBuild*`, `TeamPage`, `ApproachPage`). Check for imports before editing a component.
 - `lib/insights.ts` is the only content store: articles as typed block objects, newest first. Rendered by `components/InsightArticle.tsx`.
 - Navigation is defined once in `lib/navigation.ts` and rendered by `HeroNav` (over page heroes), `StickyNav` (appears after 70vh), `NavDropdown`, `NavAccordion` and `Footer`. Change routes and labels there. Destinations are interim until the new pages exist.
@@ -58,7 +59,7 @@ npm run build    # production build and type check. Must pass before committing.
 
 - Tokens are at the top of `styles/hero.css`. Fonts are exposed as `--font-inter`, `--font-inter-tight`, `--font-jetbrains-mono`.
 - All stylesheets load on every page, so scoping is by class name. Homepage rules are gated on `.home-v2`. Inner pages use `.bp-page` plus a modifier such as `.bp-page--insights`.
-- v2 styles live in `styles/v2-shared.css` (tokens, primitives, nav additions) and `styles/v2-home.css` (new homepage sections). Every selector is `v2-` prefixed. Add further `v2-*.css` files per page type.
+- v2 styles live in `styles/v2-shared.css` (tokens, primitives, nav additions), `styles/v2-home.css` (new homepage sections) and `styles/v2-outcomes.css` (the outcomes photo sequence). Every selector is `v2-` prefixed. Add further `v2-*.css` files per page type.
 - `styles/services-deep.css` is very large and cascade sensitive. Do not append v2 styles to it. `app/globals.css` is imported last.
 - Breakpoints are desktop first, mainly `max-width: 900px` and `720px`.
 
