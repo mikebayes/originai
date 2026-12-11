@@ -403,6 +403,29 @@
     --v2-drift-x: -0.5%;
     --v2-drift-y: -0.3%;
   }
+  /* A wide photo that has to cover a tall phone screen is enlarged
+     nearly four times and reads as zoomed in. Here it only fills the
+     upper part of the hero, about half that size, and fades into the
+     site background where the copy begins. The fades are the same for
+     every scene. */
+  .v2-scene-canvas {
+    --w: max(100cqw, calc(60cqh * var(--ar)));
+    --h: calc(var(--w) / var(--ar));
+    top: 44px;
+  }
+  .v2-scene-canvas::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      var(--v2-bg) 0%,
+      rgba(5, 10, 12, 0) 10%,
+      rgba(5, 10, 12, 0) 52%,
+      var(--v2-bg) 96%
+    );
+  }
   .v2-hero-ind {
     left: 20px;
     right: 20px;

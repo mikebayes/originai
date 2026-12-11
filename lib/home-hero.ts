@@ -82,6 +82,8 @@ export type HeroScene = {
   /**
    * Crop per breakpoint: desktop, tablet (1200px and below) and mobile
    * (900px and below). `scale` enlarges the photo around `origin`.
+   * On mobile the photo is a band across the top of the hero, not the
+   * full height, so only x matters there: y is ignored.
    */
   crop: { desktop: HeroCrop; tablet: HeroCrop; mobile: HeroCrop };
   /** Point in the photo the scale is anchored on, as CSS percentages. */
@@ -124,7 +126,7 @@ export const HERO_SCENES: HeroScene[] = [
     crop: {
       desktop: { x: 0.7, y: 0.28, scale: 1 },
       tablet: { x: 0.7, y: 0.28, scale: 1 },
-      mobile: { x: 0.75, y: 0, scale: 1 },
+      mobile: { x: 0.9, y: 0, scale: 1 },
     },
     origin: "70% 30%",
     grade: {
@@ -146,7 +148,7 @@ export const HERO_SCENES: HeroScene[] = [
     crop: {
       desktop: { x: 0.8, y: 0, scale: 1.16 },
       tablet: { x: 0.85, y: 0, scale: 1.14 },
-      mobile: { x: 0.88, y: 0, scale: 1.1 },
+      mobile: { x: 1, y: 0, scale: 1 },
     },
     origin: "82% 6%",
     grade: {
