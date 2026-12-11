@@ -51,6 +51,10 @@ import "../styles/dynamics.css";
 // Homepage styles. Every selector is gated on .home-v2, which the
 // homepage carries, so other routes are unaffected.
 import "../styles/home-v2.css";
+// website-v2 redevelopment. Shared tokens, primitives and nav additions,
+// then the new homepage sections. All selectors are v2- prefixed.
+import "../styles/v2-shared.css";
+import "../styles/v2-home.css";
 
 // Global resets (loaded last so they don't get overridden)
 import "./globals.css";
@@ -58,6 +62,7 @@ import "./globals.css";
 import StickyNav from "@/components/StickyNav";
 import RevealInit from "@/components/RevealInit";
 import { pageOpenGraph } from "@/lib/open-graph";
+import { IS_PRODUCTION } from "@/lib/env";
 
 const SEO_TITLE = "AI Consulting & Custom AI Software in Winnipeg | Origin AI";
 const SEO_DESCRIPTION =
@@ -77,12 +82,16 @@ export const metadata: Metadata = {
   // Same values as before. Child pages call pageOpenGraph with their own
   // title, description, and canonical URL; see lib/open-graph.ts.
   openGraph: pageOpenGraph(SEO_TITLE, SEO_DESCRIPTION, SITE_URL),
+  // Card type only. Title, description and image are deliberately not
+  // set here: Next.js fills any missing Twitter fields from the page's
+  // resolved Open Graph values, so every page gets its own Twitter card.
+  // Setting them here would make inner pages inherit the homepage's.
   twitter: {
     card: "summary_large_image",
-    title: SEO_TITLE,
-    description: SEO_DESCRIPTION,
-    images: ["/og-image.jpg"],
   },
+  // Preview and local builds are never indexable. Production leaves
+  // robots unset, which means index, follow.
+  ...(IS_PRODUCTION ? {} : { robots: { index: false, follow: false } }),
 };
 
 // LocalBusiness / ProfessionalService JSON-LD.
@@ -177,8 +186,12 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {/* Google Analytics 4. afterInteractive strategy defers script load
+        {/* Production only, so preview and local traffic never reaches the
+            GA4 property.
+            Google Analytics 4. afterInteractive strategy defers script load
             until after page interactivity so analytics never blocks paint. */}
+        {IS_PRODUCTION && (
+          <>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
@@ -191,6 +204,8 @@ export default function RootLayout({
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
+          </>
+        )}
 
         <StickyNav />
         {children}

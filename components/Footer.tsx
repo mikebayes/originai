@@ -1,4 +1,6 @@
+import Link from "next/link";
 import Logo from "./Logo";
+import { FOOTER_LINKS } from "@/lib/navigation";
 
 /**
  * Site footer — three-column layout with brand, sitemap, and contact info.
@@ -15,11 +17,11 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-cols">
           <div className="f-col f-col-brand">
-            <a className="f-logo" href="/" aria-label="Origin AI home">
+            <Link className="f-logo" href="/" aria-label="Origin AI home">
               <Logo />
-            </a>
+            </Link>
             <p className="f-tagline">
-              Custom AI software and AI consulting for organizations ready to ship. Based in Winnipeg, Canada.
+              AI business solutions and AI training for organizations putting AI to work. Based in Winnipeg, Canada.
             </p>
             <a className="f-social" href="https://www.linkedin.com/company/origin-ai-tech" target="_blank" rel="noreferrer noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -32,12 +34,11 @@ export default function Footer() {
           <div className="f-col">
             <h4 className="f-col-title">Sitemap</h4>
             <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/services">Services</a></li>
-              <li><a href="/team">Team</a></li>
-              <li><a href="/approach">Approach</a></li>
-              <li><a href="/insights">Insights</a></li>
-              <li><a href="/contact">Contact</a></li>
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -57,9 +58,9 @@ export default function Footer() {
         </div>
 
         <div className="f-bottom">
-          <span>© 2025 Origin AI Inc. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Origin AI Inc. All rights reserved.</span>
           <span className="f-bottom-links">
-            <a href="/privacy">Privacy policy</a>
+            <Link href="/privacy">Privacy policy</Link>
           </span>
         </div>
       </div>

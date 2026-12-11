@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { IS_PRODUCTION } from "@/lib/env";
 
 const BASE_URL = "https://www.originai.ca";
 
@@ -6,30 +7,23 @@ const BASE_URL = "https://www.originai.ca";
  * robots.txt for /robots.txt. Next.js generates the plain-text file from
  * the object returned here.
  *
- * Before this file existed the site served no robots.txt at all, which
- * meant no sitemap reference and no crawl directives of any kind.
- *
- * Why /draft/ is NOT disallowed
- * -----------------------------
- * Every page under app/draft/ already sets
- * `robots: { index: false, follow: false }` in its own metadata export,
- * and nothing in the live site links to them. That noindex is the
- * directive that actually keeps them out of the index.
- *
- * A Disallow rule here would be counterproductive: a blocked URL cannot
- * be crawled, so Googlebot could never READ the noindex. If a draft URL
- * were ever discovered another way (a shared review link, for example),
- * Google could index it URL-only with no content, which is the exact
- * outcome we are trying to prevent. Allowing the crawl lets the noindex
- * be read and obeyed on first contact.
- *
- * This is the same lesson as the dev.originai.ca cleanup: blocking a
- * crawler stops it from learning what you want it to learn.
- *
+ * Production: allow everything except /api/, and reference the sitemap.
  * /api/ is disallowed because app/api/contact/route.ts is a POST-only
  * endpoint with no crawlable content.
+ *
+ * Preview and local builds: disallow everything. Preview deployments
+ * also carry a noindex robots meta tag (set in app/layout.tsx), which
+ * is the directive that actually keeps a URL out of the index. The
+ * disallow here is a second line of defence against crawling, and it
+ * keeps the production sitemap from being advertised on a preview host.
  */
 export default function robots(): MetadataRoute.Robots {
+  if (!IS_PRODUCTION) {
+    return {
+      rules: [{ userAgent: "*", disallow: "/" }],
+    };
+  }
+
   return {
     rules: [
       {

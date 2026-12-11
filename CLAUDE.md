@@ -44,27 +44,31 @@ npm run build    # production build and type check. Must pass before committing.
 - Next.js 15 App Router, React 19, TypeScript strict, vanilla CSS. No Tailwind, no CSS-in-JS.
 - `app/` holds one folder per route: `/`, `/services` (plus `strategy`, `ai-training`, `build`, `managed`), `/approach`, `/team`, `/insights`, `/insights/[slug]`, `/contact`, `/privacy`, `/api/contact`.
 - `app/layout.tsx` loads fonts (`next/font`), imports every stylesheet globally, and holds GA4, Vercel Analytics, Speed Insights and the organization JSON-LD.
-- Service, approach, team and insights index pages are written inline in their `page.tsx`. The homepage composes `Home*` components plus `Proof` and `FinalCTA`.
+- Service, approach, team and insights index pages are written inline in their `page.tsx`.
+- The v2 homepage composes `HomeHero`, `HomeOutcomes`, `HomeAtWork`, `HomeHowWeWork`, `HomeOfferings`, `HomeIndustries`, `Proof`, `HomeAbout`, `FinalCTA`. `HomeAtWork` and `HomeHowWeWork` are placeholders pending creative workshops, and industry imagery is placeholder too.
 - `components/` is flat. About half of the files are legacy and no longer imported (for example `Hero`, `Problem`, `Services*V2*`, `ServicesBuild*`, `TeamPage`, `ApproachPage`). Check for imports before editing a component.
 - `lib/insights.ts` is the only content store: articles as typed block objects, newest first. Rendered by `components/InsightArticle.tsx`.
-- Navigation: `HeroNav` (over page heroes) and `StickyNav` (appears after 70vh), sharing `NavServicesDropdown` and `NavServicesAccordion`. Update both navs and `Footer` when routes change.
+- Navigation is defined once in `lib/navigation.ts` and rendered by `HeroNav` (over page heroes), `StickyNav` (appears after 70vh), `NavDropdown`, `NavAccordion` and `Footer`. Change routes and labels there. Destinations are interim until the new pages exist.
+- `lib/env.ts` exports `IS_PRODUCTION` (from `VERCEL_ENV`). Preview and local builds are noindex, serve a disallow-all robots.txt, do not load GA4 and do not send contact email. Keep anything production-only behind this flag.
 - Motion: add `data-reveal` or `data-reveal-stagger` for scroll reveals (`RevealInit`, `styles/dynamics.css`). Respect `prefers-reduced-motion`.
-- Internal links are plain `<a href>` and images are plain `<img>`. Follow the surrounding pattern unless a change is approved.
+- Navigation, footer and new v2 components use `next/link`. `RevealInit` re-runs on route change so reveals work after client-side navigation. Older inner pages still use plain `<a href>` and `<img>`. Use `next/link` and `next/image` in new work, and do not convert old pages wholesale.
+- Standard CTAs come from `lib/navigation.ts`: `PRIMARY_CTA` ("Let's talk about your business") and `NAV_CTA` ("Let's Talk").
 
 ### CSS
 
 - Tokens are at the top of `styles/hero.css`. Fonts are exposed as `--font-inter`, `--font-inter-tight`, `--font-jetbrains-mono`.
 - All stylesheets load on every page, so scoping is by class name. Homepage rules are gated on `.home-v2`. Inner pages use `.bp-page` plus a modifier such as `.bp-page--insights`.
-- `styles/services-deep.css` is very large and cascade sensitive. Put new v2 styles in a new, scoped stylesheet rather than appending to it. `app/globals.css` is imported last.
+- v2 styles live in `styles/v2-shared.css` (tokens, primitives, nav additions) and `styles/v2-home.css` (new homepage sections). Every selector is `v2-` prefixed. Add further `v2-*.css` files per page type.
+- `styles/services-deep.css` is very large and cascade sensitive. Do not append v2 styles to it. `app/globals.css` is imported last.
 - Breakpoints are desktop first, mainly `max-width: 900px` and `720px`.
 
 ## SEO and integrations
 
 - Canonical host is `https://www.originai.ca`. The apex redirects to `www`. Use the `www` form in canonicals, JSON-LD, sitemap and Open Graph URLs.
-- Each page exports its own `metadata` with title, description and canonical. Service pages carry `Service` JSON-LD, articles carry `BlogPosting`.
+- Each page exports its own `metadata` with title, description, canonical and `openGraph` via `pageOpenGraph` in `lib/open-graph.ts` (articles use `articleOpenGraph`). Twitter card fields are derived from Open Graph, so do not set a Twitter title or image in the layout. Service pages carry `Service` JSON-LD, articles carry `BlogPosting`.
 - New routes must be added to `app/sitemap.ts`. Changed or removed URLs need a 301 in `next.config.ts`.
 - Changes to titles, H1s, canonicals or URLs need Mike's approval.
-- Contact form: `components/ContactForm.tsx` posts to `app/api/contact/route.ts`, which sends through Resend. Keep the `website` honeypot field. Only env var: `RESEND_API_KEY` (in `.env.local` for dev, Vercel settings for Preview and Production).
+- Contact form: `components/ContactForm.tsx` posts to `app/api/contact/route.ts`, which sends through Resend. Keep the `website` honeypot field. Env vars: `RESEND_API_KEY` (Production), and optional `CONTACT_PREVIEW_SEND=true` to allow `[PREVIEW]` emails from a non-production environment during controlled testing.
 - GA4 ID `G-4WMTNEFV3C` is wired in the root layout.
 
 ## Brand conventions
@@ -77,7 +81,7 @@ Full reference: `Origin AI Brand File.md`. Read it before writing any user-facin
 - Prefer prose to bullet lists in site copy.
 - Colour: dark warm backgrounds, cream text, teal accent `#5DA89C`. Brass accents are reserved for the Strategy and Build service contexts. No bright blue, red, orange, purple or pink.
 - Type: Inter Tight for headlines (weight 500), Inter for body, JetBrains Mono for all-caps eyebrows and meta.
-- Imagery: no stock photos of people, no robots or brain-circuit visuals. Abstract, warm, dark, conceptual.
+- Imagery: no robots or brain-circuit visuals, no neon. The Brand File's "no people" rule is superseded for v2: purpose-built, authentic-looking human imagery in real work environments is encouraged. Generic corporate stock photography remains discouraged.
 
 ## Asset naming
 

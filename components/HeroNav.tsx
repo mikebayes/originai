@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Logo from "./Logo";
-import NavServicesDropdown from "./NavServicesDropdown";
-import NavServicesAccordion from "./NavServicesAccordion";
+import NavDropdown from "./NavDropdown";
+import NavAccordion from "./NavAccordion";
+import { PRIMARY_NAV, NAV_CTA, PRIMARY_CTA } from "@/lib/navigation";
 
 /**
  * Hero nav.
- * Desktop: logo + primary nav + CTA pill, floating over the photo.
- * Mobile:  logo + hamburger button. Tapping the hamburger slides a
- *          frosted drawer down with the nav items and the CTA inside.
+ * Desktop: logo, primary nav and an understated CTA pill, floating
+ *          over the photo.
+ * Mobile:  logo, CTA pill and a hamburger. Tapping the hamburger slides
+ *          a frosted drawer down with the nav items and the CTA inside.
  *
- * The drawer auto-closes once the user scrolls past the hero, since
- * the StickyNav takes over from there.
+ * Structure comes from lib/navigation.ts. The drawer auto-closes once
+ * the user scrolls past the hero, since the StickyNav takes over there.
  */
 export default function HeroNav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,19 +49,37 @@ export default function HeroNav() {
         className={`hero-nav ${menuOpen ? "menu-open" : ""}`}
         aria-label="Primary"
       >
-        <a
+        <Link
           className="nav-logo"
           href="/"
           aria-label="Origin AI home"
           onClick={closeMenu}
         >
           <Logo />
-        </a>
-        <div className="nav-links">
-          <NavServicesDropdown />
-          <a href="/approach">Approach</a>
-          <a href="/team">Team</a>
-          <a href="/insights">Insights</a>
+        </Link>
+        <div className="hero-nav-right">
+          <div className="nav-links">
+            {PRIMARY_NAV.map((item, i) =>
+              item.children ? (
+                <NavDropdown
+                  key={item.label}
+                  item={item}
+                  alignEnd={i === PRIMARY_NAV.length - 1}
+                />
+              ) : (
+                <Link key={item.label} href={item.href}>
+                  {item.label}
+                </Link>
+              )
+            )}
+          </div>
+          <Link
+            href={NAV_CTA.href}
+            className="pill pill-secondary nav-pill hero-nav-cta"
+            onClick={closeMenu}
+          >
+            {NAV_CTA.label}
+          </Link>
         </div>
         <button
           className="hero-nav-hamburger"
@@ -74,24 +95,33 @@ export default function HeroNav() {
         </button>
       </nav>
 
-      {/* Mobile slide-down drawer — only shown on mobile, hidden by CSS on desktop */}
+      {/* Mobile slide-down drawer. Hidden by CSS on desktop. */}
       <div
         id="hero-nav-drawer"
         className={`hero-nav-drawer ${menuOpen ? "is-open" : ""}`}
         aria-hidden={!menuOpen}
       >
-        <NavServicesAccordion onLinkClick={closeMenu} />
-        <a href="/approach" onClick={closeMenu}>Approach</a>
-        <a href="/team" onClick={closeMenu}>Team</a>
-        <a href="/insights" onClick={closeMenu}>Insights</a>
-        <a
-          href="/contact"
+        {PRIMARY_NAV.map((item) =>
+          item.children ? (
+            <NavAccordion
+              key={item.label}
+              item={item}
+              onLinkClick={closeMenu}
+            />
+          ) : (
+            <Link key={item.label} href={item.href} onClick={closeMenu}>
+              {item.label}
+            </Link>
+          )
+        )}
+        <Link
+          href={PRIMARY_CTA.href}
           className="pill pill-primary hero-nav-drawer-cta"
           onClick={closeMenu}
         >
-          Book a discovery session
+          {PRIMARY_CTA.label}
           <span className="arrow" aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </>
   );

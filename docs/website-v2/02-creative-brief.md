@@ -82,7 +82,7 @@ Working format for each workshop (proposed):
 - **No paid media generation, no consumption of image or video credits, and no final creative assets without explicit approval.**
 - Custom images, cinematic loops and explainer videos may be produced outside the repository and integrated after approval.
 - Interactive demonstrations may be built as isolated, reusable front-end components in the repository.
-- Imagery rules from the Brand File still apply: no stock photos of people, no robots, no brain-circuit visuals, no neon, nothing purple or pink. Open point: the Brand File says no people in imagery, while the v2 brief calls for cinematic human imagery in real work environments. Working assumption (Claude's reading, to be confirmed by Mike): the v2 brief supersedes the rule for custom-produced imagery, and stock-photo-style people remain off limits.
+- Imagery rules from the Brand File still apply: no stock photos of people, no robots, no brain-circuit visuals, no neon, nothing purple or pink. Decided 2026-12-10: the v2 creative direction explicitly supersedes the Brand File's historical restriction on human imagery. Purpose-built, authentic-looking human imagery is encouraged. Generic corporate stock photography remains discouraged.
 
 ## 9. Technical constraints on creative work
 

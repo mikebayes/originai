@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Logo from "./Logo";
-import NavServicesDropdown from "./NavServicesDropdown";
-import NavServicesAccordion from "./NavServicesAccordion";
+import NavDropdown from "./NavDropdown";
+import NavAccordion from "./NavAccordion";
+import { PRIMARY_NAV, NAV_CTA, PRIMARY_CTA } from "@/lib/navigation";
 
 /**
  * Compact sticky nav.
  * Hidden on the hero, slides in once the viewer scrolls past ~70vh
- * (i.e., the bottom of the hero). Frosted glass background.
+ * (the bottom of the hero). Frosted glass background.
  *
- * Desktop: logo + primary nav + CTA pill.
- * Mobile:  logo + hamburger that toggles a slide-down drawer
- *          with the nav items and the CTA inside.
+ * Desktop: logo, primary nav and CTA pill.
+ * Mobile:  logo, CTA pill and a hamburger that toggles a slide-down
+ *          drawer with the nav items and the CTA inside.
+ *
+ * Structure comes from lib/navigation.ts.
  */
 export default function StickyNav() {
   const [visible, setVisible] = useState(false);
@@ -53,29 +57,45 @@ export default function StickyNav() {
       aria-hidden={!visible}
     >
       <div className="sticky-nav-inner">
-        <a
+        <Link
           className="sticky-nav-logo"
           href="/"
           aria-label="Origin AI home"
+          tabIndex={visible ? 0 : -1}
           onClick={closeMenu}
         >
           <Logo />
-        </a>
+        </Link>
         <nav className="sticky-nav-links" aria-label="Primary">
-          <NavServicesDropdown />
-          <a href="/approach">Approach</a>
-          <a href="/team">Team</a>
-          <a href="/insights">Insights</a>
+          {PRIMARY_NAV.map((item, i) =>
+            item.children ? (
+              <NavDropdown
+                key={item.label}
+                item={item}
+                alignEnd={i === PRIMARY_NAV.length - 1}
+              />
+            ) : (
+              <Link key={item.label} href={item.href}>
+                {item.label}
+              </Link>
+            )
+          )}
         </nav>
-        <a href="/contact" className="pill pill-primary sticky-nav-cta">
-          Get started
-        </a>
+        <Link
+          href={NAV_CTA.href}
+          className="pill pill-primary sticky-nav-cta"
+          tabIndex={visible ? 0 : -1}
+          onClick={closeMenu}
+        >
+          {NAV_CTA.label}
+        </Link>
         <button
           className="sticky-nav-hamburger"
           type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="sticky-nav-drawer"
+          tabIndex={visible ? 0 : -1}
           onClick={() => setMenuOpen((open) => !open)}
         >
           <span className="bar" aria-hidden="true" />
@@ -84,24 +104,33 @@ export default function StickyNav() {
         </button>
       </div>
 
-      {/* Mobile drawer — slides down from below the nav bar */}
+      {/* Mobile drawer. Slides down from below the nav bar. */}
       <div
         id="sticky-nav-drawer"
         className="sticky-nav-drawer"
         aria-hidden={!menuOpen}
       >
-        <NavServicesAccordion onLinkClick={closeMenu} />
-        <a href="/approach" onClick={closeMenu}>Approach</a>
-        <a href="/team" onClick={closeMenu}>Team</a>
-        <a href="/insights" onClick={closeMenu}>Insights</a>
-        <a
-          href="/contact"
+        {PRIMARY_NAV.map((item) =>
+          item.children ? (
+            <NavAccordion
+              key={item.label}
+              item={item}
+              onLinkClick={closeMenu}
+            />
+          ) : (
+            <Link key={item.label} href={item.href} onClick={closeMenu}>
+              {item.label}
+            </Link>
+          )
+        )}
+        <Link
+          href={PRIMARY_CTA.href}
           className="pill pill-primary sticky-nav-drawer-cta"
           onClick={closeMenu}
         >
-          Book a discovery session
+          {PRIMARY_CTA.label}
           <span className="arrow" aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ Last updated: 2026-12-10
 | Stage | Scope | Status |
 |---|---|---|
 | 0 | Onboarding, branch, CLAUDE.md, docs | Done (2026-12-10) |
-| 1 | Homepage and shared architecture | Plan proposed, awaiting approval |
+| 1 | Homepage and shared architecture | Implemented locally 2026-12-10, awaiting review. Homepage metadata wording awaiting approval. |
 | 2 | Creative workshops: AI at Work, How We Work, industry imagery. Build and integrate approved components and assets. | Not started |
 | 3 | Core commercial pages: AI Business Solutions, AI Training, Contact, Company and team updates | Not started |
 | 4 | Supporting service pages for Solutions and Training. Establish reusable page structures, review representative pages first. | Not started |
@@ -27,7 +27,7 @@ Last updated: 2026-12-10
 | 6 | Resources and content expansion: article integration, training resources, educational content, explainer videos, more demonstrations | Not started |
 | 7 | Launch preparation: technical SEO review, redirects and metadata, conversion validation, responsive and accessibility testing, performance, preview and production configuration, explicit approval to deploy | Not started |
 
-## Stage 1 plan (proposed 2026-12-10, awaiting approval)
+## Stage 1 plan (approved 2026-12-10, implemented)
 
 ### Homepage sections
 
@@ -37,7 +37,7 @@ Current homepage: `HomeHero`, `HomeIntro`, `HomeServices`, `HomeBeliefs`, `Proof
 |---|---|---|---|
 | 1 | Hero | Preserve all layers and motion. Replace subheadline and primary CTA with approved copy. Review secondary CTA. Replace the stale "Now booking, Q2 engagements" corner label. | `HomeHero` (modify copy only) |
 | 2 | Business outcomes | New. Replaces `HomeIntro`. Editorial layout: a held heading with five outcome rows, each with a one-line benefit and examples of the work involved. Not a card grid. | `HomeOutcomes` (new) |
-| 3 | AI at Work | New placeholder. A designed stage frame naming the four demonstrations, with a static sample-data preview. Clearly a preview placeholder, replaced in Stage 2. | `HomeAtWork` (new, placeholder) |
+| 3 | AI at Work | New placeholder. A designed stage frame naming the four demonstrations, with a static sample-data preview (fictional invoice). Not interactive. Replaced in Stage 2. | `HomeAtWork` (new, placeholder) |
 | 4 | How We Work | New placeholder. Three scenes with the working copy and a media slot per step, structured so video and overlays can be dropped in later. | `HomeHowWeWork` (new, placeholder) |
 | 5 | Offerings | New. Replaces `HomeServices`. Two large panels: AI Business Solutions and AI Training, each with proposition, plain-language capability list and link. | `HomeOfferings` (new) |
 | 6 | Industries | New. Three tall image tiles with designed placeholders. | `HomeIndustries` (new) |
@@ -99,16 +99,30 @@ Production build, then desktop and mobile checks of every homepage section, both
 
 | # | Decision | Recommendation | Status |
 |---|---|---|---|
-| D1 | Remove `HomeBeliefs` from the homepage | Remove. Not in the approved architecture. | Open |
-| D2 | Hero secondary CTA ("See our services") | Keep one quiet secondary: "See how we work", scrolling to How We Work | Open |
-| D3 | Hero corner label replacing "Now booking, Q2 engagements" | "Winnipeg, Canada", which keeps geographic relevance | Open |
-| D4 | Add a "Let's Talk" pill to the transparent hero nav on desktop (today only the sticky nav has a CTA) | Add a quiet outline pill | Open |
-| D5 | Replace "Book a discovery session" labels on existing inner pages now, or with each page's own stage | Text-only swap now, so no page promises a booking that does not exist | Open |
-| D6 | Interim routing and final URL structure above | Approve interim now. Final structure can be approved before Stage 3. | Open |
-| D7 | Article URLs: keep `/insights/[slug]` or move to `/resources/[slug]` | Move with 301s in Stage 6. Articles carry little search traffic, and one consistent path is cleaner. Nav label changes to Resources now. | Open |
-| D8 | Homepage title and meta description | Draft for approval during Stage 1. Fresh keyword research may refine it later. | Open |
+| D6b | Final URL structure (proposed table above) | Resolve before Stage 3 and before production launch | Open |
+| D7b | Article URLs: keep `/insights/[slug]` or move to `/resources/[slug]` | Decide in Stage 6 | Deferred to Stage 6 |
+| D8 | Homepage title and meta description | See "Proposed homepage metadata" below | Awaiting approval |
 | D9 | Calendar booking option on the contact page | Separate decision, per the brief | Open |
-| D10 | People in imagery: Brand File says none, v2 brief calls for cinematic human imagery | Treat custom-produced human imagery as approved. Stock-style people remain excluded. | Open |
+| D11 | Team card on the homepage shows two portraits plus a "+" while the team page lists four people | Address with the separate team imagery work | Deferred by Mike |
+
+## Proposed homepage metadata (awaiting approval)
+
+Current values are unchanged in code.
+
+| Field | Current | Proposed |
+|---|---|---|
+| Title | AI Consulting & Custom AI Software in Winnipeg \| Origin AI | AI Solutions & AI Training in Winnipeg \| Origin AI |
+| Description | Origin AI is a Canadian AI consulting firm in Winnipeg. We build custom AI software, lead AI strategy, and run AI systems for businesses across Canada. | Origin AI builds AI systems that take on everyday business tasks and trains teams to use AI well. Workflow automation, AI agents and custom AI software in Winnipeg. |
+
+If approved, the same wording updates the Open Graph defaults, and the organization JSON-LD description and `knowsAbout` list in `app/layout.tsx` should be aligned in the same change (add workflow automation, AI agents and assistants, corporate AI training). Trade-off: the current title leads with "AI Consulting" and "Custom AI Software", the terms this page ranks for in Winnipeg. The proposed title keeps Winnipeg and moves to the new positioning. Fresh keyword research may refine it.
+
+## Launch blockers carried from Stage 1
+
+- `HomeAtWork` is a placeholder. Replace after the AI at Work workshop.
+- `HomeHowWeWork` media slots are placeholders. Replace after the How We Work workshop.
+- `HomeIndustries` imagery is placeholder, and the panels do not link anywhere until industry pages exist.
+- Navigation destinations are interim. Several labels (Solutions, Training, AI Training for Leaders) lead to pages still written in the previous positioning.
+- The contact page still centres on Mike and uses the old "Get started" framing. Stage 3.
 
 ## Decision record
 
@@ -122,10 +136,21 @@ Production build, then desktop and mobile checks of every homepage section, both
 | 2026-12-10 | No Our Work or Case Studies section in primary navigation. |
 | 2026-12-10 | Final AI at Work, How We Work and industry imagery concepts come from dedicated creative workshops. Stage 1 uses placeholders. |
 | 2026-12-10 | `seo/og-metadata-fix` to be incorporated into v2, with Twitter card and article Open Graph gaps fixed. |
+| 2026-12-10 | Stage 1 plan approved. Beliefs section removed from the homepage, component retained in the repository. |
+| 2026-12-10 | Hero secondary CTA is "See how we work". Hero corner label is "Winnipeg, Canada". Understated "Let's Talk" pill added to the transparent hero nav. |
+| 2026-12-10 | Outdated "Book a discovery session" labels replaced across existing inner pages. |
+| 2026-12-10 | Interim routing approved for the development environment. Final routing is resolved before production launch. |
+| 2026-12-10 | Insights renamed Resources in customer-facing navigation. Changing article URLs is deferred to Stage 6. |
+| 2026-12-10 | The v2 creative direction supersedes the Brand File restriction on human imagery. Purpose-built, authentic human imagery is encouraged. Generic stock photography remains discouraged. |
+| 2026-12-10 | Preview contact form submissions do not send real email by default. Controlled end-to-end testing is arranged separately (`CONTACT_PREVIEW_SEND`). |
+| 2026-12-10 | Team section and portraits preserved for now. Team imagery and composition handled separately. |
+| 2026-12-10 | Workshop sequence approved: AI at Work first, then How We Work. Both stay as placeholders through Stage 1. |
+| 2026-12-10 | Button labels omit the trailing period of the approved CTA sentence ("Let's talk about your business"). Claude's choice for buttons with an arrow, open to correction. |
 
 ## Actions outside the repository (for Mike)
 
-- Vercel: confirm `RESEND_API_KEY` is set for the Preview environment.
+- Vercel: no Preview env var is needed for the contact form now, because previews do not send email. For a controlled test, set `RESEND_API_KEY` and `CONTACT_PREVIEW_SEND=true` on the Preview environment, then remove the flag afterwards.
+- Vercel: confirm `RESEND_API_KEY` remains set for Production.
 - Vercel: confirm whether Deployment Protection is on for previews. If reviewers outside the team need access, it may need adjusting.
 - Supply Kovern reference screenshots and the AI in Construction video before the workshops.
 - Commission fresh keyword research before Stage 3 metadata is finalized.
@@ -136,11 +161,18 @@ Record every significant title, description, H1 and URL change here: date, page,
 
 | Date | Page | Change |
 |---|---|---|
-| | | None yet |
+| 2026-12-10 | Homepage | Hero subheadline changed to the approved v2 supporting message. H1 unchanged. Body sections replaced (outcomes, AI at Work, How We Work, offerings, industries). Phrases no longer in body copy: "AI consulting", "across Canada" (the latter remains in the team card). Title and description unchanged pending approval. |
+| 2026-12-10 | All inner pages | `og:title`, `og:description`, `og:url` now match each page (were the homepage's). Twitter card title, description and image now follow each page's Open Graph values. |
+| 2026-12-10 | Insights articles | Open Graph now includes site name, locale and a share image (the article cover, or the default). |
+| 2026-12-10 | /contact | Meta description changed from "Tell us about your AI work. Book a discovery session or write to us first. Origin AI is a Winnipeg-based AI consulting and software development firm." to "Tell us about your business and the work you want to improve. Origin AI is a Winnipeg-based AI solutions and training company." Title unchanged. |
+| 2026-12-10 | Sitewide | Footer tagline changed to "AI business solutions and AI training for organizations putting AI to work. Based in Winnipeg, Canada." Nav labels changed to Solutions, Training, Industries, Resources, Company. Default share image alt text simplified. |
+| 2026-12-10 | Non-production only | Preview and local builds are noindex with a disallow-all robots.txt. Production output is unchanged. |
 
 ## Change log
 
 | Date | Commit | Summary |
 |---|---|---|
 | 2026-12-10 | `8b933f9` | Branch setup: CLAUDE.md, v2 docs directory, canonical domain corrected in Developer Handoff |
-| 2026-12-10 | (this commit) | Strategy, creative brief and roadmap populated from the master brief |
+| 2026-12-10 | `7636457` | Strategy, creative brief and roadmap populated from the master brief |
+| 2026-12-10 | merge | `seo/og-metadata-fix` merged into `website-v2` |
+| 2026-12-10 | Stage 1 commit | Homepage v2 sections, shared navigation config, preview safety, metadata gaps closed, CTA labels standardized |

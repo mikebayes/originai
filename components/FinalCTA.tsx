@@ -1,13 +1,14 @@
+import Link from "next/link";
 import Footer from "./Footer";
+import { PRIMARY_CTA } from "@/lib/navigation";
 
 /**
- * Final CTA + Footer block used on the homepage.
+ * Homepage closing conversion section, followed by the site footer.
  *
- * The CTA stage is the homepage's closing pitch ("Ready to put AI to
- * work."). Footer is extracted into its own component so the deep
- * service pages (/services/build, /services/strategy, /services/managed)
- * can render their own .bp-cta and then drop in the Footer directly,
- * without rendering FinalCTA's cta-stage too (which would stack two CTAs).
+ * website-v2: the copy no longer promises a 30-minute call or a
+ * discovery session, because no booking functionality exists. The
+ * action is a plain invitation to talk about the visitor's business.
+ * The panel design is unchanged.
  */
 export default function FinalCTA() {
   return (
@@ -16,14 +17,22 @@ export default function FinalCTA() {
         <div className="stage-grain" aria-hidden="true" />
         <div className="stage-inner">
           <div className="cta-panel" data-reveal>
-            <h2 className="cta-h2 display">Ready to put AI to work.</h2>
-            <p className="cta-sub">Start with a 30-minute call. Bring the problem you&rsquo;re working on. Leave with a sense of what to build, what to skip, and what we&rsquo;d ship first.</p>
+            <h2 className="cta-h2 display">
+              Bring us the work you want to improve.
+            </h2>
+            <p className="cta-sub">
+              Tell us where the hours go in your business. We will tell you
+              plainly where AI can take that work on, and where it should
+              not.
+            </p>
             <div className="cta-actions">
-              <a className="pill pill-primary" href="/contact">
-                Book a discovery session
+              <Link className="pill pill-primary" href={PRIMARY_CTA.href}>
+                {PRIMARY_CTA.label}
                 <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+              <a className="pill pill-secondary" href="mailto:info@originai.ca">
+                info@originai.ca
               </a>
-              <a className="pill pill-secondary" href="/services">See our services</a>
             </div>
           </div>
         </div>

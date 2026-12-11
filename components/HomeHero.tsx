@@ -1,29 +1,23 @@
 import HeroNav from "./HeroNav";
 import HeroPhotoLayer from "./HeroPhotoLayer";
 import ScrollIndicator from "./ScrollIndicator";
+import Link from "next/link";
+import { PRIMARY_CTA } from "@/lib/navigation";
 
 /**
  * Homepage hero.
  *
- * Identical to components/Hero.tsx except for one refined subheadline.
- * Kept as a separate file so the live homepage hero is untouched.
+ * PRESERVED, do not redesign: the hero photo layer, the grade, scrim,
+ * vignette and grain stack, the ken-burns and parallax motion, the teal
+ * dot-and-hairline mark, the H1, the corner caption position and the
+ * scroll indicator. See docs/website-v2/02-creative-brief.md.
  *
- * Preserved exactly: the hero photo layer, the grade / scrim / vignette /
- * grain stack, the teal dot-and-hairline mark, the H1, both CTAs, the
- * corner caption, and the scroll indicator.
+ * website-v2 messaging (approved 2026-12-10): the hero states one
+ * proposition. The supporting line names the work AI takes on. It does
+ * not mention consulting, training, strategy or discovery.
  *
- * Subheadline change: the live version reads "AI software, strategy, and
- * operations, focused on measurable business outcomes." The draft names
- * the three service categories a buyer actually searches for (AI
- * consulting, training, workflow development) and lands on everyday
- * work, which is where the rest of the page now points.
- *
- * Earlier draft wording was "turn AI interest into working systems."
- * That framed the outcome as a system; "make AI part of everyday work"
- * frames it as adoption, matching the section below and the services.
- *
- * Deliberately excluded: "senior team" and any location language. Both
- * are carried elsewhere on the page and in the footer.
+ * Changed in v2: supporting line, both CTAs, and the corner caption
+ * (was a stale "Now booking, Q2 engagements" availability note).
  */
 export default function HomeHero() {
   return (
@@ -44,16 +38,17 @@ export default function HomeHero() {
           </span>
           <h1 className="h1 display">We build the AI your business runs on.</h1>
           <p className="sub">
-            AI consulting, training, and workflow development for
-            organizations ready to make AI part of everyday work.
+            We build AI systems that take on everyday business tasks, reduce
+            manual work and give your team more time to focus on what
+            matters.
           </p>
           <div className="cta-stack">
-            <a href="/contact" className="pill pill-primary">
-              Book a discovery session
+            <Link href={PRIMARY_CTA.href} className="pill pill-primary">
+              {PRIMARY_CTA.label}
               <span className="arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="/services" className="pill pill-secondary">
-              See our services
+            </Link>
+            <a href="#how-we-work" className="pill pill-secondary">
+              See how we work
             </a>
           </div>
         </div>
@@ -61,7 +56,7 @@ export default function HomeHero() {
 
       <div className="hero-corner-right">
         <span className="dot" aria-hidden="true" />
-        <span>Now booking · Q2 engagements</span>
+        <span>Winnipeg, Canada</span>
       </div>
 
       <ScrollIndicator />

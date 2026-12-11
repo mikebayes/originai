@@ -5,7 +5,7 @@ import { pageOpenGraph } from "@/lib/open-graph";
 
 const title = "Get started | Origin AI";
 const description =
-  "Tell us about your AI work. Book a discovery session or write to us first. Origin AI is a Winnipeg-based AI consulting and software development firm.";
+  "Tell us about your business and the work you want to improve. Origin AI is a Winnipeg-based AI solutions and training company.";
 const canonical = "https://www.originai.ca/contact";
 
 export const metadata: Metadata = {

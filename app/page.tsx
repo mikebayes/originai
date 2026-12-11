@@ -1,58 +1,41 @@
 import type { Metadata } from "next";
 import HomeHero from "@/components/HomeHero";
-import HomeIntro from "@/components/HomeIntro";
-import HomeServices from "@/components/HomeServices";
-import HomeBeliefs from "@/components/HomeBeliefs";
+import HomeOutcomes from "@/components/HomeOutcomes";
+import HomeAtWork from "@/components/HomeAtWork";
+import HomeHowWeWork from "@/components/HomeHowWeWork";
+import HomeOfferings from "@/components/HomeOfferings";
+import HomeIndustries from "@/components/HomeIndustries";
 import Proof from "@/components/Proof";
 import HomeAbout from "@/components/HomeAbout";
 import FinalCTA from "@/components/FinalCTA";
 
 /**
- * Homepage.
+ * Homepage, website-v2 (Stage 1).
  *
- * PHASE 4a (body copy only). Promoted from /draft. The previous version
- * composed Hero, Problem, Beliefs, Services, About (all now unused).
+ * Nine sections, per docs/website-v2/01-website-strategy.md:
  *
- * ───────────────────────────────────────────────────────────────────────
- * WHY THE METADATA BELOW IS UNCHANGED
- * ───────────────────────────────────────────────────────────────────────
- * The title, description, and canonical are byte-identical to what was
- * live before this promotion. That is deliberate and it is the whole
- * point of splitting Phase 4.
+ *   1 HomeHero        preserved design, approved v2 messaging
+ *   2 HomeOutcomes    business outcomes (replaces HomeIntro)
+ *   3 HomeAtWork      PLACEHOLDER until the AI at Work workshop
+ *   4 HomeHowWeWork   PLACEHOLDER until the How We Work workshop
+ *   5 HomeOfferings   AI Business Solutions and AI Training
+ *                     (replaces HomeServices)
+ *   6 HomeIndustries  three industries, placeholder imagery
+ *   7 Proof           preserved
+ *   8 HomeAbout       preserved
+ *   9 FinalCTA        rewritten copy, same panel, plus the footer
  *
- * This page carries 96% of the site's clicks (416 of 434) and 89% of its
- * impressions, and it is the ranking URL for:
+ * HomeIntro, HomeServices and HomeBeliefs are no longer rendered. The
+ * files remain in components/ for reference.
  *
- *   custom AI software Winnipeg        position 3
- *   AI company Winnipeg                position 5
- *   AI consulting Winnipeg             position 6
- *   AI consulting Manitoba             position 7
- *   AI companies Winnipeg              position 10
- *   Origin AI / Origin AI Winnipeg     position 1
- *
- * Shipping new body copy AND a new title together would make it
- * impossible to attribute any movement to either one. So 4a changes copy
- * only. The title change (to "AI Consulting Winnipeg | AI Training &
- * Workflow Development | Origin AI") is Phase 4b, two to three weeks
- * later, once this has settled.
- *
- * Note that the current title still contains "Custom AI Software", which
- * is the strongest remaining signal protecting the position-3 ranking
- * while the body copy is re-evaluated. That protection goes away in 4b,
- * which is the other reason to separate them.
- *
- * ───────────────────────────────────────────────────────────────────────
- * PHRASES RESTORED BEFORE PROMOTION
- * ───────────────────────────────────────────────────────────────────────
- * The draft version of this page had dropped several terms the live page
- * ranked on. Restored in visible copy:
- *
- *   "custom AI software"  x2  (HomeIntro lede, HomeServices workflow card)
- *   "across Canada"       x1  (HomeAbout)
- *
- * Deliberately NOT restored: "AI strategy" and "roadmap". The
- * positioning moved away from roadmap-led language on purpose, and
- * /services/strategy now carries "AI strategy consulting" instead.
+ * METADATA: the title and description below are still the pre-v2
+ * values. Revised wording has been proposed and is awaiting approval.
+ * Do not change them without sign-off, and log any change in the SEO
+ * change log in docs/website-v2/03-development-roadmap.md. Historical
+ * note: this page has carried most of the site's organic clicks and
+ * ranked for Winnipeg AI consulting and custom AI software terms.
+ * That history informs the wording but does not veto approved
+ * positioning changes.
  *
  * H1 is unchanged: "We build the AI your business runs on."
  */
@@ -70,9 +53,11 @@ export default function HomePage() {
   return (
     <main className="home-v2">
       <HomeHero />
-      <HomeIntro />
-      <HomeServices />
-      <HomeBeliefs />
+      <HomeOutcomes />
+      <HomeAtWork />
+      <HomeHowWeWork />
+      <HomeOfferings />
+      <HomeIndustries />
       <Proof />
       <HomeAbout />
       <FinalCTA />

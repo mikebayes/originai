@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { IS_PRODUCTION } from "@/lib/env";
 
 /**
  * POST /api/contact
@@ -11,6 +12,12 @@ import { Resend } from "resend";
  *
  * Required env vars (set in Vercel project settings):
  *   RESEND_API_KEY — Resend API key, "re_..."
+ *
+ * Preview and local safety: outside production no email is sent. The
+ * request is validated as normal and answered with a success response
+ * so the form can be tested end to end, but nothing reaches Resend.
+ * For a controlled end-to-end test, set CONTACT_PREVIEW_SEND=true on
+ * that environment. Messages are then sent with a [PREVIEW] subject.
  *
  * Honeypot: includes a "website" hidden field. Bots typically fill it.
  * If present, we silently 200 the request so the bot thinks it worked
@@ -60,6 +67,12 @@ export async function POST(request: Request) {
     );
   }
 
+  const previewSend = process.env.CONTACT_PREVIEW_SEND === "true";
+  if (!IS_PRODUCTION && !previewSend) {
+    console.info("Contact form (non-production): validated, email not sent.");
+    return NextResponse.json({ ok: true, preview: true });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set");
@@ -90,7 +103,7 @@ export async function POST(request: Request) {
       from: "Origin AI <noreply@send.originai.ca>",
       to: ["mike@originai.ca"],
       replyTo: email,
-      subject: `Origin AI contact: ${name}${company ? ` (${company})` : ""}`,
+      subject: `${IS_PRODUCTION ? "" : "[PREVIEW] "}Origin AI contact: ${name}${company ? ` (${company})` : ""}`,
       text: textBody,
     });
 

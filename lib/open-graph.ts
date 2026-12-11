@@ -18,7 +18,7 @@ const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Origin AI — AI Consulting & Custom AI Software in Winnipeg",
+  alt: "Origin AI, Winnipeg",
 };
 
 export function pageOpenGraph(
@@ -34,5 +34,36 @@ export function pageOpenGraph(
     type: "website",
     locale: "en_CA",
     images: [DEFAULT_OG_IMAGE],
+  };
+}
+
+/**
+ * Open Graph fields for an Insights article.
+ *
+ * A page-level `openGraph` replaces the layout's object entirely, so an
+ * article that only set title, description and type lost the site name,
+ * locale and share image. This repeats them, and uses the article's own
+ * cover image when it has one.
+ */
+export function articleOpenGraph(opts: {
+  title: string;
+  description: string;
+  url: string;
+  publishedTime: string;
+  authors?: string[];
+  image?: string;
+}): NonNullable<Metadata["openGraph"]> {
+  return {
+    title: opts.title,
+    description: opts.description,
+    url: opts.url,
+    siteName: "Origin AI",
+    type: "article",
+    locale: "en_CA",
+    publishedTime: opts.publishedTime,
+    authors: opts.authors,
+    images: opts.image
+      ? [{ url: opts.image, alt: opts.title }]
+      : [DEFAULT_OG_IMAGE],
   };
 }

@@ -507,7 +507,7 @@ export default function ServicesPage() {
             </p>
             <div className="svcs-cta-actions">
               <a href="/contact" className="pill pill-primary">
-                Book a discovery session
+                Let&rsquo;s talk about your business
                 <span className="arrow" aria-hidden="true">→</span>
               </a>
               <a href="/services/ai-training" className="pill pill-ghost">

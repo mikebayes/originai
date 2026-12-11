@@ -1,0 +1,196 @@
+/* Origin AI website-v2: shared tokens, primitives and navigation additions.
+   Everything here is prefixed `v2-` or scoped to a new modifier class, so
+   existing pages are unaffected. Colours reuse the brand tokens defined in
+   styles/hero.css. Add new v2 styles here or in a `v2-*.css` file, not in
+   services-deep.css. */
+
+:root {
+  --v2-bg: #050a0c;
+  --v2-bg-raised: #0a1113;
+  --v2-ink: #ffffff;
+  --v2-ink-2: rgba(255, 255, 255, 0.72);
+  --v2-ink-3: rgba(255, 255, 255, 0.5);
+  --v2-line: rgba(255, 255, 255, 0.09);
+  --v2-line-strong: rgba(255, 255, 255, 0.16);
+  --v2-paper: #f5f0e4;
+  --v2-brass: #c5a47e;
+  --v2-forest: #134836;
+  --v2-max: 1240px;
+  --v2-pad: 56px;
+  --v2-section: clamp(104px, 11vw, 168px);
+  --v2-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Primitives ─────────────────────────────────────────────────── */
+
+.v2-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--v2-max);
+  margin: 0 auto;
+  padding: 0 var(--v2-pad);
+}
+
+.v2-rule {
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-bottom: 22px;
+  background: linear-gradient(
+    90deg,
+    rgba(93, 168, 156, 0.9) 0%,
+    rgba(93, 168, 156, 0.35) 100%
+  );
+}
+
+.v2-h2 {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 500;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.012em;
+  color: var(--v2-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.v2-h2 .muted {
+  color: var(--ink-muted);
+}
+
+.v2-lede {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--v2-ink-2);
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.v2-head {
+  margin-bottom: 64px;
+}
+.v2-head--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: end;
+}
+.v2-head--split .v2-lede {
+  padding-bottom: 6px;
+}
+.v2-head--center {
+  text-align: center;
+}
+.v2-head--center .v2-rule {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.v2-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 0;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.v2-note .bar {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Anchor targets clear the sticky nav. */
+#how-we-work,
+#industries,
+#ai-at-work {
+  scroll-margin-top: 64px;
+}
+
+/* Smooth in-page jumps on the homepage only ("See how we work"). */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(main.home-v2) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─── Navigation additions ───────────────────────────────────────── */
+
+/* Groups the primary links and the CTA pill on the right of the hero nav. */
+.hero-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Understated "Let's Talk" pill in the transparent hero nav. Quieter than
+   the teal pills in the hero itself, so the hero keeps one primary action. */
+.hero-nav-cta.pill {
+  height: 38px;
+  padding: 0 18px;
+  background: rgba(15, 15, 15, 0.32);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: none;
+}
+.hero-nav-cta.pill:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(20, 20, 20, 0.55);
+}
+
+/* Last dropdown aligns to its right edge so the panel stays on screen. */
+.nav-services.nav-services--end .nav-services-panel {
+  left: auto;
+  right: -20px;
+  transform: translateY(-6px);
+}
+.nav-services.nav-services--end.is-open .nav-services-panel {
+  transform: translateY(0);
+}
+
+@media (max-width: 1100px) {
+  .hero-nav-right {
+    gap: 24px;
+  }
+  .hero-nav-right .nav-links {
+    gap: 24px;
+  }
+  .sticky-nav-links {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --v2-pad: 20px;
+  }
+  .hero-nav-right {
+    margin-left: auto;
+    gap: 0;
+  }
+  .hero-nav-cta.pill {
+    height: 36px;
+    padding: 0 14px;
+  }
+  .v2-head {
+    margin-bottom: 40px;
+  }
+  .v2-head--split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* The standard primary CTA label is longer than the one it replaced.
+   Tighten full-width pills in the closing panel so it fits small phones. */
+@media (max-width: 480px) {
+  .cta-actions .pill {
+    padding: 0 12px;
+    gap: 8px;
+  }
+}

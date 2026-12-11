@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InsightArticle from "@/components/InsightArticle";
+import { articleOpenGraph } from "@/lib/open-graph";
 import Footer from "@/components/Footer";
 import {
   articles,
@@ -47,14 +48,14 @@ export async function generateMetadata({
       canonical: `https://www.originai.ca/insights/${article.slug}`,
     },
     authors: author ? [{ name: author.name }] : undefined,
-    openGraph: {
+    openGraph: articleOpenGraph({
       title: article.title,
       description: metaDescription,
-      type: "article",
+      url: `https://www.originai.ca/insights/${article.slug}`,
       publishedTime: article.date,
       authors: author ? [author.name] : undefined,
-      url: `https://www.originai.ca/insights/${article.slug}`,
-    },
+      image: article.image,
+    }),
   };
 }
 

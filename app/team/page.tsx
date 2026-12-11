@@ -128,7 +128,7 @@ export default function TeamRoute() {
 
             <div className="bp-hero-actions">
               <a href="/contact" className="pill pill-primary">
-                Book a discovery session
+                Let&rsquo;s talk about your business
                 <span className="arrow" aria-hidden="true">→</span>
               </a>
               <a href="/services" className="pill pill-secondary">
@@ -259,7 +259,7 @@ export default function TeamRoute() {
               </p>
               <div className="bp-cta-actions">
                 <a href="/contact" className="pill pill-primary">
-                  Book a discovery session
+                  Let&rsquo;s talk about your business
                   <span className="arrow" aria-hidden="true">→</span>
                 </a>
                 <a href="/services" className="pill pill-secondary">
