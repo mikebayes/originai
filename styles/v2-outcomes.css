@@ -1,5 +1,5 @@
 /* Origin AI website-v2: homepage section 2, business outcomes.
-   An opening frame, four photo scenes and a closing text row.
+   A compact intro band, four photo scenes and a closing text row.
    Markup: components/HomeOutcomes.tsx and HomeOutcomesSequence.tsx.
    Content: lib/home-outcomes.ts.
 
@@ -20,7 +20,7 @@
    correctly before, or without, JavaScript.
 
    In PINNED mode the component writes these variables every frame:
-     on .v2-seq     --q     0 to 1, the opening frame lifting away
+     on .v2-seq     --q     0 to 1, the stage scrolling up into place
      on .v2-panel   --e     0 to 1, the scene arriving
                     --x     0 to 1, the scene leaving
                     --g     0 to 1, its whole time on screen
@@ -61,38 +61,38 @@
   color: rgba(93, 168, 156, 0.8);
 }
 
-/* ─── Opening frame: STACKED ─────────────────────────────────────── */
+/* ─── Intro band ─────────────────────────────────────────────────── */
 
 .v2-seq {
   position: relative;
 }
 .v2-seq-intro {
   position: relative;
-  padding: clamp(72px, 12vw, 120px) var(--v2-pad) clamp(40px, 6vw, 64px);
+  z-index: 1;
+  padding: clamp(56px, 8vw, 96px) var(--v2-pad) clamp(28px, 4vw, 40px);
 }
-.v2-seq-veil {
+.v2-seq-fade {
   display: none;
 }
 .v2-seq-title {
   font-weight: 500;
-  font-size: clamp(40px, 6vw, 88px);
-  line-height: 1.02;
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: var(--v2-ink);
   margin: 0;
-  max-width: 13ch;
   text-wrap: balance;
 }
 .v2-seq-lede {
-  margin: 26px 0 0;
-  max-width: 44ch;
-  font-size: clamp(17px, 1.35vw, 20px);
+  margin: 20px 0 0;
+  max-width: 62ch;
+  font-size: clamp(17px, 1.3vw, 19px);
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.84);
   text-wrap: pretty;
 }
 .v2-seq-link {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 /* ─── Scenes: STACKED ────────────────────────────────────────────── */
@@ -419,7 +419,7 @@
     animation: v2-beat-in 520ms var(--v2-ease) both;
     animation-delay: calc(var(--d, 0) * 1ms);
   }
-  .v2-panel.is-live .v2-type {
+  .v2-panel.is-live .v2-beat .v2-type {
     display: inline-block;
     animation: v2-type 560ms steps(22, end) both;
     animation-delay: calc(var(--d, 0) * 1ms + 120ms);
@@ -508,7 +508,8 @@
     --v2-panel-h: max(100vh, 640px);
   }
   .v2-seq-intro {
-    padding-top: clamp(96px, 11vw, 150px);
+    padding-top: clamp(64px, 9vh, 104px);
+    padding-bottom: 12px;
   }
   .v2-panel {
     height: var(--v2-panel-h);
@@ -556,30 +557,45 @@
       );
   }
 
-  /* One layout for all four scenes: copy above, card below, in the
-     left column. The card never sits on a person. */
+  /* One layout for all four scenes, in the left column: headline,
+     then the card, then the description. The card sits high, level
+     with the person, so both are seen in one glance, and it never
+     sits on a person. `display: contents` lets the card take its
+     place between the headline and the description without changing
+     the reading order in the markup. */
   .v2-panel-inner {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: clamp(22px, 3.4vh, 36px);
+    justify-content: flex-start;
+    gap: 0;
     width: calc(var(--v2-col) + var(--v2-pad));
     height: 100%;
-    padding: 84px 0 64px var(--v2-pad);
+    padding: clamp(88px, 12vh, 124px) 0 64px var(--v2-pad);
+  }
+  .v2-panel-copy {
+    display: contents;
   }
   .v2-card {
+    order: 1;
     width: 100%;
     max-width: none;
-    margin: 0;
+    margin: clamp(18px, 2.8vh, 28px) 0 0;
+  }
+  .v2-panel-body {
+    order: 2;
+    margin-top: clamp(18px, 2.8vh, 28px);
+  }
+  .v2-panel-work {
+    order: 2;
   }
 }
 
 /* Short landscape screens (most laptops): tighten the column. */
 @media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (max-height: 800px) {
   .v2-panel-inner {
-    padding-top: 76px;
+    padding-top: 80px;
     padding-bottom: 52px;
   }
   .v2-panel-count {
@@ -589,13 +605,14 @@
     font-size: clamp(30px, 3.2vw, 44px);
   }
   .v2-panel-body {
-    margin-top: 12px;
+    margin-top: 16px;
     font-size: 16px;
   }
   .v2-outcome-work.v2-panel-work {
-    margin-top: 14px;
+    margin-top: 12px;
   }
   .v2-card {
+    margin-top: 16px;
     padding: 14px 17px 16px;
     font-size: 14px;
   }
@@ -624,7 +641,7 @@
 /* ─── PINNED (OVERLAY plus motion allowed, once JavaScript is ready) ─ */
 
 @media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (prefers-reduced-motion: no-preference) {
-  .v2-seq.is-pinned {
+  .is-pinned .v2-seq-track {
     height: calc((var(--v2-seq-travel, 3) + 1) * var(--v2-panel-h));
   }
   .is-pinned .v2-seq-sticky {
@@ -680,48 +697,32 @@
   /* The first scene's content arrives earlier, as the heading leaves. */
   .is-pinned .v2-panel:first-child .v2-panel-inner {
     opacity: min(
-      clamp(0, calc(var(--e, 1) * 2.2 - 0.9), 1),
+      clamp(0, calc(var(--e, 1) * 2.6 - 0.9), 1),
       clamp(0, calc(1 - var(--x, 0) * 3.2), 1)
     );
   }
 
-  /* The opening frame: the section heading set over the first photo
-     behind a veil. Scrolling lifts the veil and the heading together,
-     and the first scene's own copy arrives underneath. */
-  .is-pinned .v2-seq-intro {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    padding: 84px var(--v2-pad) 64px;
-    pointer-events: none;
-  }
-  .is-pinned .v2-seq-veil {
+  /* The handoff from the intro band. The stage starts under a tall
+     fade in the page background colour, so the first photo rises
+     softly out of the black instead of starting on a hard edge. The
+     fade clears as the stage scrolls up into place (--q), leaving
+     only a quiet strip behind the sticky nav. */
+  .is-pinned .v2-seq-fade {
     display: block;
     position: absolute;
     inset: 0;
+    z-index: 21;
+    pointer-events: none;
     background:
       linear-gradient(
-        90deg,
-        rgba(5, 10, 12, 0.96) 0%,
-        rgba(5, 10, 12, 0.86) 42%,
-        rgba(5, 10, 12, 0.5) 100%
+        180deg,
+        var(--v2-bg) 0%,
+        rgba(5, 10, 12, 0.82) 22%,
+        rgba(5, 10, 12, 0.4) 46%,
+        rgba(5, 10, 12, 0) 72%
       );
     opacity: calc(1 - var(--q, 0));
   }
-  .is-pinned .v2-seq-intro-copy {
-    position: relative;
-    opacity: clamp(0, calc(1 - var(--q, 0) * 2), 1);
-    transform: translateY(calc(var(--q, 0) * -16vh));
-    pointer-events: auto;
-    will-change: transform, opacity;
-  }
-  .is-pinned .v2-seq-intro.is-past .v2-seq-intro-copy {
-    pointer-events: none;
-  }
-
-  /* Soft top edge so the sticky nav always sits on something quiet. */
   .is-pinned .v2-seq-sticky::before {
     content: "";
     position: absolute;
@@ -740,7 +741,7 @@
     display: flex;
     gap: 6px;
     margin-left: -4px;
-    opacity: clamp(0, calc(var(--q, 0) * 3 - 1.6), 1);
+    opacity: clamp(0, calc(var(--q, 0) * 3 - 2), 1);
   }
   .v2-seq-progress button {
     display: grid;

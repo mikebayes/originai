@@ -12,7 +12,7 @@ import { CLOSING_OUTCOME } from "@/lib/home-outcomes";
  * reviews or approves.
  *
  * Structure:
- *   1. HomeOutcomesSequence: an opening frame (the section heading)
+ *   1. HomeOutcomesSequence: a compact intro band (the section heading)
  *      followed by four photo scenes. Scroll-linked on wide screens,
  *      stacked on mobile and for reduced motion.
  *   2. The fifth outcome, which has no photo, as a closing text row.

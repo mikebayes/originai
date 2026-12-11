@@ -1,7 +1,7 @@
 /**
  * Homepage outcomes section: all content in one place.
  *
- * `OUTCOMES_INTRO` is the opening frame of the sequence.
+ * `OUTCOMES_INTRO` is the intro band above the sequence.
  * `OUTCOME_PANELS` drives the four photo scenes.
  * `CLOSING_OUTCOME` is the fifth outcome, shown as a text row after it.
  *
@@ -17,7 +17,7 @@
  * new `kind` in components/HomeOutcomesSequence.tsx.
  */
 
-/** The opening frame of the sequence. */
+/** The intro band above the sequence. */
 export const OUTCOMES_INTRO = {
   title: "What AI can do for your business",
   body: "Every business has work that takes hours and very little judgment. Here are four places AI can take that work on, with your people still making the decisions.",

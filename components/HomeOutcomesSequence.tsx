@@ -10,7 +10,7 @@ import {
 } from "@/lib/home-outcomes";
 
 /**
- * The outcomes sequence: an opening frame, then four photo scenes.
+ * The outcomes sequence: a compact intro band, then four photo scenes.
  *
  * Three presentations from one set of markup, chosen in CSS
  * (styles/v2-outcomes.css):
@@ -18,9 +18,9 @@ import {
  *   Pinned    wide landscape screens, motion allowed. A tall block with
  *             a sticky viewport inside it. The scenes are stacked like
  *             a deck, first scene on top. Scrolling drives everything
- *             continuously: the opening frame lifts off the first
- *             photo, then each scene contracts and fades to reveal the
- *             next one underneath. Nothing intercepts the scroll. This
+ *             continuously: the first photo fades up out of the intro
+ *             band as it approaches, then each scene contracts and
+ *             fades to reveal the next one underneath. Nothing intercepts the scroll. This
  *             component reads the scroll position each frame and writes
  *             a few CSS variables; the CSS does the rest.
  *   Overlay   wide landscape screens with reduced motion. Four ordinary
@@ -38,13 +38,16 @@ const PINNED_QUERY =
 
 /**
  * The scroll timeline, in viewport heights.
- *   INTRO  the opening frame lifts and the first scene's content arrives
+ *   LEAD   before the stage pins: the distance over which the first
+ *          photo clears and its content arrives as it scrolls up
+ *   INTRO  a short rest once the stage has pinned
  *   DWELL  a scene rests (its photo keeps drifting, so it never freezes)
  *   TRANS  the scene contracts and fades, revealing the next
  *   TAIL   the last scene rests before the page moves on
  * Shorten DWELL and TRANS to make the sequence quicker.
  */
-const INTRO = 0.55;
+const LEAD = 0.6;
+const INTRO = 0.1;
 const DWELL = 0.22;
 const TRANS = 0.5;
 const TAIL = 0.2;
@@ -130,8 +133,9 @@ function CountUp({
 }
 
 /**
- * Card bodies. Each element with `v2-beat` appears in turn once the
- * scene is live, so the card plays out the work: fields fill in, a
+ * Card bodies. The first details in each card are there the moment the
+ * card appears, so there is always something to read. Each element
+ * with `v2-beat` then arrives in turn, so the card plays out the work: fields fill in, a
  * message is drafted, checks run, figures add up. The last block in
  * each card is the part that waits for a person.
  */
@@ -142,7 +146,11 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
         <>
           <dl className="v2-card-fields">
             {card.fields.map((f, i) => (
-              <div key={f.label} className="v2-beat" style={at(200 + i * 320)}>
+              <div
+                key={f.label}
+                className={i < 2 ? undefined : "v2-beat"}
+                style={at(250)}
+              >
                 <dt>{f.label}</dt>
                 <dd>
                   <span className="v2-type">{f.value}</span>
@@ -150,7 +158,7 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
               </div>
             ))}
           </dl>
-          <div className="v2-card-done v2-beat v2-run" style={at(1250)}>
+          <div className="v2-card-done v2-beat v2-run" style={at(800)}>
             <p className="v2-card-line is-pass">
               <span className="v2-card-mark">
                 <Tick />
@@ -161,7 +169,7 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
               <i />
             </span>
           </div>
-          <div className="v2-card-foot is-yours v2-beat" style={at(2100)}>
+          <div className="v2-card-foot is-yours v2-beat" style={at(1650)}>
             <p className="v2-card-line is-flag">
               <span className="v2-card-mark">
                 <Flag />
@@ -176,12 +184,16 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
         <>
           <div className="v2-card-message">
             {card.lines.map((line, i) => (
-              <p key={line} className="v2-beat" style={at(250 + i * 650)}>
+              <p
+                key={line}
+                className={i === 0 ? undefined : "v2-beat"}
+                style={at(300)}
+              >
                 <span className="v2-type">{line}</span>
               </p>
             ))}
           </div>
-          <div className="v2-card-foot is-yours v2-beat" style={at(1750)}>
+          <div className="v2-card-foot is-yours v2-beat" style={at(1150)}>
             <p className="v2-card-line is-flag">
               <span className="v2-card-mark">
                 <Flag />
@@ -209,10 +221,10 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
           {card.rows.map((r, i) => (
             <li
               key={r.label}
-              className={`v2-card-line is-${r.state} v2-beat v2-run ${
-                r.state === "flag" ? "v2-card-foot is-yours" : ""
-              }`}
-              style={at(250 + i * 700)}
+              className={`v2-card-line is-${r.state} ${
+                i === 0 ? "" : "v2-beat v2-run"
+              } ${r.state === "flag" ? "v2-card-foot is-yours" : ""}`}
+              style={at(300 + (i - 1) * 750)}
             >
               <span className="v2-card-mark">
                 {r.state === "pass" ? <Tick /> : <Flag />}
@@ -232,15 +244,15 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
         <>
           <dl className="v2-card-stats">
             {card.stats.map((s, i) => (
-              <div key={s.label} className="v2-beat" style={at(200 + i * 220)}>
+              <div key={s.label}>
                 <dd>
-                  <CountUp value={s.value} live={live} delay={200 + i * 220} />
+                  <CountUp value={s.value} live={live} delay={i * 160} />
                 </dd>
                 <dt>{s.label}</dt>
               </div>
             ))}
           </dl>
-          <div className="v2-card-foot v2-beat" style={at(1400)}>
+          <div className="v2-card-foot v2-beat" style={at(900)}>
             <p className="v2-card-summary">{card.summary}</p>
           </div>
         </>
@@ -252,6 +264,7 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
 
 export default function HomeOutcomesSequence() {
   const seqRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLLIElement | null)[]>([]);
   const barRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -264,8 +277,9 @@ export default function HomeOutcomesSequence() {
 
   useEffect(() => {
     const seq = seqRef.current;
+    const track = trackRef.current;
     const sticky = stickyRef.current;
-    if (!seq || !sticky) return;
+    if (!seq || !track || !sticky) return;
 
     const mq = window.matchMedia(PINNED_QUERY);
     let isPinned = mq.matches;
@@ -289,14 +303,16 @@ export default function HomeOutcomesSequence() {
       if (!isPinned) return;
 
       const vh = sticky.offsetHeight;
-      const u = Math.min(
-        Math.max(-seq.getBoundingClientRect().top / vh, 0),
-        TRAVEL,
-      );
+      const top = track.getBoundingClientRect().top;
+      const u = Math.min(Math.max(-top / vh, 0), TRAVEL);
 
-      const q = clamp01(u / INTRO);
+      /* q runs from 0 to 1 as the stage scrolls up into place, before
+         it pins. It clears the fade over the first photo and brings
+         the first scene's content in. */
+      const q = clamp01(1 - top / (LEAD * vh));
       seq.style.setProperty("--q", q.toFixed(4));
       setIntroPast(q > 0.6);
+      seq.style.setProperty("--u", u.toFixed(4));
 
       let current = 0;
       const nextLive = [...liveNow];
@@ -321,12 +337,12 @@ export default function HomeOutcomesSequence() {
 
         /* The card plays once the scene has arrived, and resets only
            after the scene has fully gone, so it never blanks mid-fade. */
-        if (!nextLive[i] && e > 0.8 && x < 0.5) nextLive[i] = true;
+        if (!nextLive[i] && e > 0.55 && x < 0.5) nextLive[i] = true;
         else if (nextLive[i] && (e < 0.3 || x >= 0.99)) nextLive[i] = false;
 
         const bar = barRefs.current[i];
         if (bar) {
-          const from = i === 0 ? INTRO * 0.5 : transStart(i - 1) + TRANS / 2;
+          const from = i === 0 ? 0 : transStart(i - 1) + TRANS / 2;
           const to = i < COUNT - 1 ? transStart(i) + TRANS / 2 : TRAVEL;
           bar.style.setProperty(
             "--fill",
@@ -392,12 +408,12 @@ export default function HomeOutcomesSequence() {
 
   /** Progress buttons: scroll the page to where a scene is at rest. */
   const goTo = (index: number) => {
-    const seq = seqRef.current;
+    const track = trackRef.current;
     const sticky = stickyRef.current;
-    if (!seq || !sticky) return;
+    if (!track || !sticky) return;
     const top =
       window.scrollY +
-      seq.getBoundingClientRect().top +
+      track.getBoundingClientRect().top +
       (dwellStart(index) + DWELL / 2) * sticky.offsetHeight;
     window.scrollTo({ top });
   };
@@ -409,9 +425,7 @@ export default function HomeOutcomesSequence() {
         pinned ? "is-pinned" : ""
       }`}
     >
-      <div ref={stickyRef} className="v2-seq-sticky">
-        <header className={`v2-seq-intro ${introPast ? "is-past" : ""}`}>
-          <div className="v2-seq-veil" aria-hidden="true" />
+      <header className="v2-seq-intro">
           <div className="v2-seq-intro-copy">
             <span className="v2-rule" aria-hidden="true" />
             <h2 className="v2-seq-title display">{OUTCOMES_INTRO.title}</h2>
@@ -419,7 +433,6 @@ export default function HomeOutcomesSequence() {
             <Link
               className="tlink v2-seq-link"
               href={OUTCOMES_INTRO.link.href}
-              tabIndex={introPast ? -1 : undefined}
             >
               {OUTCOMES_INTRO.link.label}{" "}
               <span className="arrow" aria-hidden="true">→</span>
@@ -427,6 +440,9 @@ export default function HomeOutcomesSequence() {
           </div>
         </header>
 
+      <div ref={trackRef} className="v2-seq-track">
+      <div ref={stickyRef} className="v2-seq-sticky">
+        <div className="v2-seq-fade" aria-hidden="true" />
         <ol className="v2-seq-panels">
           {OUTCOME_PANELS.map((p, i) => (
             <li
@@ -508,6 +524,7 @@ export default function HomeOutcomesSequence() {
             </button>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );
