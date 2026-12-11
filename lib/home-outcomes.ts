@@ -1,7 +1,8 @@
 /**
  * Homepage outcomes section: all content in one place.
  *
- * `OUTCOME_PANELS` drives the four photo panels of the pinned sequence.
+ * `OUTCOMES_INTRO` is the opening frame of the sequence.
+ * `OUTCOME_PANELS` drives the four photo scenes.
  * `CLOSING_OUTCOME` is the fifth outcome, shown as a text row after it.
  *
  * Outcome titles, descriptions and tag lines are approved copy. Change
@@ -15,6 +16,13 @@
  * To add a card layout, extend the `OutcomeCard` union and handle the
  * new `kind` in components/HomeOutcomesSequence.tsx.
  */
+
+/** The opening frame of the sequence. */
+export const OUTCOMES_INTRO = {
+  title: "What AI can do for your business",
+  body: "Every business has work that takes hours and very little judgment. Here are four places AI can take that work on, with your people still making the decisions.",
+  link: { label: "See AI Business Solutions", href: "/services" },
+};
 
 export type OutcomeCard =
   | {

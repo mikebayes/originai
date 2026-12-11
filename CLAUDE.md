@@ -46,7 +46,7 @@ npm run build    # production build and type check. Must pass before committing.
 - `app/layout.tsx` loads fonts (`next/font`), imports every stylesheet globally, and holds GA4, Vercel Analytics, Speed Insights and the organization JSON-LD.
 - Service, approach, team and insights index pages are written inline in their `page.tsx`.
 - The v2 homepage composes `HomeHero`, `HomeOutcomes`, `HomeAtWork`, `HomeHowWeWork`, `HomeOfferings`, `HomeIndustries`, `Proof`, `HomeAbout`, `FinalCTA`. `HomeAtWork` and `HomeHowWeWork` are placeholders pending creative workshops, and industry imagery is placeholder too.
-- `HomeOutcomes` wraps `HomeOutcomesSequence`, a pinned scroll sequence of four photo panels. All of its copy, images and example card content are in `lib/home-outcomes.ts`. The pinned media query appears in both `styles/v2-outcomes.css` and the component, so change them together. `position: sticky` only works on the homepage because `v2-outcomes.css` switches body to `overflow-x: clip` there.
+- `HomeOutcomes` wraps `HomeOutcomesSequence`: an opening frame and four photo scenes, pinned and driven continuously by scroll on wide landscape screens. The component writes CSS variables each frame and `styles/v2-outcomes.css` does the motion. Scroll distances are the constants at the top of the component. All of its copy, images and example card content are in `lib/home-outcomes.ts`. The pinned media query appears in both `styles/v2-outcomes.css` and the component, so change them together. `position: sticky` only works on the homepage because `v2-outcomes.css` switches body to `overflow-x: clip` there.
 - `components/` is flat. About half of the files are legacy and no longer imported (for example `Hero`, `Problem`, `Services*V2*`, `ServicesBuild*`, `TeamPage`, `ApproachPage`). Check for imports before editing a component.
 - `lib/insights.ts` is the only content store: articles as typed block objects, newest first. Rendered by `components/InsightArticle.tsx`.
 - Navigation is defined once in `lib/navigation.ts` and rendered by `HeroNav` (over page heroes), `StickyNav` (appears after 70vh), `NavDropdown`, `NavAccordion` and `Footer`. Change routes and labels there. Destinations are interim until the new pages exist.
@@ -77,6 +77,7 @@ npm run build    # production build and type check. Must pass before committing.
 Full reference: `Origin AI Brand File.md`. Read it before writing any user-facing copy.
 
 - No em dashes anywhere: copy, comments, alt text, docs, commit messages. Use commas, periods or colons.
+- Headlines: single colour by default. No two-tone headlines, paired statements or clever slogans. Plain business language.
 - Voice: direct, calm, specific, senior. "We", never "I". Origin builds, ships and owns. It does not "help".
 - Avoid: unlock, leverage, transform, journey, seamless, cutting-edge, AI-powered, supercharge, empower, and similar hype words.
 - Prefer prose to bullet lists in site copy.

@@ -5,17 +5,17 @@ import { CLOSING_OUTCOME } from "@/lib/home-outcomes";
 /**
  * Homepage section 2: business outcomes.
  *
- * Sits directly under the hero. Its job is to show what we do: a real
- * person at work is the subject of each panel, and a small interface
- * card shows what the agent did for them and where the person reviews
- * or approves. People stay in charge, AI takes the routine work.
+ * Sits directly under the hero and runs full bleed from its first
+ * pixel, so the hero flows straight into it. Its job is to show what we
+ * do: a real person at work is the subject of each scene, and an
+ * interface card shows what the agent did for them and where the person
+ * reviews or approves.
  *
  * Structure:
- *   1. A short lead-in (heading, supporting line, link).
- *   2. HomeOutcomesSequence: four full-bleed photo panels, pinned and
- *      crossfading on wide screens, stacked on mobile and for
- *      reduced motion.
- *   3. The fifth outcome, which has no photo, as a closing text row.
+ *   1. HomeOutcomesSequence: an opening frame (the section heading)
+ *      followed by four photo scenes. Scroll-linked on wide screens,
+ *      stacked on mobile and for reduced motion.
+ *   2. The fifth outcome, which has no photo, as a closing text row.
  *
  * All copy, images and card content live in lib/home-outcomes.ts.
  */
@@ -24,28 +24,6 @@ export default function HomeOutcomes() {
 
   return (
     <section className="v2-outcomes" data-screen-label="Business outcomes">
-      <div className="v2-wrap">
-        <header className="v2-head v2-head--split v2-outcomes-intro" data-reveal>
-          <div>
-            <span className="v2-rule" aria-hidden="true" />
-            <h2 className="v2-h2 display">
-              Put the routine work on AI.{" "}
-              <span className="muted">Keep your people on what matters.</span>
-            </h2>
-          </div>
-          <div>
-            <p className="v2-lede">
-              Every business has work that takes hours and very little
-              judgment. That is where we start.
-            </p>
-            <Link className="tlink v2-outcomes-link" href="/services">
-              See AI Business Solutions{" "}
-              <span className="arrow" aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </header>
-      </div>
-
       <HomeOutcomesSequence />
 
       <div className="v2-wrap">

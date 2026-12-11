@@ -1,31 +1,34 @@
 /* Origin AI website-v2: homepage section 2, business outcomes.
-   A short intro, a sequence of four photo panels, and a closing text
-   row. Markup: components/HomeOutcomes.tsx and HomeOutcomesSequence.tsx.
+   An opening frame, four photo scenes and a closing text row.
+   Markup: components/HomeOutcomes.tsx and HomeOutcomesSequence.tsx.
    Content: lib/home-outcomes.ts.
 
    The sequence has three presentations, chosen here by media query:
 
      STACKED  (default)  photo on top, copy, then the card. Phones,
-                         narrow tablets and portrait screens.
-     OVERLAY             wide landscape screens. Each panel is a full
-                         viewport with the photo behind the copy.
-     PINNED              OVERLAY plus motion allowed. Panels sit on top
-                         of each other inside a sticky viewport and
-                         crossfade as the page scrolls.
+                         tablets and portrait or squarish screens.
+     OVERLAY             wide landscape screens. Each scene is a full
+                         viewport with the photo behind a left column
+                         holding the copy and the card.
+     PINNED              OVERLAY plus motion allowed. Scenes are stacked
+                         like a deck inside a sticky viewport and driven
+                         continuously by scroll position.
 
    The PINNED query is repeated in HomeOutcomesSequence.tsx
-   (PINNED_QUERY). Keep the two in step. */
+   (PINNED_QUERY). Keep the two in step. PINNED rules also need the
+   `.is-pinned` class the component adds, so the page still reads
+   correctly before, or without, JavaScript.
+
+   In PINNED mode the component writes these variables every frame:
+     on .v2-seq     --q     0 to 1, the opening frame lifting away
+     on .v2-panel   --e     0 to 1, the scene arriving
+                    --x     0 to 1, the scene leaving
+                    --g     0 to 1, its whole time on screen
+     on each progress button  --fill  0 to 1 */
 
 .v2-outcomes {
   position: relative;
   background: var(--v2-bg);
-  padding: var(--v2-section) 0 0;
-}
-.v2-outcomes-intro {
-  margin-bottom: clamp(48px, 6vw, 88px);
-}
-.v2-outcomes-link {
-  margin-top: 26px;
 }
 
 .v2-sr {
@@ -37,7 +40,7 @@
   white-space: nowrap;
 }
 
-/* ─── Outcome text primitives (panels and closing row) ───────────── */
+/* ─── Outcome tag line (scenes and closing row) ──────────────────── */
 
 .v2-outcome-work {
   display: flex;
@@ -58,11 +61,42 @@
   color: rgba(93, 168, 156, 0.8);
 }
 
-/* ─── Sequence: STACKED (default) ────────────────────────────────── */
+/* ─── Opening frame: STACKED ─────────────────────────────────────── */
 
 .v2-seq {
   position: relative;
 }
+.v2-seq-intro {
+  position: relative;
+  padding: clamp(72px, 12vw, 120px) var(--v2-pad) clamp(40px, 6vw, 64px);
+}
+.v2-seq-veil {
+  display: none;
+}
+.v2-seq-title {
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--v2-ink);
+  margin: 0;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.v2-seq-lede {
+  margin: 26px 0 0;
+  max-width: 44ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  text-wrap: pretty;
+}
+.v2-seq-link {
+  margin-top: 28px;
+}
+
+/* ─── Scenes: STACKED ────────────────────────────────────────────── */
+
 .v2-seq-panels {
   list-style: none;
   margin: 0;
@@ -70,10 +104,7 @@
 }
 .v2-panel {
   position: relative;
-  padding-bottom: 56px;
-}
-.v2-panel + .v2-panel {
-  padding-top: 8px;
+  padding-bottom: 64px;
 }
 .v2-panel-bg {
   position: relative;
@@ -87,21 +118,47 @@
 }
 .v2-panel-media img {
   object-fit: cover;
-  /* Subjects sit right of centre. Per-panel anchors keep faces in frame. */
+  /* Subjects sit right of centre. Per-scene anchors keep faces in frame. */
   object-position: var(--v2-pos-stacked, 80% 30%);
-}
-/* A light version of the site tint, and a fade into the page below. */
-.v2-panel-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5, 10, 12, 0) 62%, var(--v2-bg) 100%),
-    rgba(5, 10, 12, 0.22);
+  /* Part of the grade: a touch less colour, a touch more contrast. */
+  filter: saturate(0.84) contrast(1.05);
 }
 .v2-panel--admin { --v2-pos-stacked: 88% 30%; }
 .v2-panel--operations { --v2-pos-stacked: 92% 30%; }
 .v2-panel--estimating { --v2-pos-stacked: 84% 30%; }
 .v2-panel--leadership { --v2-pos-stacked: 100% 20%; }
+
+/* The grade. Ties four differently lit photos to the hero's palette:
+   a cool teal lift in the highlights and a deep green in the shadows.
+   It shifts colour, it does not darken. */
+.v2-panel-grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(93, 168, 156, 0.2) 0%,
+      rgba(93, 168, 156, 0.06) 45%,
+      rgba(19, 72, 54, 0.22) 100%
+    );
+  mix-blend-mode: soft-light;
+}
+/* The same film grain as the hero (the `hero-grain` class supplies it). */
+.v2-panel-grain {
+  z-index: auto;
+  opacity: 0.14;
+}
+.v2-panel-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 10, 12, 0) 60%,
+    var(--v2-bg) 100%
+  );
+}
 
 .v2-panel-inner {
   padding: 22px var(--v2-pad) 0;
@@ -116,72 +173,78 @@
 }
 .v2-panel-title {
   font-weight: 500;
-  font-size: clamp(28px, 3.3vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -0.014em;
+  font-size: clamp(30px, 3.9vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.016em;
   color: var(--v2-ink);
   margin: 0;
   text-wrap: balance;
 }
 .v2-panel-body {
-  margin: 16px 0 0;
-  max-width: 44ch;
-  font-size: 17px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.82);
+  margin: 18px 0 0;
+  max-width: 42ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
   text-wrap: pretty;
 }
 .v2-panel-work {
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 /* ─── Interface card ─────────────────────────────────────────────── */
 
 .v2-card {
   position: relative;
-  width: auto;
-  max-width: 360px;
-  margin: 28px var(--v2-pad) 0;
-  padding: 16px 18px 18px;
-  border: 1px solid var(--v2-line-strong);
-  border-radius: 14px;
-  background: rgba(8, 14, 16, 0.86);
+  max-width: 460px;
+  margin-top: 30px;
+  padding: 18px 20px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 42%),
+    rgba(9, 16, 18, 0.84);
   box-shadow:
-    0 24px 60px -20px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+    0 30px 80px -24px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
   font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
   color: var(--v2-ink);
 }
 .v2-card-head {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding-bottom: 13px;
-  margin-bottom: 13px;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
   border-bottom: 1px solid var(--v2-line);
 }
 .v2-card-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(93, 168, 156, 0.18);
+  box-shadow: 0 0 0 4px rgba(93, 168, 156, 0.18);
 }
 .v2-card-title {
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: -0.005em;
 }
 .v2-card-tag {
   margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 999px;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .v2-card p,
@@ -199,90 +262,106 @@
 .v2-card-line {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.86);
-}
-.v2-card-line + .v2-card-line {
-  margin-top: 9px;
+  gap: 11px;
+  color: rgba(255, 255, 255, 0.9);
 }
 .v2-card-mark {
+  position: relative;
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  margin-top: 0.5px;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
 }
 .v2-card-mark svg {
-  width: 11px;
-  height: 11px;
+  display: block;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 50%;
 }
-.v2-card-line.is-pass .v2-card-mark {
-  background: rgba(93, 168, 156, 0.18);
+.v2-card-line.is-pass .v2-card-mark svg {
+  background: rgba(93, 168, 156, 0.2);
   color: var(--accent);
 }
-.v2-card-line.is-flag .v2-card-mark {
-  background: rgba(197, 164, 126, 0.2);
+.v2-card-line.is-flag .v2-card-mark svg {
+  background: rgba(197, 164, 126, 0.24);
   color: var(--v2-brass);
 }
 .v2-card-line.is-flag {
-  color: #e3cfb3;
+  color: #ecd9bd;
+}
+
+/* The block that waits for a person. */
+.v2-card-foot {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--v2-line);
+}
+.v2-card-foot.is-yours {
+  padding: 12px 14px;
+  border: 1px solid rgba(197, 164, 126, 0.26);
+  border-radius: 11px;
+  background: rgba(197, 164, 126, 0.08);
 }
 
 /* fields */
-.v2-card-fields {
-  margin-bottom: 14px;
-}
 .v2-card-fields > div {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 6px 0;
-  font-size: 13.5px;
+  padding: 7px 0;
 }
 .v2-card-fields dt {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.6);
 }
 .v2-card-fields dd {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.v2-card-fields + .v2-card-line {
-  padding-top: 13px;
-  border-top: 1px solid var(--v2-line);
+.v2-card-done {
+  margin-top: 10px;
+}
+.v2-card-bar {
+  display: block;
+  height: 3px;
+  margin-top: 11px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.v2-card-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
 }
 
 /* message */
 .v2-card-message {
-  margin-bottom: 13px;
-  padding: 11px 13px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.045);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.86);
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
 }
 .v2-card-message p + p {
-  margin-top: 6px;
+  margin-top: 7px;
 }
 .v2-card-actions {
   display: flex;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 .v2-card-btn {
   display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 16px;
+  height: 34px;
+  padding: 0 18px;
   border-radius: 999px;
   border: 1px solid var(--v2-line-strong);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.9);
 }
 .v2-card-btn.is-primary {
   border-color: transparent;
@@ -290,37 +369,108 @@
   color: #06110f;
 }
 
+/* checks */
+.v2-card-checks li + li {
+  margin-top: 12px;
+}
+.v2-card-checks li.v2-card-foot {
+  margin-top: 14px;
+}
+
 /* stats */
 .v2-card-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 .v2-card-stats > div {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 .v2-card-stats dd {
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 26px;
+  font-size: 34px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
 }
 .v2-card-stats dt {
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.3;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.64);
 }
 .v2-card-summary {
-  margin-top: 14px !important;
-  padding-top: 13px !important;
-  border-top: 1px solid var(--v2-line);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ─── Card animation ─────────────────────────────────────────────────
+   Each `.v2-beat` appears in turn once its scene is live, with a delay
+   of `--d` milliseconds, so the card plays out the work. Values type
+   in, the progress bar fills, each check spins then resolves. Without
+   JavaScript, or with reduced motion, every step is simply visible. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2-seq.is-ready .v2-panel:not(.is-live) .v2-beat {
+    opacity: 0;
+  }
+  .v2-panel.is-live .v2-beat {
+    animation: v2-beat-in 520ms var(--v2-ease) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .v2-panel.is-live .v2-type {
+    display: inline-block;
+    animation: v2-type 560ms steps(22, end) both;
+    animation-delay: calc(var(--d, 0) * 1ms + 120ms);
+  }
+  .v2-panel.is-live .v2-card-bar i {
+    animation: v2-bar 760ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  /* A check: a ring spins while the agent works, then the mark lands. */
+  .v2-panel.is-live .v2-run .v2-card-mark::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--accent);
+    animation: v2-spin 560ms linear both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .v2-panel.is-live .v2-run .v2-card-mark svg {
+    animation: v2-pop 320ms var(--v2-ease) both;
+    animation-delay: calc(var(--d, 0) * 1ms + 560ms);
+  }
+  .v2-panel.is-live .v2-card-dot {
+    animation: v2-pulse 2.4s ease-in-out 3;
+  }
+}
+@keyframes v2-beat-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v2-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes v2-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes v2-spin {
+  0% { transform: rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: rotate(540deg); opacity: 0; }
+}
+@keyframes v2-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v2-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(93, 168, 156, 0.18); }
+  50% { box-shadow: 0 0 0 7px rgba(93, 168, 156, 0.05); }
 }
 
 /* Progress indicator: only used when pinned. */
@@ -329,41 +479,47 @@
 }
 
 /* STACKED on tablets: wider photo, copy and card side by side. */
-@media (min-width: 700px) {
-  .v2-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    padding-bottom: 72px;
-  }
+@media (min-width: 760px) {
   .v2-panel-bg {
-    grid-column: 1 / -1;
     aspect-ratio: 16 / 9;
   }
   .v2-panel-inner {
-    padding-top: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 40px;
+    align-items: start;
+    padding-top: 30px;
   }
   .v2-card {
-    width: 340px;
-    margin-top: 34px;
-    margin-left: 0;
+    margin-top: 6px;
+  }
+  .v2-panel {
+    padding-bottom: 88px;
   }
 }
 
-/* ─── Sequence: OVERLAY (wide landscape screens) ─────────────────── */
+/* ─── OVERLAY (wide landscape screens) ───────────────────────────── */
 
-@media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+@media (min-width: 1100px) and (min-aspect-ratio: 3/2) {
   .v2-seq {
-    --v2-copy-w: clamp(330px, 30vw, 450px);
-    --v2-panel-h: max(100vh, 600px);
+    /* The left column that holds the copy and the card in every scene.
+       It starts on the same left edge as the hero copy. */
+    --v2-col: clamp(380px, 33vw, 480px);
+    --v2-panel-h: max(100vh, 640px);
   }
-  .v2-panel,
-  .v2-panel + .v2-panel {
-    display: block;
+  .v2-seq-intro {
+    padding-top: clamp(96px, 11vw, 150px);
+  }
+  .v2-panel {
     height: var(--v2-panel-h);
     padding: 0;
     overflow: hidden;
     background: var(--v2-bg);
+  }
+  .v2-panel-frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
   }
   .v2-panel-bg {
     position: absolute;
@@ -371,190 +527,226 @@
     aspect-ratio: auto;
   }
   .v2-panel-media img {
-    object-position: var(--v2-pos, 70% 30%);
+    object-position: var(--v2-pos, 78% 30%);
   }
-  /* The photos are evenly exposed. All darkening happens here:
-     an overall tint in the site background colour, a left-to-right
-     scrim behind the copy, and soft top and bottom edges. */
+  .v2-panel--admin { --v2-pos: 80% 30%; }
+  .v2-panel--operations { --v2-pos: 88% 30%; }
+  .v2-panel--estimating { --v2-pos: 78% 30%; }
+  .v2-panel--leadership { --v2-pos: 92% 20%; }
+
+  /* The photos are evenly exposed, and stay that way on the right,
+     where the people are. Darkening is limited to a scrim behind the
+     left column, strong enough for the copy to pass WCAG AA, and soft
+     top and bottom edges. */
   .v2-panel-shade {
     background:
       linear-gradient(
         180deg,
-        var(--v2-bg) 0%,
-        rgba(5, 10, 12, 0) 16%,
-        rgba(5, 10, 12, 0) 80%,
-        var(--v2-bg) 100%
+        rgba(5, 10, 12, 0.72) 0%,
+        rgba(5, 10, 12, 0) 15%,
+        rgba(5, 10, 12, 0) 82%,
+        rgba(5, 10, 12, 0.92) 100%
       ),
       linear-gradient(
         90deg,
-        rgba(5, 10, 12, 0.95) 0%,
-        rgba(5, 10, 12, 0.9) calc(var(--v2-pad) + var(--v2-copy-w)),
-        rgba(5, 10, 12, 0.5) calc(var(--v2-pad) + var(--v2-copy-w) + 16vw),
-        rgba(5, 10, 12, 0) calc(var(--v2-pad) + var(--v2-copy-w) + 36vw)
-      ),
-      rgba(5, 10, 12, 0.3);
+        rgba(5, 10, 12, 0.93) 0%,
+        rgba(5, 10, 12, 0.88) calc(var(--v2-pad) + var(--v2-col) * 0.82),
+        rgba(5, 10, 12, 0.5) calc(var(--v2-pad) + var(--v2-col) + 9vw),
+        rgba(5, 10, 12, 0) calc(var(--v2-pad) + var(--v2-col) + 26vw)
+      );
   }
+
+  /* One layout for all four scenes: copy above, card below, in the
+     left column. The card never sits on a person. */
   .v2-panel-inner {
     position: relative;
     z-index: 1;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(22px, 3.4vh, 36px);
+    width: calc(var(--v2-col) + var(--v2-pad));
     height: 100%;
-    max-width: calc(var(--v2-max) + 2 * var(--v2-pad) + 12vw);
-    margin: 0 auto;
-    padding: 0 var(--v2-pad);
+    padding: 84px 0 64px var(--v2-pad);
   }
-  .v2-panel-copy {
-    width: var(--v2-copy-w);
-  }
-
-  /* Card: lower right by default. Each panel sets its own position so
-     the card never sits on a face, a hand or the device in use. */
   .v2-card {
-    position: absolute;
-    z-index: 1;
-    width: clamp(310px, 24vw, 350px);
+    width: 100%;
+    max-width: none;
     margin: 0;
-    inset: var(--v2-card-inset, auto 4vw 8vh auto);
-  }
-  /* admin: her hand, mouse and monitor fill the lower right, so the
-     card sits lower centre, over the chair back. */
-  .v2-panel--admin {
-    --v2-pos: 80% 30%;
-    --v2-card-inset: auto auto 7vh 34vw;
-  }
-  .v2-panel--operations {
-    --v2-pos: 88% 30%;
-    --v2-card-inset: auto 3vw 3vh auto;
-  }
-  .v2-panel--estimating {
-    --v2-pos: 78% 30%;
-    --v2-card-inset: auto 3vw 7vh auto;
-  }
-  /* leadership: the laptop fills the lower right, so the card sits
-     upper right over the whiteboard. */
-  .v2-panel--leadership {
-    --v2-pos: 100% 20%;
-    --v2-card-inset: 14vh 2.5vw auto auto;
-  }
-  .v2-panel--leadership .v2-card {
-    width: clamp(290px, 21.5vw, 320px);
   }
 }
 
-/* Narrower landscape screens: smaller cards so they stay clear of
-   faces and hands as the photo crops in. */
-@media (min-width: 1000px) and (max-width: 1199px) and (min-aspect-ratio: 5/4) {
+/* Short landscape screens (most laptops): tighten the column. */
+@media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (max-height: 800px) {
+  .v2-panel-inner {
+    padding-top: 76px;
+    padding-bottom: 52px;
+  }
+  .v2-panel-count {
+    margin-bottom: 10px;
+  }
+  .v2-panel-title {
+    font-size: clamp(30px, 3.2vw, 44px);
+  }
+  .v2-panel-body {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .v2-outcome-work.v2-panel-work {
+    margin-top: 14px;
+  }
   .v2-card {
-    width: 290px;
+    padding: 14px 17px 16px;
+    font-size: 14px;
   }
-  .v2-panel--admin {
-    --v2-card-inset: auto auto 4vh 34vw;
+  .v2-card-head {
+    padding-bottom: 11px;
+    margin-bottom: 11px;
   }
-  .v2-panel--leadership .v2-card {
-    width: 264px;
+  .v2-card-fields > div {
+    padding: 5px 0;
   }
-  /* operations: a tighter card, so it stays below the hand and scanner. */
-  .v2-panel--operations {
-    --v2-card-inset: auto 3vw 1.5vh auto;
+  .v2-card-foot {
+    margin-top: 11px;
+    padding-top: 11px;
   }
-  .v2-panel--operations .v2-card {
-    padding: 13px 15px 14px;
+  .v2-card-foot.is-yours {
+    padding: 10px 12px;
   }
-  .v2-panel--operations .v2-card-head {
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+  .v2-card-stats dd {
+    font-size: 28px;
   }
-  .v2-panel--operations .v2-card-message {
-    margin-bottom: 10px;
-    padding: 9px 11px;
-    font-size: 13px;
-  }
-  .v2-panel--operations .v2-card-actions {
-    margin-top: 10px;
-  }
-  .v2-panel--operations .v2-card-btn {
+  .v2-card-btn {
     height: 30px;
   }
-  .v2-panel--leadership .v2-card-stats dd {
-    font-size: 22px;
-  }
 }
 
-/* ─── Sequence: PINNED (OVERLAY plus motion allowed) ─────────────── */
+/* ─── PINNED (OVERLAY plus motion allowed, once JavaScript is ready) ─ */
 
-@media (min-width: 1000px) and (min-aspect-ratio: 5/4) and (prefers-reduced-motion: no-preference) {
-  /* One viewport of scroll per panel, plus the viewport itself. */
-  .v2-seq {
-    height: calc((var(--v2-seq-count) + 1) * var(--v2-panel-h));
+@media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (prefers-reduced-motion: no-preference) {
+  .v2-seq.is-pinned {
+    height: calc((var(--v2-seq-travel, 3) + 1) * var(--v2-panel-h));
   }
-  .v2-seq-sticky {
+  .is-pinned .v2-seq-sticky {
     position: sticky;
     top: 0;
     height: var(--v2-panel-h);
     overflow: hidden;
     background: var(--v2-bg);
   }
-  .v2-panel,
-  .v2-panel + .v2-panel {
+
+  /* The deck: every scene fills the viewport, first scene on top. */
+  .is-pinned .v2-panel {
     position: absolute;
     inset: 0;
     height: auto;
-    z-index: 1;
+    z-index: calc(10 - var(--i));
     background: none;
     pointer-events: none;
   }
-  .v2-panel.is-active {
-    z-index: 2;
+  .is-pinned .v2-panel.is-active {
     pointer-events: auto;
   }
 
-  /* Photo crossfade. The incoming photo fades in over the outgoing
-     one, which stays put underneath and is dropped once covered, so
-     the picture never dips to black mid-fade. */
-  .v2-panel-bg {
-    opacity: 0;
-    transition: opacity 0s linear 520ms;
+  /* Leaving: the scene contracts, rounds its corners, lifts slightly
+     and fades, uncovering the next scene, which is already full bleed
+     underneath. All of it tracks the scroll position directly. */
+  .is-pinned .v2-panel-frame {
+    transform:
+      translateY(calc(var(--x, 0) * -7vh))
+      scale(calc(1 - var(--x, 0) * 0.3));
+    border-radius: clamp(0px, calc(var(--x, 0) * 160px), 36px);
+    opacity: clamp(0, calc((0.88 - var(--x, 0)) * 2.4), 1);
+    box-shadow: 0 50px 140px rgba(0, 0, 0, 0.6);
+    will-change: transform, opacity;
   }
-  .v2-panel.is-active .v2-panel-bg {
-    opacity: 1;
-    transition: opacity 520ms ease;
+  /* The photo drifts in slowly the whole time a scene is on screen,
+     so something is always answering the scroll. */
+  .is-pinned .v2-panel-media {
+    transform: scale(calc(1.12 - var(--g, 0) * 0.12));
+    will-change: transform;
   }
-
-  .v2-panel-copy,
-  .v2-card {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 180ms ease,
-      transform 0s linear 180ms;
-  }
-  .v2-panel.is-active .v2-panel-copy,
-  .v2-panel.is-active .v2-card {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 460ms ease 200ms,
-      transform 620ms var(--v2-ease) 200ms;
-  }
-  .v2-panel.is-active .v2-card {
-    transition-delay: 340ms;
+  /* Arriving: copy and card rise into place over the second half of
+     the reveal, and clear out early when the scene starts to leave. */
+  .is-pinned .v2-panel-inner {
+    opacity: min(
+      clamp(0, calc(var(--e, 1) * 3.2 - 2.2), 1),
+      clamp(0, calc(1 - var(--x, 0) * 3.2), 1)
+    );
+    transform: translateY(calc((1 - var(--e, 1)) * 56px));
+    will-change: transform, opacity;
   }
 
-  .v2-seq-progress {
+  /* The first scene's content arrives earlier, as the heading leaves. */
+  .is-pinned .v2-panel:first-child .v2-panel-inner {
+    opacity: min(
+      clamp(0, calc(var(--e, 1) * 2.2 - 0.9), 1),
+      clamp(0, calc(1 - var(--x, 0) * 3.2), 1)
+    );
+  }
+
+  /* The opening frame: the section heading set over the first photo
+     behind a veil. Scrolling lifts the veil and the heading together,
+     and the first scene's own copy arrives underneath. */
+  .is-pinned .v2-seq-intro {
     position: absolute;
-    z-index: 3;
-    left: max(var(--v2-pad), calc((100vw - var(--v2-max) - 12vw) / 2));
-    bottom: 5vh;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    padding: 84px var(--v2-pad) 64px;
+    pointer-events: none;
+  }
+  .is-pinned .v2-seq-veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 10, 12, 0.96) 0%,
+        rgba(5, 10, 12, 0.86) 42%,
+        rgba(5, 10, 12, 0.5) 100%
+      );
+    opacity: calc(1 - var(--q, 0));
+  }
+  .is-pinned .v2-seq-intro-copy {
+    position: relative;
+    opacity: clamp(0, calc(1 - var(--q, 0) * 2), 1);
+    transform: translateY(calc(var(--q, 0) * -16vh));
+    pointer-events: auto;
+    will-change: transform, opacity;
+  }
+  .is-pinned .v2-seq-intro.is-past .v2-seq-intro-copy {
+    pointer-events: none;
+  }
+
+  /* Soft top edge so the sticky nav always sits on something quiet. */
+  .is-pinned .v2-seq-sticky::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 150px;
+    z-index: 21;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 10, 12, 0.94), rgba(5, 10, 12, 0.5) 45%, rgba(5, 10, 12, 0));
+  }
+
+  .is-pinned .v2-seq-progress {
+    position: absolute;
+    z-index: 22;
+    left: var(--v2-pad);
+    bottom: 26px;
     display: flex;
     gap: 6px;
     margin-left: -4px;
+    opacity: clamp(0, calc(var(--q, 0) * 3 - 1.6), 1);
   }
   .v2-seq-progress button {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 32px;
+    width: 52px;
+    height: 28px;
     padding: 0 4px;
     border: 0;
     background: none;
@@ -565,14 +757,19 @@
     width: 100%;
     height: 2px;
     border-radius: 2px;
-    background: rgba(255, 255, 255, 0.28);
-    transition: background-color 300ms ease;
+    background: rgba(255, 255, 255, 0.26);
+    overflow: hidden;
+    transition: background-color 200ms ease;
+  }
+  .v2-seq-progress button i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--fill, 0));
   }
   .v2-seq-progress button:hover span {
-    background: rgba(255, 255, 255, 0.6);
-  }
-  .v2-seq-progress button.is-active span {
-    background: var(--accent);
+    background: rgba(255, 255, 255, 0.5);
   }
   .v2-seq-progress button:focus-visible {
     outline: 2px solid var(--accent);
@@ -644,9 +841,6 @@
   }
   .v2-outcome-body {
     margin-top: 14px;
-    font-size: 16px;
-  }
-  .v2-panel-body {
     font-size: 16px;
   }
 }
