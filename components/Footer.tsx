@@ -20,6 +20,9 @@ export default function Footer() {
             <Link className="f-logo" href="/" aria-label="Origin AI home">
               <Logo />
             </Link>
+            {/* Brand line. This was the homepage hero headline until the
+                hero copy changed on 2026-12-12. */}
+            <p className="f-tagline">We build the AI your business runs on.</p>
             <p className="f-tagline">
               AI business solutions and AI training for organizations putting AI to work. Based in Winnipeg, Canada.
             </p>

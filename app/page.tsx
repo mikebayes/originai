@@ -40,7 +40,9 @@ import FinalCTA from "@/components/FinalCTA";
  * That history informs the wording but does not veto approved
  * positioning changes.
  *
- * H1 is unchanged: "We build the AI your business runs on."
+ * H1: "Grow your business with the team you have." (approved by Mike,
+ * 2026-12-12). The previous H1, "We build the AI your business runs
+ * on.", is now the brand line in the footer.
  */
 
 export const metadata: Metadata = {
