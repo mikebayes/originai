@@ -330,12 +330,12 @@ export function HeroSceneLayers() {
         return (
           <div
             key={scene.key}
-            className={`v2-scene v2-scene--${scene.key}${state}`}
+            className={`v2-hscene v2-hscene--${scene.key}${state}`}
             style={style}
             aria-hidden={current ? undefined : true}
           >
-            <div className="v2-scene-drift">
-              <div className="v2-scene-canvas">
+            <div className="v2-hscene-drift">
+              <div className="v2-hscene-canvas">
                 {i === 0 ? (
                   <Image
                     src={scene.image.src}
@@ -363,7 +363,7 @@ export function HeroSceneLayers() {
                 ) : null}
                 {g.highlights.length ? (
                   <div
-                    className="v2-scene-hl"
+                    className="v2-hscene-hl"
                     style={{ backgroundImage: g.highlights.join(", ") }}
                   />
                 ) : null}
@@ -371,7 +371,7 @@ export function HeroSceneLayers() {
             </div>
             {g.screen.length ? (
               <div
-                className="v2-scene-screen"
+                className="v2-hscene-screen"
                 style={{ backgroundImage: g.screen.join(", ") }}
               />
             ) : null}

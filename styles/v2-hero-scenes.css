@@ -49,7 +49,9 @@
   container-type: size;
 }
 
-.v2-scene {
+.v2-hscene {
+  /* Named hscene, not scene: the How We Work section already owns
+     .v2-scene, and the two sets of rules were landing on each other. */
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -60,18 +62,18 @@
   --py: var(--py-d);
   --sc: var(--sc-d);
 }
-.v2-scene.is-current {
+.v2-hscene.is-current {
   z-index: 2;
   opacity: 1;
   visibility: visible;
 }
-.v2-scene.is-leaving {
+.v2-hscene.is-leaving {
   z-index: 1;
   opacity: 1;
   visibility: visible;
 }
 
-.v2-scene-drift {
+.v2-hscene-drift {
   position: absolute;
   inset: 0;
 }
@@ -81,7 +83,7 @@
    photo, percentages inside it are percentages of the photo, so a
    highlight gradient stays on its window at every screen size. All
    three photos are 2000 x 1131. */
-.v2-scene-canvas {
+.v2-hscene-canvas {
   --ar: 1.7683;
   --w: max(100cqw, calc(100cqh * var(--ar)));
   --h: max(100cqh, calc(100cqw / var(--ar)));
@@ -93,26 +95,26 @@
   transform: scale(var(--sc));
   transform-origin: var(--origin);
 }
-.v2-scene-canvas img {
+.v2-hscene-canvas img {
   object-fit: cover;
   filter: brightness(var(--b)) contrast(var(--c)) saturate(var(--s));
 }
-.v2-scene-hl,
-.v2-scene-screen {
+.v2-hscene-hl,
+.v2-hscene-screen {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
 @media (max-width: 1200px) {
-  .v2-scene {
+  .v2-hscene {
     --px: var(--px-t);
     --py: var(--py-t);
     --sc: var(--sc-t);
   }
 }
 @media (max-width: 900px) {
-  .v2-scene {
+  .v2-hscene {
     --px: var(--px-m);
     --py: var(--py-m);
     --sc: var(--sc-m);
@@ -125,20 +127,20 @@
    transition. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .v2-scene-drift {
-    animation: v2-scene-drift 26s ease-in-out infinite alternate;
+  .v2-hscene-drift {
+    animation: v2-hscene-drift 26s ease-in-out infinite alternate;
     animation-play-state: paused;
     will-change: transform;
   }
-  .v2-scene.is-current .v2-scene-drift,
-  .v2-scene.is-leaving .v2-scene-drift {
+  .v2-hscene.is-current .v2-hscene-drift,
+  .v2-hscene.is-leaving .v2-hscene-drift {
     animation-play-state: running;
   }
-  .v2-hero-stage.is-still .v2-scene-drift {
+  .v2-hero-stage.is-still .v2-hscene-drift {
     animation-play-state: paused;
   }
 }
-@keyframes v2-scene-drift {
+@keyframes v2-hscene-drift {
   from {
     transform: scale(1) translate3d(0, 0, 0);
   }
@@ -157,7 +159,7 @@
    The mask is 250% of the hero wide: opaque, then a feather a quarter
    of the hero wide, then clear. Sliding it right reveals the incoming
    scene from the left, on a slight angle. */
-.v2-hero-stage[data-kind="sweep"] .v2-scene.is-entering {
+.v2-hero-stage[data-kind="sweep"] .v2-hscene.is-entering {
   -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 45%, transparent 55%, transparent 100%);
   mask-image: linear-gradient(100deg, #000 0%, #000 45%, transparent 55%, transparent 100%);
   -webkit-mask-size: 250% 100%;
@@ -166,7 +168,7 @@
   mask-repeat: no-repeat;
   animation: v2-sweep-in var(--v2-t-sweep) cubic-bezier(0.45, 0, 0.55, 1) both;
 }
-.v2-hero-stage[data-kind="sweep"] .v2-scene.is-leaving {
+.v2-hero-stage[data-kind="sweep"] .v2-hscene.is-leaving {
   animation: v2-sweep-out var(--v2-t-sweep) cubic-bezier(0.45, 0, 0.55, 1) both;
 }
 @keyframes v2-sweep-in {
@@ -228,10 +230,10 @@
 /* Variant B: depth dissolve. The stage behind is the site's dark
    colour, and the two fades overlap, so the picture dips toward that
    colour without reaching it. */
-.v2-hero-stage[data-kind="dissolve"] .v2-scene.is-entering {
+.v2-hero-stage[data-kind="dissolve"] .v2-hscene.is-entering {
   animation: v2-dissolve-in var(--v2-t-dissolve) cubic-bezier(0.45, 0, 0.25, 1) both;
 }
-.v2-hero-stage[data-kind="dissolve"] .v2-scene.is-leaving {
+.v2-hero-stage[data-kind="dissolve"] .v2-hscene.is-leaving {
   animation: v2-dissolve-out var(--v2-t-dissolve) cubic-bezier(0.45, 0, 0.55, 1) both;
 }
 @keyframes v2-dissolve-in {
@@ -260,10 +262,10 @@
 }
 
 /* Reduced motion: a short plain fade, and only when asked for. */
-.v2-hero-stage[data-kind="fade"] .v2-scene.is-entering {
-  animation: v2-scene-fade var(--v2-t-fade) ease-out both;
+.v2-hero-stage[data-kind="fade"] .v2-hscene.is-entering {
+  animation: v2-hscene-fade var(--v2-t-fade) ease-out both;
 }
-@keyframes v2-scene-fade {
+@keyframes v2-hscene-fade {
   from {
     opacity: 0;
   }
@@ -408,12 +410,12 @@
      upper part of the hero, about half that size, and fades into the
      site background where the copy begins. The fades are the same for
      every scene. */
-  .v2-scene-canvas {
+  .v2-hscene-canvas {
     --w: max(100cqw, calc(60cqh * var(--ar)));
     --h: calc(var(--w) / var(--ar));
     top: 44px;
   }
-  .v2-scene-canvas::after {
+  .v2-hscene-canvas::after {
     content: "";
     position: absolute;
     inset: 0;
