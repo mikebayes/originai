@@ -121,6 +121,15 @@
   }
 }
 
+/* Test switch (?grade=off): the photos with no filter or gradients. */
+.v2-hero-stage.is-plain .v2-hscene-canvas img {
+  filter: none;
+}
+.v2-hero-stage.is-plain .v2-hscene-hl,
+.v2-hero-stage.is-plain .v2-hscene-screen {
+  display: none;
+}
+
 /* ─── 2. Drift ───────────────────────────────────────────────────────
    Always on, for every scene. It lives on its own layer and is only
    ever paused with the whole stage, never restarted, so it carries
@@ -252,25 +261,6 @@
     opacity: 0;
     transform: scale(1.05);
     filter: blur(6px);
-  }
-}
-
-@keyframes v2-dissolve-in-plain {
-  0%,
-  28% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes v2-dissolve-out-plain {
-  0% {
-    opacity: 1;
-  }
-  68%,
-  100% {
-    opacity: 0;
   }
 }
 
@@ -433,13 +423,23 @@
     left: calc((100% - var(--w)) * var(--px));
     top: 44px;
   }
-  /* Phones: the dissolve is opacity only. Animating a blur over a
-     layer this size is heavy on a phone and adds nothing at this scale. */
+  /* Phones: every scene stays fully opaque and they are stacked by
+     z-index, the current one on top. Safari on iPhone showed black for
+     a scene that had been waiting at zero opacity, so no scene waits
+     transparent here. The change is a plain cross-fade: the incoming
+     scene fades in on top while the outgoing one stays put beneath. */
+  .v2-hscene {
+    opacity: 1;
+  }
   .v2-hero-stage[data-kind="dissolve"] .v2-hscene.is-entering {
-    animation-name: v2-dissolve-in-plain;
+    animation-name: v2-hscene-fade;
   }
   .v2-hero-stage[data-kind="dissolve"] .v2-hscene.is-leaving {
-    animation-name: v2-dissolve-out-plain;
+    animation: none;
+  }
+  /* Its own layer for the filtered photo, a known Safari safeguard. */
+  .v2-hscene-canvas img {
+    transform: translateZ(0);
   }
   .v2-hscene-canvas::after {
     content: "";

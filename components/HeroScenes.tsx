@@ -129,8 +129,15 @@ export function HeroScenesProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /* The first scene is the page's largest paint and loads as normal.
-     The others are only requested once the page has finished loading. */
+     The others are only requested once the page has finished loading.
+     Phones are the exception: there the others are requested straight
+     away, so all three are in place and drawn before the first change.
+     Safari on iPhone showed black for photos that arrived later. */
   useEffect(() => {
+    if (window.matchMedia(NARROW).matches) {
+      setLoadRest(true);
+      return;
+    }
     let t = 0;
     const start = () => {
       t = window.setTimeout(() => setLoadRest(true), 400);
@@ -288,10 +295,17 @@ export function HeroSceneLayers() {
   const s = useScenes();
   const moving = s.leaving !== null;
   const still = s.userPaused || !s.running && !moving;
+  // Test switch: add ?grade=off to the URL to drop the per-scene
+  // filter and gradients, to tell a grading fault from a loading one.
+  const [plain, setPlain] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("grade");
+    setPlain(q === "off");
+  }, []);
 
   return (
     <div
-      className={`v2-hero-stage${still ? " is-still" : ""}`}
+      className={`v2-hero-stage${still ? " is-still" : ""}${plain ? " is-plain" : ""}`}
       data-kind={s.kind}
       style={
         {
@@ -351,6 +365,7 @@ export function HeroSceneLayers() {
                     alt={scene.image.alt}
                     fill
                     loading="eager"
+                    decoding="sync"
                     sizes="100vw"
                     quality={80}
                     onLoad={(e) => {
