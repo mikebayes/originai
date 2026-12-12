@@ -55,8 +55,10 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  /* Waiting scenes are transparent, never `visibility: hidden`. Safari
+     on iPhone does not paint a hidden layer whose photo arrives after
+     the page has loaded, and then shows black when it becomes current. */
   opacity: 0;
-  visibility: hidden;
   /* Crop for this breakpoint. Overridden in the media queries below. */
   --px: var(--px-d);
   --py: var(--py-d);
@@ -65,12 +67,10 @@
 .v2-hscene.is-current {
   z-index: 2;
   opacity: 1;
-  visibility: visible;
 }
 .v2-hscene.is-leaving {
   z-index: 1;
   opacity: 1;
-  visibility: visible;
 }
 
 .v2-hscene-drift {
@@ -122,19 +122,13 @@
 }
 
 /* ─── 2. Drift ───────────────────────────────────────────────────────
-   Always on while a scene is visible. It lives on its own layer and is
-   only ever paused, never restarted, so it carries straight through a
-   transition. */
+   Always on, for every scene. It lives on its own layer and is only
+   ever paused with the whole stage, never restarted, so it carries
+   straight through a transition. */
 
 @media (prefers-reduced-motion: no-preference) {
   .v2-hscene-drift {
     animation: v2-hscene-drift 26s ease-in-out infinite alternate;
-    animation-play-state: paused;
-    will-change: transform;
-  }
-  .v2-hscene.is-current .v2-hscene-drift,
-  .v2-hscene.is-leaving .v2-hscene-drift {
-    animation-play-state: running;
   }
   .v2-hero-stage.is-still .v2-hscene-drift {
     animation-play-state: paused;
@@ -258,6 +252,25 @@
     opacity: 0;
     transform: scale(1.05);
     filter: blur(6px);
+  }
+}
+
+@keyframes v2-dissolve-in-plain {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes v2-dissolve-out-plain {
+  0% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
   }
 }
 
@@ -411,9 +424,22 @@
      site background where the copy begins. The fades are the same for
      every scene. */
   .v2-hscene-canvas {
-    --w: max(100cqw, calc(60cqh * var(--ar)));
-    --h: calc(var(--w) / var(--ar));
+    /* Viewport units, not container units: the hero is 100vh tall with
+       a 720px floor, so 60 percent of it is max(60vh, 432px). */
+    --w: max(100vw, calc(max(60vh, 432px) * var(--ar)));
+    width: var(--w);
+    height: auto;
+    aspect-ratio: var(--ar);
+    left: calc((100% - var(--w)) * var(--px));
     top: 44px;
+  }
+  /* Phones: the dissolve is opacity only. Animating a blur over a
+     layer this size is heavy on a phone and adds nothing at this scale. */
+  .v2-hero-stage[data-kind="dissolve"] .v2-hscene.is-entering {
+    animation-name: v2-dissolve-in-plain;
+  }
+  .v2-hero-stage[data-kind="dissolve"] .v2-hscene.is-leaving {
+    animation-name: v2-dissolve-out-plain;
   }
   .v2-hscene-canvas::after {
     content: "";
