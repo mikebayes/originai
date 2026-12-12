@@ -148,7 +148,7 @@ export const HERO_SCENES: HeroScene[] = [
     crop: {
       desktop: { x: 0.8, y: 0, scale: 1.16 },
       tablet: { x: 0.85, y: 0, scale: 1.14 },
-      mobile: { x: 1, y: 0, scale: 1 },
+      mobile: { x: 0.9, y: 0, scale: 1 },
     },
     origin: "82% 6%",
     grade: {

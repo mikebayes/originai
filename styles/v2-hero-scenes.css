@@ -414,9 +414,12 @@
      site background where the copy begins. The fades are the same for
      every scene. */
   .v2-hscene-canvas {
-    /* Viewport units, not container units: the hero is 100vh tall with
-       a 720px floor, so 60 percent of it is max(60vh, 432px). */
-    --w: max(100vw, calc(max(60vh, 432px) * var(--ar)));
+    /* Sized from the screen's width, so about two thirds of the photo
+       is in frame on any phone, however tall. The height cap (60
+       percent of the hero, which is 100vh with a 720px floor) only
+       matters on wide, short screens. Viewport units, not container
+       units, for Safari. */
+    --w: max(100vw, min(160vw, calc(max(60vh, 432px) * var(--ar))));
     width: var(--w);
     height: auto;
     aspect-ratio: var(--ar);
@@ -468,5 +471,15 @@
   }
   .hero--scenes .hero-content {
     padding-bottom: 128px;
+  }
+}
+
+/* Phones: the copy starts just under the photo instead of hanging from
+   the bottom of the hero, so a tall screen leaves no dark gap between
+   the two. 160vw is the photo's width, set above. */
+@media (max-width: 480px) {
+  .hero--scenes .hero-content {
+    justify-content: flex-start;
+    padding-top: calc(44px + 160vw / 1.7683 * 0.72);
   }
 }
