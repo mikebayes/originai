@@ -40,7 +40,7 @@ import FinalCTA from "@/components/FinalCTA";
  * That history informs the wording but does not veto approved
  * positioning changes.
  *
- * H1: "Grow your business with the team you have." (approved by Mike,
+ * H1: "Put AI to work across your business." (requested by Mike,
  * 2026-12-12). The previous H1, "We build the AI your business runs
  * on.", is now the brand line in the footer.
  */

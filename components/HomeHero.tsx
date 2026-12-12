@@ -91,12 +91,12 @@ export default function HomeHero() {
             <span className="hero-mark-line" />
           </span>
           <h1 className="h1 display">
-            Grow your business with the team you have.
+            Put AI to work across your business.
           </h1>
           <p className="sub">
-            We put AI to work on the routine tasks that slow you down, so your
-            people can take on more customers, more projects and more of the
-            work that moves you forward.
+            We build AI into the everyday work of your business, helping your
+            team move faster, reduce manual effort and operate in a more
+            modern way.
           </p>
           <div className="cta-stack">
             <Link href={PRIMARY_CTA.href} className="pill pill-primary">
