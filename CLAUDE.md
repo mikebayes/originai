@@ -43,7 +43,7 @@ npm run build    # production build and type check. Must pass before committing.
 
 - Next.js 15 App Router, React 19, TypeScript strict, vanilla CSS. No Tailwind, no CSS-in-JS.
 - `app/` holds one folder per route: `/`, `/services` (plus `strategy`, `ai-training`, `build`, `managed`), `/approach`, `/team`, `/insights`, `/insights/[slug]`, `/contact`, `/privacy`, `/api/contact`.
-- `app/layout.tsx` loads fonts (`next/font`), imports every stylesheet globally, and holds GA4, Vercel Analytics, Speed Insights and the organization JSON-LD.
+- `app/layout.tsx` imports every stylesheet globally, preloads the three main font files, and holds GA4, Vercel Analytics, Speed Insights and the organization JSON-LD.
 - Service, approach, team and insights index pages are written inline in their `page.tsx`.
 - The v2 homepage composes `HomeHero`, `HomeWorkLoop`, `HomeOutcomes`, `HomeAtWork`, `HomeHowWeWork`, `HomeOfferings`, `HomeIndustries`, `Proof`, `HomeAbout`, `FinalCTA`. `HomeAtWork` and `HomeHowWeWork` are placeholders pending creative workshops, and industry imagery is placeholder too.
 - `HomeWorkLoop` (branch `how-we-work-section`) is the centred how we work overview under the hero: a line into a loop, drawn by `HomeWorkLoopDiagram` from the lengths declared in `styles/v2-work-loop.css`. Copy and the `SHOW_LOGO_BAND` switch (off until clients approve) are in `lib/home-work-loop.ts`. The 900px breakpoint appears in both the stylesheet and the diagram component, so change them together.
@@ -58,7 +58,7 @@ npm run build    # production build and type check. Must pass before committing.
 
 ### CSS
 
-- Tokens are at the top of `styles/hero.css`. Fonts are exposed as `--font-inter`, `--font-inter-tight`, `--font-jetbrains-mono`.
+- Tokens are at the top of `styles/hero.css`. Fonts are served from `public/fonts` and declared in `styles/fonts.css`, which exposes `--font-inter`, `--font-inter-tight`, `--font-jetbrains-mono`. Do not go back to `next/font/google`: it downloads the fonts from Google on every build, and that download failed intermittently on Vercel. A changed font file needs a new name, because `/fonts` is cached as immutable.
 - All stylesheets load on every page, so scoping is by class name. Homepage rules are gated on `.home-v2`. Inner pages use `.bp-page` plus a modifier such as `.bp-page--insights`.
 - v2 styles live in `styles/v2-shared.css` (tokens, primitives, nav additions), `styles/v2-home.css` (new homepage sections) and `styles/v2-outcomes.css` (the outcomes photo sequence). Every selector is `v2-` prefixed. Add further `v2-*.css` files per page type.
 - `styles/services-deep.css` is very large and cascade sensitive. Do not append v2 styles to it. `app/globals.css` is imported last.
