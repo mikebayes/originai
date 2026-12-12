@@ -9,7 +9,6 @@
      1. Photo and darkening layers
      2. Agent activity card
      3. Narrow screens
-     4. Temporary rest section between the hero and the outcomes sequence
 */
 
 /* ─── 1. Photo and darkening layers ──────────────────────────────── */
@@ -63,7 +62,7 @@
 
 /* The bottom fade into the site background is the existing
    `.hero::after` rule in styles/dynamics.css. It already ends on
-   #050a0c, the same colour the rest section starts on. */
+   #050a0c, the same colour the next section starts on. */
 
 /* ─── 2. Agent activity card ─────────────────────────────────────── */
 
@@ -232,49 +231,5 @@
 @media (max-width: 480px) {
   .v2-hero-card {
     display: none;
-  }
-}
-
-/* ─── 4. Temporary rest section ──────────────────────────────────────
-   TEMPORARY PLACEHOLDER, to be replaced. A calm, photo-free band
-   between the photographic hero and the photographic outcomes
-   sequence. Starts and ends on the site background so there is no seam
-   on either side. */
-
-.v2-rest {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 70vh;
-  padding: var(--v2-section) 0;
-  background:
-    radial-gradient(
-      70% 60% at 22% 50%,
-      rgba(93, 168, 156, 0.07) 0%,
-      rgba(93, 168, 156, 0) 70%
-    ),
-    linear-gradient(
-      180deg,
-      var(--v2-bg) 0%,
-      var(--v2-bg-raised) 50%,
-      var(--v2-bg) 100%
-    );
-}
-/* Left edge lines up with the hero copy above and the outcomes heading
-   below, which both sit on the page padding and not the centred wrap. */
-.v2-rest .v2-wrap {
-  width: 100%;
-  max-width: none;
-}
-.v2-rest .v2-lede {
-  margin-top: 22px;
-}
-@media (max-width: 900px) {
-  .v2-rest {
-    min-height: 0;
-    padding: 96px 0;
-  }
-  .v2-rest .v2-wrap {
-    padding: 0 20px;
   }
 }

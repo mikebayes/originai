@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import HomeHero from "@/components/HomeHero";
-import HomeRestPlaceholder from "@/components/HomeRestPlaceholder";
+import HomeWorkLoop from "@/components/HomeWorkLoop";
 import HomeOutcomes from "@/components/HomeOutcomes";
-import { HERO_VARIANT } from "@/lib/home-hero";
 import HomeAtWork from "@/components/HomeAtWork";
 import HomeHowWeWork from "@/components/HomeHowWeWork";
 import HomeOfferings from "@/components/HomeOfferings";
@@ -14,9 +13,11 @@ import FinalCTA from "@/components/FinalCTA";
 /**
  * Homepage, website-v2 (Stage 1).
  *
- * Nine sections, per docs/website-v2/01-website-strategy.md:
+ * Nine sections, per docs/website-v2/01-website-strategy.md, plus the
+ * how we work overview added under the hero:
  *
  *   1 HomeHero        preserved design, approved v2 messaging
+ *     HomeWorkLoop    how we work in one screen: a line into a loop
  *   2 HomeOutcomes    business outcomes (replaces HomeIntro)
  *   3 HomeAtWork      PLACEHOLDER until the AI at Work workshop
  *   4 HomeHowWeWork   PLACEHOLDER until the How We Work workshop
@@ -55,9 +56,7 @@ export default function HomePage() {
   return (
     <main className="home-v2">
       <HomeHero />
-      {/* TEMPORARY: visual rest between the photographic hero and the
-          photographic outcomes sequence. Hero trial only. */}
-      {HERO_VARIANT !== "mountain" ? <HomeRestPlaceholder /> : null}
+      <HomeWorkLoop />
       <HomeOutcomes />
       <HomeAtWork />
       <HomeHowWeWork />

@@ -58,6 +58,7 @@ import "../styles/v2-home.css";
 import "../styles/v2-outcomes.css";
 import "../styles/v2-hero-trial.css";
 import "../styles/v2-hero-scenes.css";
+import "../styles/v2-work-loop.css";
 
 // Global resets (loaded last so they don't get overridden)
 import "./globals.css";
