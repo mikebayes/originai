@@ -1,31 +1,21 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-// Self-hosted fonts via next/font. Eliminates the render-blocking
-// Google Fonts request and exposes each font as a CSS variable so the
-// existing stylesheets can reference them without a round trip to
-// fonts.googleapis.com on every page load.
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-inter-tight",
-  display: "swap",
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+// Fonts, served from public/fonts. Defines --font-inter,
+// --font-inter-tight and --font-jetbrains-mono, which every other
+// stylesheet uses. They used to come from next/font/google, which
+// downloaded them from Google on every build and sometimes failed.
+import "../styles/fonts.css";
+
+/* The latin file of each family: what nearly every page needs first.
+   Preloaded so text renders in the brand fonts as early as before. */
+const PRELOAD_FONTS = [
+  "/fonts/inter-latin.woff2",
+  "/fonts/inter-tight-latin.woff2",
+  "/fonts/jetbrains-mono-latin.woff2",
+];
 
 // Brand tokens and base typography (defines :root + html/body + .display + .mono + .pill)
 import "../styles/hero.css";
@@ -168,11 +158,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en">
       <head>
+        {PRELOAD_FONTS.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            href={href}
+            as="font"
+            type="font/woff2"
+            crossOrigin=""
+          />
+        ))}
         {/* Structured data: ProfessionalService schema with NAP and service area.
             Helps Google associate Origin AI with Winnipeg, Canada, and our service
             categories for local pack and AI consulting rankings. */}
