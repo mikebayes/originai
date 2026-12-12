@@ -3,6 +3,22 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
+  // The site fonts never change under the same name (see
+  // styles/fonts.css), so browsers can keep them for a year.
+  async headers() {
+    return [
+      {
+        source: "/fonts/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       // Legacy Framer auto-generated route from the previous site.
