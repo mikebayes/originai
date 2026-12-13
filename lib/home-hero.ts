@@ -179,8 +179,9 @@ export const HERO_SCENES: HeroScene[] = [
         `radial-gradient(ellipse 12% 30% at 3% 40%, rgba(${D}, 0.4) 0%, rgba(${D}, 0) 100%)`,
       ],
       screen: [
-        // steel studs behind the headline
-        `linear-gradient(90deg, rgba(${D}, 0.35) 0%, rgba(${D}, 0.25) 34%, rgba(${D}, 0) 58%)`,
+        // steel studs behind the headline, and the scissor lift behind
+        // the end of its second line
+        `linear-gradient(90deg, rgba(${D}, 0.35) 0%, rgba(${D}, 0.4) 46%, rgba(${D}, 0) 68%)`,
       ],
     },
     card: [
@@ -202,8 +203,10 @@ export const HERO_SCENES: HeroScene[] = [
     },
     // No single subject: the people sit in the middle and right of the
     // photo, the empty carpet and wall on the left go under the copy.
+    // Scaled up slightly on desktop so the woman at the desk sits clear
+    // of the end of the two-line headline.
     crop: {
-      desktop: { x: 0, y: 0.3, scale: 1 },
+      desktop: { x: 0, y: 0.3, scale: 1.08 },
       tablet: { x: 0, y: 0.3, scale: 1 },
       mobile: { x: 0.6, y: 0, scale: 1 },
     },
