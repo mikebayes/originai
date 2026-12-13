@@ -557,12 +557,21 @@ export function HeroSceneCopy() {
  */
 export function HeroSceneCard() {
   const s = useScenes();
-  const rows = HERO_SCENES[s.cardScene].card;
+  const scene = HERO_SCENES[s.cardScene];
+  const rows = scene.card;
   const first = s.cardScene === 0 && s.firstHold;
 
   return (
     <aside className="v2-hero-card" aria-label="Example of AI activity">
-      <p className="v2-hero-card-title">{HERO_AGENT_CARD.title}</p>
+      <p className="v2-hero-card-title">
+        {HERO_AGENT_CARD.title}
+        <span
+          className={`v2-hero-card-place${s.cardOut ? " is-out" : ""}`}
+        >
+          <span aria-hidden="true"> · </span>
+          {scene.place}
+        </span>
+      </p>
       <ul
         className={`v2-hero-card-rows v2-hero-card-rows--swap${
           s.cardOut ? " is-out" : ""

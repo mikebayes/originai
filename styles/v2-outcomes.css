@@ -216,24 +216,42 @@
 }
 .v2-card-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   padding-bottom: 14px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--v2-line);
 }
 .v2-card-dot {
+  flex: none;
+  margin-top: 6px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 4px rgba(93, 168, 156, 0.18);
 }
+.v2-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
 .v2-card-title {
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
   font-size: 17px;
+  line-height: 1.2;
   letter-spacing: -0.005em;
+}
+/* The source line under the title: which document, job or week. */
+.v2-card-meta {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
 }
 .v2-card-tag {
   margin-left: auto;
@@ -338,6 +356,23 @@
 }
 
 /* message */
+.v2-card-context {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+.v2-card-context > div {
+  display: flex;
+  gap: 12px;
+  padding: 2px 0;
+}
+.v2-card-context dt {
+  flex: none;
+  width: 22px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.v2-card-context dd {
+  color: rgba(255, 255, 255, 0.82);
+}
 .v2-card-message {
   padding: 13px 15px;
   border-radius: 11px;
@@ -352,26 +387,27 @@
   gap: 8px;
   margin-top: 12px;
 }
+/* Understated: a quiet outline, the approve action only tinted teal. */
 .v2-card-btn {
   display: inline-flex;
   align-items: center;
-  height: 34px;
-  padding: 0 18px;
+  height: 30px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--v2-line-strong);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.82);
 }
 .v2-card-btn.is-primary {
-  border-color: transparent;
-  background: var(--accent);
-  color: #06110f;
+  border-color: rgba(93, 168, 156, 0.5);
+  background: rgba(93, 168, 156, 0.14);
+  color: #cfe8e3;
 }
 
 /* checks */
 .v2-card-checks li + li {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 .v2-card-checks li.v2-card-foot {
   margin-top: 14px;
@@ -391,7 +427,7 @@
 .v2-card-stats dd {
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 34px;
+  font-size: 30px;
   line-height: 1;
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
@@ -399,7 +435,16 @@
 .v2-card-stats dt {
   font-size: 12.5px;
   line-height: 1.3;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(255, 255, 255, 0.78);
+}
+/* A line of context under each figure. */
+.v2-card-stats .v2-card-note {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 400;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.52);
 }
 .v2-card-summary {
   color: rgba(255, 255, 255, 0.9);
@@ -631,10 +676,13 @@
     padding: 10px 12px;
   }
   .v2-card-stats dd {
-    font-size: 28px;
+    font-size: 26px;
   }
   .v2-card-btn {
-    height: 30px;
+    height: 28px;
+  }
+  .v2-card-checks li + li {
+    margin-top: 8px;
   }
 }
 

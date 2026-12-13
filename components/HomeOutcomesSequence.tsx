@@ -182,6 +182,14 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
     case "message":
       return (
         <>
+          <dl className="v2-card-context">
+            {card.context.map((c) => (
+              <div key={c.label}>
+                <dt>{c.label}</dt>
+                <dd>{c.value}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="v2-card-message">
             {card.lines.map((line, i) => (
               <p
@@ -215,7 +223,9 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
           </div>
         </>
       );
-    case "checks":
+    case "checks": {
+      // Longer lists step faster so the card finishes in about the same time.
+      const step = card.rows.length > 3 ? 480 : 750;
       return (
         <ul className="v2-card-checks">
           {card.rows.map((r, i) => (
@@ -224,7 +234,7 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
               className={`v2-card-line is-${r.state} ${
                 i === 0 ? "" : "v2-beat v2-run"
               } ${r.state === "flag" ? "v2-card-foot is-yours" : ""}`}
-              style={at(300 + (i - 1) * 750)}
+              style={at(300 + (i - 1) * step)}
             >
               <span className="v2-card-mark">
                 {r.state === "pass" ? <Tick /> : <Flag />}
@@ -239,6 +249,7 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
           ))}
         </ul>
       );
+    }
     case "stats":
       return (
         <>
@@ -249,6 +260,7 @@ function CardBody({ card, live }: { card: OutcomeCard; live: boolean }) {
                   <CountUp value={s.value} live={live} delay={i * 160} />
                 </dd>
                 <dt>{s.label}</dt>
+                {s.note ? <dd className="v2-card-note">{s.note}</dd> : null}
               </div>
             ))}
           </dl>
@@ -495,7 +507,10 @@ export default function HomeOutcomesSequence() {
                   >
                     <header className="v2-card-head">
                       <span className="v2-card-dot" aria-hidden="true" />
-                      <span className="v2-card-title">{p.card.title}</span>
+                      <span className="v2-card-heading">
+                        <span className="v2-card-title">{p.card.title}</span>
+                        <span className="v2-card-meta">{p.card.meta}</span>
+                      </span>
                       <span className="v2-card-tag">Example</span>
                     </header>
                     <CardBody card={p.card} live={live[i]} />

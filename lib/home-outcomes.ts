@@ -24,36 +24,43 @@ export const OUTCOMES_INTRO = {
   link: { label: "See AI Business Solutions", href: "/services" },
 };
 
-export type OutcomeCard =
-  | {
-      kind: "fields";
-      title: string;
-      fields: { label: string; value: string }[];
-      /** What the agent did, e.g. "14 fields entered". */
-      done: string;
-      /** What is left for the person, e.g. "1 item flagged for your review". */
-      flag: string;
-    }
-  | {
-      kind: "message";
-      title: string;
-      /** Lines of the drafted message. */
-      lines: string[];
-      status: string;
-      /** Button labels. Illustrative only, they are not real controls. */
-      actions: string[];
-    }
-  | {
-      kind: "checks";
-      title: string;
-      rows: { label: string; state: "pass" | "flag" }[];
-    }
-  | {
-      kind: "stats";
-      title: string;
-      stats: { label: string; value: string }[];
-      summary: string;
-    };
+/**
+ * Every card has a title and a short meta line under it that grounds the
+ * example in a real document, job or week. Placeholder demo content.
+ */
+type CardBase = { title: string; meta: string };
+
+export type OutcomeCard = CardBase &
+  (
+    | {
+        kind: "fields";
+        fields: { label: string; value: string }[];
+        /** What the agent did, e.g. "14 fields captured". */
+        done: string;
+        /** The one specific thing left for a person to look at. */
+        flag: string;
+      }
+    | {
+        kind: "message";
+        /** Who it goes to and what it is about, shown above the draft. */
+        context: { label: string; value: string }[];
+        /** Lines of the drafted message. */
+        lines: string[];
+        status: string;
+        /** Button labels. Illustrative only, they are not real controls. */
+        actions: string[];
+      }
+    | {
+        kind: "checks";
+        rows: { label: string; state: "pass" | "flag" }[];
+      }
+    | {
+        kind: "stats";
+        /** `note` is a short line of context under the figure. */
+        stats: { label: string; value: string; note?: string }[];
+        summary: string;
+      }
+  );
 
 export type OutcomePanel = {
   key: string;
@@ -81,13 +88,15 @@ export const OUTCOME_PANELS: OutcomePanel[] = [
     card: {
       kind: "fields",
       title: "Supplier invoice",
+      meta: "PDF from the accounts inbox",
       fields: [
         { label: "Vendor", value: "Northfield Supply Co." },
+        { label: "Invoice", value: "NS-20418" },
         { label: "Amount", value: "$4,860.00" },
-        { label: "Due date", value: "Jan 15" },
+        { label: "Due", value: "Jan 15" },
       ],
-      done: "14 fields entered",
-      flag: "1 item flagged for your review",
+      done: "14 fields captured, matched to PO-1187",
+      flag: "$185 freight charge is not on the PO",
     },
   },
   {
@@ -101,13 +110,18 @@ export const OUTCOME_PANELS: OutcomePanel[] = [
     },
     card: {
       kind: "message",
-      title: "Follow-up drafted",
-      lines: [
-        "Hi Dana, following up on the racking quote we sent on Tuesday.",
-        "Happy to walk through it whenever suits you this week.",
+      title: "Quote follow-up",
+      meta: "No reply in 3 days",
+      context: [
+        { label: "To", value: "Dana Reid, Westline Logistics" },
+        { label: "Re", value: "Racking quote Q-2291" },
       ],
-      status: "Waiting for your approval",
-      actions: ["Approve", "Edit"],
+      lines: [
+        "Hi Dana, any questions on Tuesday's racking quote?",
+        "We can hold the March 3 install date until Friday.",
+      ],
+      status: "Drafted. Waiting for your approval to send.",
+      actions: ["Approve and send", "Edit"],
     },
   },
   {
@@ -117,15 +131,21 @@ export const OUTCOME_PANELS: OutcomePanel[] = [
     work: ["Review and validation", "Standard responses", "Checks before sending"],
     image: {
       src: "/images/outcomes/outcomes-estimating.webp",
-      alt: "An HVAC technician in safety glasses stands in a mechanical room, holding a rugged tablet and looking up at an air handling unit.",
+      alt: "An HVAC technician in safety glasses stands in a mechanical room, holding a smartphone and looking up at an air handling unit.",
     },
+    // The technician does the work. The card shows the paperwork around
+    // it getting lighter: a spoken note, readings and a photo become a
+    // complete record, and the one gap is caught before it is filed.
     card: {
       kind: "checks",
-      title: "Quote check",
+      title: "Service visit record",
+      meta: "AHU-2, mechanical room B1",
       rows: [
-        { label: "Pricing matches rate sheet", state: "pass" },
-        { label: "Scope items complete", state: "pass" },
-        { label: "Warranty terms missing", state: "flag" },
+        { label: "Voice note turned into a service note", state: "pass" },
+        { label: "Temperature readings logged", state: "pass" },
+        { label: "Photo of worn fan belt attached", state: "pass" },
+        { label: "Summary and belt quote drafted", state: "pass" },
+        { label: "Filter size missing for the parts order", state: "flag" },
       ],
     },
   },
@@ -140,14 +160,15 @@ export const OUTCOME_PANELS: OutcomePanel[] = [
     },
     card: {
       kind: "stats",
-      title: "This week",
+      title: "Weekly summary",
+      meta: "Week of Jan 6",
       stats: [
-        { label: "Jobs completed", value: "23" },
-        { label: "Overdue invoices", value: "4" },
-        { label: "Margin by job", value: "31%" },
+        { label: "Jobs completed", value: "23", note: "+3 on last week" },
+        { label: "Invoices overdue", value: "4", note: "$18,400 due" },
+        { label: "Average margin", value: "31%", note: "Target 34%" },
       ],
       summary:
-        "Two jobs came in under target margin. Both ran over on labour hours.",
+        "Two jobs ran over on labour hours, which pulled margin below target. Both were quoted on last year's rates.",
     },
   },
 ];

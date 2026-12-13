@@ -380,6 +380,13 @@
 .v2-hero-card-rows--swap.is-out {
   opacity: 0;
 }
+/* The place after the title changes with the rows. */
+.v2-hero-card-place {
+  transition: opacity 260ms ease-out;
+}
+.v2-hero-card-place.is-out {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .v2-hero-card-rows--swap.is-quick .v2-hero-card-row {
     animation-delay: calc(var(--n, 0) * 150ms);

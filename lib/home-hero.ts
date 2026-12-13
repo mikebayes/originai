@@ -113,6 +113,8 @@ export type HeroScene = {
      */
     screen: string[];
   };
+  /** Where the work happens, shown after the card title. */
+  place: string;
   /** Rows for the agent card. Placeholder demo content. */
   card: { label: string; status: string }[];
   /**
@@ -149,6 +151,7 @@ export const HERO_SCENES: HeroScene[] = [
       highlights: [],
       screen: [],
     },
+    place: "On the floor",
     card: HERO_AGENT_CARD.rows,
   },
   {
@@ -183,6 +186,7 @@ export const HERO_SCENES: HeroScene[] = [
         `linear-gradient(90deg, rgba(${D}, 0.35) 0%, rgba(${D}, 0.4) 46%, rgba(${D}, 0) 68%)`,
       ],
     },
+    place: "On the job site",
     card: [
       { label: "Daily site report", status: "Drafted 3:15" },
       { label: "RFI follow-ups", status: "4 awaiting approval" },
@@ -227,6 +231,7 @@ export const HERO_SCENES: HeroScene[] = [
         `linear-gradient(90deg, rgba(${D}, 0.3) 0%, rgba(${D}, 0.25) 44%, rgba(${D}, 0) 62%)`,
       ],
     },
+    place: "In the office",
     card: [
       { label: "GA4 + Ads insights", status: "3 trends flagged" },
       { label: "Lead follow-ups", status: "7 awaiting approval" },
