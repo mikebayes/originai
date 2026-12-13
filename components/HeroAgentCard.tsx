@@ -12,12 +12,8 @@ import { HERO_AGENT_CARD } from "@/lib/home-hero";
 export default function HeroAgentCard() {
   const c = HERO_AGENT_CARD;
   return (
-    <aside className="v2-hero-card" aria-label="Example of agent activity">
-      <p className="v2-hero-card-title">
-        {c.title}
-        <span aria-hidden="true"> · </span>
-        {c.when}
-      </p>
+    <aside className="v2-hero-card" aria-label="Example of AI activity">
+      <p className="v2-hero-card-title">{c.title}</p>
       <ul className="v2-hero-card-rows">
         {c.rows.map((row, i) => (
           <li

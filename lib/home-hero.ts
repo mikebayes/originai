@@ -42,14 +42,13 @@ export const HERO_PHOTO = {
  * system. Edit the text here and nowhere else.
  */
 export const HERO_AGENT_CARD = {
-  title: "Agents at work",
-  when: "Today",
+  title: "AI at work",
   rows: [
     { label: "Production schedule", status: "Updated 9:40" },
     { label: "Supplier follow-ups", status: "5 awaiting approval" },
-    { label: "Quality reports", status: "12 checked" },
+    { label: "Quality reports", status: "12 summarized" },
   ],
-  footer: "Reviewed by your team",
+  footer: "Your team stays in control.",
 };
 
 /* ─── Three-scene hero (experiment) ──────────────────────────────── */
@@ -229,7 +228,7 @@ export const HERO_SCENES: HeroScene[] = [
       ],
     },
     card: [
-      { label: "Campaign report", status: "Drafted 8:15" },
+      { label: "GA4 + Ads insights", status: "3 trends flagged" },
       { label: "Lead follow-ups", status: "7 awaiting approval" },
       { label: "Social posts", status: "12 scheduled" },
     ],

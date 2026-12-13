@@ -561,12 +561,8 @@ export function HeroSceneCard() {
   const first = s.cardScene === 0 && s.firstHold;
 
   return (
-    <aside className="v2-hero-card" aria-label="Example of agent activity">
-      <p className="v2-hero-card-title">
-        {HERO_AGENT_CARD.title}
-        <span aria-hidden="true"> · </span>
-        {HERO_AGENT_CARD.when}
-      </p>
+    <aside className="v2-hero-card" aria-label="Example of AI activity">
+      <p className="v2-hero-card-title">{HERO_AGENT_CARD.title}</p>
       <ul
         className={`v2-hero-card-rows v2-hero-card-rows--swap${
           s.cardOut ? " is-out" : ""
