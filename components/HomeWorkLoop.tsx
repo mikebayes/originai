@@ -3,6 +3,9 @@ import HomeWorkLoopDiagram from "./HomeWorkLoopDiagram";
 import { PRIMARY_CTA } from "@/lib/navigation";
 import { LOGO_BAND, SHOW_LOGO_BAND, WORK_LOOP } from "@/lib/home-work-loop";
 
+/** Square pixels each client logo covers on wide screens. */
+const LOGO_AREA = 4200;
+
 /**
  * Homepage section 2: how we work.
  *
@@ -15,8 +18,6 @@ import { LOGO_BAND, SHOW_LOGO_BAND, WORK_LOOP } from "@/lib/home-work-loop";
  * diagram, its motion and its interaction are in HomeWorkLoopDiagram.
  */
 export default function HomeWorkLoop() {
-  const slots = Array.from({ length: LOGO_BAND.slots }, (_, i) => i);
-
   return (
     <section
       className="v2-loop"
@@ -42,23 +43,26 @@ export default function HomeWorkLoop() {
           </Link>
         </div>
 
-        {SHOW_LOGO_BAND ? (
+        {SHOW_LOGO_BAND && LOGO_BAND.logos.length > 0 ? (
           <div className="v2-loop-logos">
-            <p className="v2-loop-logos-label">{LOGO_BAND.label}</p>
-            <ul>
-              {slots.map((i) => {
-                const logo = LOGO_BAND.logos[i];
-                return (
-                  <li key={i} className={logo ? undefined : "is-empty"}>
-                    {logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={logo.src} alt={logo.alt} loading="lazy" />
-                    ) : (
-                      <span>Client logo</span>
-                    )}
-                  </li>
-                );
-              })}
+            <p className="v2-loop-logos-label" id="v2-loop-logos-label">
+              {LOGO_BAND.label}
+            </p>
+            <ul aria-labelledby="v2-loop-logos-label">
+              {LOGO_BAND.logos.map((logo) => (
+                <li
+                  key={logo.src}
+                  style={
+                    {
+                      // Same area for every logo: height = sqrt(area / ratio).
+                      "--h": Math.round(Math.sqrt(LOGO_AREA / logo.ratio)),
+                    } as React.CSSProperties
+                  }
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={logo.src} alt={logo.alt} loading="lazy" />
+                </li>
+              ))}
             </ul>
           </div>
         ) : null}

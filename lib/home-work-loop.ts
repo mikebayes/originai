@@ -8,11 +8,10 @@
  */
 
 /**
- * LOGO BAND SWITCH. Off until the clients have approved the use of
- * their logos. When it is on, any slot with no logo supplied in
- * LOGO_BAND.logos below renders as a marked placeholder.
+ * LOGO BAND SWITCH. On since 2026-12-12, showing the four client logos
+ * the site already shows in the Proof section further down.
  */
-export const SHOW_LOGO_BAND: boolean = false;
+export const SHOW_LOGO_BAND: boolean = true;
 
 export const WORK_LOOP = {
   headline: "How it works",
@@ -101,12 +100,23 @@ export const LOOP_TIMING = {
   hold: 3000,
 };
 
-export type LoopLogo = { src: string; alt: string };
+/**
+ * A client logo in the strip. `src` is a one-tone version: white ink
+ * on transparent, trimmed to the mark (the originals in
+ * public/logos/clients are unchanged and still used by Proof).
+ * `ratio` is the file's width over height. The strip sizes every logo
+ * to the same area rather than the same height, so a long, thin mark
+ * does not look heavier than a compact one.
+ */
+export type LoopLogo = { src: string; alt: string; ratio: number };
 
-export const LOGO_BAND: { label: string; slots: number; logos: LoopLogo[] } = {
+export const LOGO_BAND: { label: string; logos: LoopLogo[] } = {
   label: "Companies we’ve worked with",
-  /** Up to six. Slots without a logo show as placeholders. */
-  slots: 6,
-  /** Add approved logos here, in display order. Empty until approved. */
-  logos: [],
+  /** Up to six, in display order. */
+  logos: [
+    { src: "/logos/clients/mono-tripwire.png", alt: "Tripwire Media Group", ratio: 6.04 },
+    { src: "/logos/clients/mono-direct-focus.png", alt: "Direct Focus", ratio: 17.06 },
+    { src: "/logos/clients/mono-thor.png", alt: "Thor Plumbing & Heating", ratio: 3.63 },
+    { src: "/logos/clients/mono-equipco.png", alt: "Equipco Ltd.", ratio: 4.79 },
+  ],
 };

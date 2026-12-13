@@ -10,7 +10,7 @@
      2. Diagram geometry (wide screens)
      3. Draw-in and highlight
      4. Narrow screens: stacked steps and an opening list
-     5. Logo band (off by default)
+     5. Logo band
 */
 
 /* ─── 1. Section, heading, trust line ────────────────────────────── */
@@ -508,14 +508,19 @@
 }
 
 /* ─── 5. Logo band ───────────────────────────────────────────────────
-   Rendered only when SHOW_LOGO_BAND in lib/home-work-loop.ts is on.
-   One muted tone, equal weight, evenly spaced. */
+   A quiet static strip under the trust line, before the photographic
+   outcomes section. Rendered only when SHOW_LOGO_BAND in
+   lib/home-work-loop.ts is on. The files are already one tone (white
+   on transparent); opacity mutes them. Each logo gets the same area:
+   HomeWorkLoop sets --h, its height in pixels on wide screens, and
+   --k scales them all down on narrow ones. */
 
 .v2-loop-logos {
-  margin-top: clamp(32px, 5vh, 52px);
+  --k: 1;
+  margin-top: clamp(40px, 6vh, 64px);
 }
 .v2-loop-logos-label {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 10.5px;
   letter-spacing: 0.2em;
@@ -523,9 +528,11 @@
   color: var(--v2-ink-3);
 }
 .v2-loop-logos ul {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px clamp(40px, 5.5vw, 76px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -533,29 +540,22 @@
 .v2-loop-logos li {
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 64px;
+  height: 44px;
 }
 .v2-loop-logos img {
-  max-width: 78%;
-  max-height: 34px;
-  object-fit: contain;
-  /* Any logo, whatever its colours, becomes the same pale grey. */
-  filter: grayscale(1) brightness(0) invert(1);
-  opacity: 0.5;
-}
-.v2-loop-logos li.is-empty {
-  border: 1px dashed var(--v2-line-strong);
-  border-radius: 6px;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
+  display: block;
+  height: calc(var(--h) * var(--k) * 1px);
+  width: auto;
+  opacity: 0.55;
 }
 @media (max-width: 900px) {
+  .v2-loop-logos {
+    --k: 0.8;
+  }
   .v2-loop-logos ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 28px 20px;
   }
 }
