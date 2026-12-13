@@ -176,42 +176,41 @@ export const HERO_SCENES: HeroScene[] = [
     ],
   },
   {
-    key: "creative",
-    label: "Creative",
+    key: "marketing",
+    label: "Marketing",
     image: {
-      src: "/images/hero-product-studio.webp",
-      alt: "A product photographer adjusting a bottle on a tabletop set in a studio",
+      src: "/images/hero-marketing-office.webp",
+      alt: "A marketing team working in an open-plan office.",
     },
-    // Anchored to the right at every size: his back touches the edge
-    // of the frame.
+    // No single subject: the people sit in the middle and right of the
+    // photo, the empty carpet and wall on the left go under the copy.
     crop: {
-      desktop: { x: 1, y: 0.3, scale: 1 },
-      tablet: { x: 1, y: 0.3, scale: 1 },
-      mobile: { x: 1, y: 0, scale: 1 },
+      desktop: { x: 0, y: 0.3, scale: 1 },
+      tablet: { x: 0, y: 0.3, scale: 1 },
+      mobile: { x: 0.6, y: 0, scale: 1 },
     },
-    origin: "100% 30%",
+    origin: "0% 30%",
     grade: {
-      brightness: 0.86,
+      // Ungraded, this photo is as bright as the benchmark but flatter
+      // and warmer. More contrast and less colour bring it in line.
+      brightness: 0.87,
       contrast: 1.2,
-      saturate: 0.82,
+      saturate: 0.55,
       highlights: [
-        // the softbox is the light source: everything falls off from the set
-        `radial-gradient(ellipse 54% 70% at 70% 44%, rgba(${D}, 0) 0%, rgba(${D}, 0) 46%, rgba(${D}, 0.58) 100%)`,
-        // windows, pulled down hard
-        `radial-gradient(ellipse 13% 22% at 95% 10%, rgba(${D}, 0.75) 0%, rgba(${D}, 0) 100%)`,
-        `radial-gradient(ellipse 12% 26% at 47% 16%, rgba(${D}, 0.6) 0%, rgba(${D}, 0) 100%)`,
+        // windows on the left
+        `radial-gradient(ellipse 24% 40% at 15% 20%, rgba(${D}, 0.7) 0%, rgba(${D}, 0.35) 55%, rgba(${D}, 0) 100%)`,
+        // ceiling lights
+        `linear-gradient(180deg, rgba(${D}, 0.35) 0%, rgba(${D}, 0) 16%)`,
       ],
       screen: [
-        // short top scrim: the softbox sits under the navigation
-        `linear-gradient(180deg, rgba(${D}, 0.6) 0%, rgba(${D}, 0) 16%)`,
-        // the white backdrop reaches under the end of the supporting line
-        `linear-gradient(90deg, rgba(${D}, 0.34) 0%, rgba(${D}, 0.26) 40%, rgba(${D}, 0) 64%)`,
+        // the grey desk divider behind the end of the supporting line
+        `linear-gradient(90deg, rgba(${D}, 0.3) 0%, rgba(${D}, 0.25) 44%, rgba(${D}, 0) 62%)`,
       ],
     },
     card: [
-      { label: "Shot list", status: "Sent 8:05" },
-      { label: "Client approvals", status: "3 awaiting sign-off" },
-      { label: "Image selects", status: "46 tagged" },
+      { label: "Campaign report", status: "Drafted 8:15" },
+      { label: "Lead follow-ups", status: "7 awaiting approval" },
+      { label: "Social posts", status: "12 scheduled" },
     ],
   },
 ];
