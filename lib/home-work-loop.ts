@@ -15,10 +15,9 @@
 export const SHOW_LOGO_BAND: boolean = false;
 
 export const WORK_LOOP = {
-  label: "How we work",
-  headline: "We make AI work in your business.",
+  headline: "How it works",
   subhead:
-    "We learn how you operate, put AI on the routine work, and stay to keep improving it, so your people spend their time where it counts.",
+    "AI modernization happens workflow by workflow. We work with your team to identify where AI can make the biggest difference, redesign how that work gets done, and build the systems that make it happen.",
   trust:
     "Technology-neutral. If a tool you already pay for can do the job, we’ll use that.",
 };

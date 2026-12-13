@@ -119,7 +119,6 @@ export default function HomeWorkLoopDiagram() {
 
   // Nothing is highlighted while the diagram is still drawing.
   const lit = cycling || held || reduced || !armed ? active : null;
-  const shown = ITEMS[active];
 
   return (
     <div className="v2-loop-stage">
@@ -192,18 +191,9 @@ export default function HomeWorkLoopDiagram() {
         </ul>
       </div>
 
-      {/* One fixed place for the detail line, so the diagram never
-          reflows. It follows the cycle visually and is hidden from
-          screen readers, which get the polite region below instead. */}
-      <p className="v2-loop-caption" aria-hidden="true">
-        <span
-          key={active}
-          className={`v2-loop-caption-in${lit === null ? " is-waiting" : ""}`}
-        >
-          <strong>{shown.name}</strong>
-          <span>{shown.detail}</span>
-        </span>
-      </p>
+      {/* There is no visible detail line under the diagram on wide
+          screens (removed at Mike's request, 2026-12-12). Screen readers
+          still hear an item's detail when the visitor picks it. */}
       <p className="v2-sr" aria-live="polite">
         {spoken}
       </p>

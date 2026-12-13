@@ -26,13 +26,6 @@ export default function HomeWorkLoop() {
     >
       <div className="v2-wrap">
         <header className="v2-loop-head">
-          <p className="v2-loop-label">
-            <span className="hero-mark" aria-hidden="true">
-              <span className="hero-mark-dot" />
-              <span className="hero-mark-line" />
-            </span>
-            {WORK_LOOP.label}
-          </p>
           <h2 className="v2-h2" id="v2-loop-title">
             {WORK_LOOP.headline}
           </h2>

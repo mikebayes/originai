@@ -9,9 +9,8 @@
      1. Section, heading, trust line
      2. Diagram geometry (wide screens)
      3. Draw-in and highlight
-     4. Caption
-     5. Narrow screens: stacked steps and an opening list
-     6. Logo band (off by default)
+     4. Narrow screens: stacked steps and an opening list
+     5. Logo band (off by default)
 */
 
 /* ─── 1. Section, heading, trust line ────────────────────────────── */
@@ -24,17 +23,6 @@
   scroll-margin-top: 64px;
 }
 
-.v2-loop-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 18px;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
 .v2-loop-sub {
   max-width: 62ch;
   margin: 20px auto 0;
@@ -378,44 +366,7 @@
   }
 }
 
-/* ─── 4. Caption ─────────────────────────────────────────────────────
-   One fixed place for the active item's detail. Its height is reserved
-   so nothing below moves when the text changes. */
-
-.v2-loop-caption {
-  min-height: 52px;
-  max-width: 64ch;
-  margin: 8px auto 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--v2-ink-2);
-}
-.v2-loop-caption-in {
-  display: block;
-}
-.v2-loop-caption-in.is-waiting {
-  visibility: hidden;
-}
-.v2-loop-caption strong {
-  display: block;
-  font-weight: 500;
-  color: var(--v2-ink);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .v2-loop-caption-in {
-    animation: v2-loop-caption 360ms ease-out both;
-  }
-}
-@keyframes v2-loop-caption {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* ─── 5. Narrow screens ──────────────────────────────────────────────
+/* ─── 4. Narrow screens ──────────────────────────────────────────────
    No horizontal diagram. The steps stack down a short rail, 03 gets a
    small ring in place of a dot, and the six items become a list where
    each opens to show its detail. */
@@ -435,8 +386,7 @@
   .v2-loop-line,
   .v2-loop-ring,
   .v2-loop-dot,
-  .v2-loop-node,
-  .v2-loop-caption {
+  .v2-loop-node {
     display: none;
   }
   .v2-loop-steps,
@@ -557,7 +507,7 @@
   }
 }
 
-/* ─── 6. Logo band ───────────────────────────────────────────────────
+/* ─── 5. Logo band ───────────────────────────────────────────────────
    Rendered only when SHOW_LOGO_BAND in lib/home-work-loop.ts is on.
    One muted tone, equal weight, evenly spaced. */
 
