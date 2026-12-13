@@ -89,7 +89,13 @@
     /* Distance from the line to the text above and below it. */
     --step-off: 20px;
 
+    /* Optical centring. The labels right of the ring are light, so the
+       eye ends the diagram at the ring and reads it as sitting left of
+       centre. Nudged right to balance it (Mike, 2026-12-12). */
+    --nudge: clamp(0px, 3.5cqw, 40px);
+
     position: relative;
+    left: var(--nudge);
     height: calc(2 * var(--R) + 2 * var(--room));
     text-align: left;
   }
