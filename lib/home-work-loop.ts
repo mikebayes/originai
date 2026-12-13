@@ -16,7 +16,7 @@ export const SHOW_LOGO_BAND: boolean = true;
 export const WORK_LOOP = {
   headline: "How it works",
   subhead:
-    "AI modernization happens workflow by workflow. We work with your team to identify where AI can make the biggest difference, redesign how that work gets done, and build the systems that make it happen.",
+    "AI modernization happens workflow by workflow. Our team works directly with yours to identify where AI can make the biggest difference, redesign how that work gets done, and build the systems that make it happen.",
   trust:
     "Technology-neutral. If a tool you already pay for can do the job, we’ll use that.",
 };
