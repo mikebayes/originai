@@ -4,13 +4,14 @@ import ScrollIndicator from "./ScrollIndicator";
 import HeroAgentCard from "./HeroAgentCard";
 import {
   HeroSceneCard,
+  HeroSceneCopy,
   HeroSceneIndicator,
   HeroSceneLayers,
   HeroScenesProvider,
 } from "./HeroScenes";
 import Image from "next/image";
 import Link from "next/link";
-import { HERO_PHOTO, HERO_VARIANT } from "@/lib/home-hero";
+import { HERO_COPY, HERO_PHOTO, HERO_VARIANT } from "@/lib/home-hero";
 import { PRIMARY_CTA } from "@/lib/navigation";
 
 /**
@@ -90,14 +91,14 @@ export default function HomeHero() {
             <span className="hero-mark-dot" />
             <span className="hero-mark-line" />
           </span>
-          <h1 className="h1 display">
-            Put AI to work across your business.
-          </h1>
-          <p className="sub">
-            We build AI into the everyday work of your business, helping your
-            team move faster, reduce manual effort and operate in a more
-            modern way.
-          </p>
+          {scenes ? (
+            <HeroSceneCopy />
+          ) : (
+            <>
+              <h1 className="h1 display">{HERO_COPY.headline}</h1>
+              <p className="sub">{HERO_COPY.sub}</p>
+            </>
+          )}
           <div className="cta-stack">
             <Link href={PRIMARY_CTA.href} className="pill pill-primary">
               {PRIMARY_CTA.label}

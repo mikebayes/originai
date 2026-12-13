@@ -386,6 +386,35 @@
   }
 }
 
+/* ─── 5b. Headline and supporting line swap ──────────────────────────
+   Every scene's text sits in one grid cell, so the block is as tall as
+   the longest version and the buttons never move. Only the current one
+   is visible. */
+
+.v2-hero-swap {
+  display: grid;
+}
+.v2-hero-swap > * {
+  grid-area: 1 / 1;
+}
+.v2-hero-swap-ghost {
+  visibility: hidden;
+}
+.v2-hero-swap-live.is-out {
+  animation: v2-copy-out 360ms ease-out both;
+}
+.v2-hero-swap-live.is-in {
+  animation: v2-copy-in 520ms ease-out both;
+}
+@keyframes v2-copy-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes v2-copy-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* ─── 6. Narrow screens ──────────────────────────────────────────────
    Dissolve only (chosen in the component), with less drift. */
 

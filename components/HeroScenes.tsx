@@ -14,6 +14,7 @@ import {
 import Image from "next/image";
 import {
   HERO_AGENT_CARD,
+  HERO_COPY,
   HERO_SCENES,
   HERO_TIMING,
   HERO_TRANSITION,
@@ -466,6 +467,83 @@ export function HeroSceneIndicator() {
         </button>
       )}
     </div>
+  );
+}
+
+/* ─── Headline and supporting line ───────────────────────────────── */
+
+/** How long the outgoing copy takes to fade before the new text lands. */
+const COPY_OUT = 380;
+
+/**
+ * The scene's headline and supporting line. Scenes without their own
+ * copy use HERO_COPY. The text fades out as a transition starts and the
+ * new text fades in while the new photo is still sweeping across, so
+ * the copy never sits over the wrong scene for long.
+ *
+ * Every scene's text is stacked in the same grid cell, hidden and
+ * aria-hidden except the current one, so the block is always as tall as
+ * its longest version and the buttons below never move. Only the current
+ * headline is an H1, and the served page's H1 is the first scene's.
+ */
+export function HeroSceneCopy() {
+  const s = useScenes();
+  const [shown, setShown] = useState(0);
+  const [out, setOut] = useState(false);
+
+  useEffect(() => {
+    if (s.active === shown) return;
+    if (s.reduced) {
+      setShown(s.active);
+      return;
+    }
+    setOut(true);
+    const t = window.setTimeout(() => {
+      setShown(s.active);
+      setOut(false);
+    }, COPY_OUT);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.active, s.reduced]);
+
+  const copy = HERO_SCENES.map((scene) => scene.copy ?? HERO_COPY);
+  // No fade-in on first paint: the first scene's copy is simply there.
+  const swapped = shown !== 0 || !s.firstHold;
+  const fade = `v2-hero-swap-live${
+    out ? " is-out" : swapped && !s.reduced ? " is-in" : ""
+  }`;
+
+  return (
+    <>
+      <div className="v2-hero-swap">
+        {copy.map((c, i) =>
+          i === shown ? (
+            <h1 key={`h-${i}`} className={`h1 display ${fade}`}>
+              {c.headline}
+            </h1>
+          ) : (
+            <div
+              key={`h-${i}`}
+              className="h1 display v2-hero-swap-ghost"
+              aria-hidden="true"
+            >
+              {c.headline}
+            </div>
+          )
+        )}
+      </div>
+      <div className="v2-hero-swap">
+        {copy.map((c, i) => (
+          <p
+            key={`s-${i}`}
+            className={`sub ${i === shown ? fade : "v2-hero-swap-ghost"}`}
+            aria-hidden={i === shown ? undefined : true}
+          >
+            {c.sub}
+          </p>
+        ))}
+      </div>
+    </>
   );
 }
 

@@ -20,6 +20,15 @@ export type HeroVariant = "scenes" | "photo" | "mountain";
 
 export const HERO_VARIANT: HeroVariant = "scenes";
 
+/**
+ * Hero headline and supporting line. Every variant uses this, and so
+ * does the Manufacturing scene. Other scenes may set their own `copy`.
+ */
+export const HERO_COPY = {
+  headline: "Put AI to work across your business.",
+  sub: "We build AI into the everyday work of your business, helping your team move faster, reduce manual effort and operate in a more modern way.",
+};
+
 /** Background photograph for the "photo" variant. */
 export const HERO_PHOTO = {
   src: "/images/hero-production-floor.webp",
@@ -107,6 +116,11 @@ export type HeroScene = {
   };
   /** Rows for the agent card. Placeholder demo content. */
   card: { label: string; status: string }[];
+  /**
+   * Headline and supporting line for this scene. Leave it out to use
+   * HERO_COPY. The H1 in the served page is always the first scene's.
+   */
+  copy?: { headline: string; sub: string };
 };
 
 const D = "5, 10, 12"; // the site's dark background colour, as r, g, b
@@ -174,6 +188,10 @@ export const HERO_SCENES: HeroScene[] = [
       { label: "RFI follow-ups", status: "4 awaiting approval" },
       { label: "Inspection checklist", status: "22 items logged" },
     ],
+    copy: {
+      headline: "Grow your business with the team you have.",
+      sub: "We help you put AI to work across your operations, reducing repetitive tasks, improving workflows, and creating the capacity to take on more customers and opportunities.",
+    },
   },
   {
     key: "marketing",
@@ -212,5 +230,9 @@ export const HERO_SCENES: HeroScene[] = [
       { label: "Lead follow-ups", status: "7 awaiting approval" },
       { label: "Social posts", status: "12 scheduled" },
     ],
+    copy: {
+      headline: "Bring new AI capabilities to your team.",
+      sub: "AI is changing what's possible every day. We help you identify, implement, and adopt new capabilities that improve how your people work and keep your organization moving forward.",
+    },
   },
 ];
